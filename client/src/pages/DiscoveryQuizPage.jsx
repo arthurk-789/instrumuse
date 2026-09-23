@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import ArrowIcon from '../components/ArrowIcon';
-import Brand from '../components/Brand';
+import ProductLayout from '../components/ProductLayout';
 import QuizOption from '../components/QuizOption';
 import QuizProgress from '../components/QuizProgress';
 import SectionLabel from '../components/SectionLabel';
@@ -56,17 +56,16 @@ function DiscoveryQuizPage() {
   const [answers, setAnswers] = useState({});
   const [matchesRequested, setMatchesRequested] = useState(false);
   const headingRef = useRef(null);
-  const hasRendered = useRef(false);
+  const previousScreenRef = useRef({ step, matchesRequested });
 
   const complete = step === questions.length;
   const question = complete ? null : questions[step];
   const selectedAnswers = question ? (answers[question.id] ?? []) : [];
 
   useEffect(() => {
-    if (!hasRendered.current) {
-      hasRendered.current = true;
-      return;
-    }
+    const previousScreen = previousScreenRef.current;
+    if (previousScreen.step === step && previousScreen.matchesRequested === matchesRequested) return;
+    previousScreenRef.current = { step, matchesRequested };
     headingRef.current?.focus();
   }, [step, matchesRequested]);
 
@@ -93,21 +92,14 @@ function DiscoveryQuizPage() {
     }
   }
 
-  function startOver() {
-    setAnswers({});
-    setMatchesRequested(false);
-    setStep(0);
-  }
-
   return (
-    <div className="quiz-page">
-      <header className="quiz-header">
-        <div className="home-container quiz-header__inner">
-          <Brand />
-          <Link className="quiz-header__exit" to="/">Exit quiz <span aria-hidden="true">↗</span></Link>
-        </div>
-      </header>
-
+    <ProductLayout
+      currentStage={matchesRequested ? 'choose' : 'discover'}
+      completedStages={complete ? ['discover'] : []}
+      availableStages={complete ? ['choose'] : []}
+      onStageSelect={(stage) => setMatchesRequested(stage === 'choose')}
+      headerActions={<Link className="product-header__exit" to="/">Exit quiz <span aria-hidden="true">↗</span></Link>}
+    >
       <main className="quiz-page__main">
         <div className="quiz-page__intro">
           <SectionLabel pulse>Instrument discovery</SectionLabel>
@@ -166,14 +158,14 @@ function DiscoveryQuizPage() {
             <div className="quiz-finish__symbol" aria-hidden="true">♫</div>
             <span className="quiz-card__eyebrow">WHAT COMES NEXT</span>
             <h2 id="quiz-results-title" ref={headingRef} tabIndex={-1}>Your matches are coming soon.</h2>
-            <p>Instrument recommendations aren’t available yet. You can start a new discovery anytime.</p>
+            <p>Instrument recommendations aren’t available yet. You can return to your discovery without starting over.</p>
             <div className="quiz-finish__actions">
-              <button className="button button--primary" type="button" onClick={startOver}>Start over <ArrowIcon /></button>
+              <button className="button button--primary" type="button" onClick={() => setMatchesRequested(false)}>Back to discovery <ArrowIcon /></button>
             </div>
           </section>
         )}
       </main>
-    </div>
+    </ProductLayout>
   );
 }
 

@@ -331,13 +331,70 @@ svg { @apply h-5 w-5; }
   .home-page.motion-ready [data-reveal] { @apply translate-y-0 opacity-100; }
 }
 
-.quiz-page { @apply relative isolate min-h-dvh bg-background; }
-.quiz-page::before { content: ''; @apply pointer-events-none absolute top-16 right-0 -z-10 h-[580px] w-[580px] rounded-full; background: radial-gradient(circle, rgba(0,82,255,0.07), transparent 70%); }
-.quiz-header { @apply border-b border-border/70 bg-background/90; backdrop-filter: blur(18px); }
-.quiz-header__inner { @apply flex min-h-16 items-center justify-between gap-4; }
-.quiz-header__exit { @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground no-underline transition-colors duration-200; }
-.quiz-header__exit:hover { @apply text-foreground; }
-.quiz-header__exit span { @apply text-base text-accent; }
+.product-layout { @apply relative isolate min-h-dvh bg-background; }
+.product-layout::before { content: ''; @apply pointer-events-none absolute top-16 right-0 -z-10 h-[580px] w-full max-w-[580px] rounded-full; background: radial-gradient(circle, rgba(0,82,255,0.07), transparent 70%); }
+.product-header { @apply sticky top-0 z-20 border-b border-border/70 bg-background/90; backdrop-filter: blur(18px); }
+.product-header__inner { @apply grid min-h-16 grid-cols-[1fr_auto] items-center gap-x-4; }
+.product-header__inner > .brand { @apply my-2.5 justify-self-start; }
+.product-header__actions { @apply col-start-2 row-start-1 flex min-w-11 items-center justify-end; }
+.product-header__exit { @apply inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground no-underline transition-colors duration-200; }
+.product-header__exit:hover { @apply text-foreground; }
+.product-header__exit span { @apply text-base text-accent; }
+.product-layout a:focus-visible, .product-layout button:focus-visible, .product-layout summary:focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background; }
+
+.journey-stepper { @apply col-span-2 row-start-2 min-w-0; }
+.journey-stepper__desktop { @apply hidden; }
+.journey-stepper__step { @apply flex min-h-12 items-center gap-2 rounded-xl px-2 py-2 text-left; }
+.journey-stepper__marker { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-background font-mono text-[11px] font-medium text-muted-foreground; }
+.journey-stepper__marker svg { @apply h-4 w-4; }
+.journey-stepper__copy { @apply flex flex-col gap-0.5 whitespace-nowrap; }
+.journey-stepper__label { @apply text-xs font-medium text-muted-foreground; }
+.journey-stepper__status { @apply text-[10px] leading-tight text-muted-foreground; }
+.journey-stepper__connector { @apply bg-border; }
+.journey-stepper__item.is-current > .journey-stepper__step { @apply bg-accent/5; }
+.journey-stepper__item.is-current .journey-stepper__marker { @apply border-transparent text-white shadow-[0_4px_14px_rgba(0,82,255,0.2)]; background: linear-gradient(135deg, #0052FF, #4D7CFF); }
+.journey-stepper__item.is-current .journey-stepper__label { @apply font-bold text-accent; }
+.journey-stepper__item.is-current .journey-stepper__status { @apply text-accent; }
+.journey-stepper__item.is-completed .journey-stepper__marker { @apply border-accent/20 bg-accent/10 text-accent; }
+.journey-stepper__item.is-completed .journey-stepper__label { @apply text-foreground; }
+.journey-stepper__item.is-completed > .journey-stepper__connector { @apply bg-accent/30; }
+.journey-stepper__item.is-available .journey-stepper__marker { @apply border-accent bg-card text-accent; }
+.journey-stepper__item.is-available .journey-stepper__label { @apply text-accent; }
+.journey-stepper__item button { @apply transition-colors duration-200; }
+.journey-stepper__item button:hover { @apply bg-accent/5; }
+.journey-stepper__summary { @apply grid cursor-pointer grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 border-t border-border/70 py-4; list-style: none; }
+.journey-stepper__summary::-webkit-details-marker { display: none; }
+.journey-stepper__overview { @apply flex flex-col gap-1; }
+.journey-stepper__position { @apply font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground; }
+.journey-stepper__title { @apply text-base font-semibold text-accent; }
+.journey-stepper__toggle { @apply flex items-center gap-2 text-xs font-medium text-muted-foreground; }
+.journey-stepper__toggle > span { @apply text-lg text-accent transition-transform duration-200; }
+.journey-stepper__mobile[open] .journey-stepper__toggle > span { @apply rotate-180; }
+.journey-stepper__track { @apply col-span-2 flex gap-1.5; }
+.journey-stepper__segment { @apply h-1 flex-1 rounded-full bg-border; }
+.journey-stepper__segment.is-completed { @apply bg-accent/40; }
+.journey-stepper__segment.is-current { background: linear-gradient(to right, #0052FF, #4D7CFF); }
+.journey-stepper__segment.is-available { @apply border border-accent/40 bg-transparent; }
+.journey-stepper__mobile-list { @apply grid gap-1 pb-4; }
+.journey-stepper__mobile-list .journey-stepper__item { @apply relative pb-3; }
+.journey-stepper__mobile-list .journey-stepper__item:last-child { @apply pb-0; }
+.journey-stepper__mobile-list .journey-stepper__step { @apply w-full gap-3; }
+.journey-stepper__mobile-list .journey-stepper__label { @apply text-sm; }
+.journey-stepper__mobile-list .journey-stepper__status { @apply text-xs; }
+.journey-stepper__mobile-list .journey-stepper__connector { @apply absolute bottom-0 left-[21px] h-3 w-px; }
+
+@media (min-width: 1024px) {
+  .product-header__inner { @apply min-h-24 grid-cols-[auto_minmax(0,1fr)_auto] gap-x-5; }
+  .product-header__actions { @apply col-start-3 min-w-20; }
+  .journey-stepper { @apply col-span-1 col-start-2 row-start-1; }
+  .journey-stepper__mobile { @apply hidden; }
+  .journey-stepper__desktop { @apply flex items-center; }
+  .journey-stepper__desktop .journey-stepper__item { @apply flex flex-1 items-center; }
+  .journey-stepper__desktop .journey-stepper__item:last-child { @apply flex-none; }
+  .journey-stepper__desktop .journey-stepper__step { @apply shrink-0; }
+  .journey-stepper__desktop .journey-stepper__connector { @apply mx-1 h-px min-w-2 flex-1; }
+}
+
 .quiz-page__main { @apply mx-auto w-full max-w-[820px] px-5 pt-12 pb-20; }
 .quiz-page__intro { @apply max-w-2xl; }
 .quiz-page__intro h1 { @apply mt-6 font-display text-[2.5rem] leading-[1.1] tracking-[-0.02em]; }
@@ -354,6 +411,8 @@ svg { @apply h-5 w-5; }
 .quiz-card__body { @apply p-6; }
 .quiz-card__eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.15em] text-accent; }
 .quiz-card h2 { @apply mt-5 font-display text-[1.85rem] leading-[1.17] text-foreground; }
+/* Headings receive focus to announce each question, without looking selected. */
+.quiz-card h2[tabindex="-1"]:focus { outline: none; }
 .quiz-card__helper { @apply mt-3 text-sm leading-relaxed text-muted-foreground; }
 .quiz-options { @apply mt-8 grid min-w-0 gap-3 border-0 p-0; }
 .quiz-option { @apply relative flex min-h-[68px] cursor-pointer items-center gap-4 rounded-xl border border-border bg-white px-4 py-3 text-left shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition-all duration-200 ease-out; }
@@ -382,7 +441,6 @@ svg { @apply h-5 w-5; }
 .quiz-finish > p { @apply mt-4 max-w-lg text-sm leading-[1.75] text-muted-foreground; }
 .quiz-finish__actions { @apply mt-8 flex w-full flex-col items-center gap-3; }
 .quiz-finish__actions .button { @apply min-h-14 w-full; }
-.quiz-page a:focus-visible, .quiz-page button:focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background; }
 
 @keyframes quizStepIn {
   from { opacity: 0; transform: translateY(12px); }
@@ -390,7 +448,6 @@ svg { @apply h-5 w-5; }
 }
 
 @media (min-width: 640px) {
-  .quiz-header__inner { @apply min-h-20; }
   .quiz-page__main { @apply px-6 pt-16; }
   .quiz-page__intro h1 { @apply text-[3.25rem]; }
   .quiz-options { @apply grid-cols-2; }
@@ -412,5 +469,5 @@ svg { @apply h-5 w-5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .quiz-page *, .quiz-page *::before, .quiz-page *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .product-layout *, .product-layout *::before, .product-layout *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
