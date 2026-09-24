@@ -5,9 +5,11 @@ import FeatureCard from '../components/FeatureCard';
 import PlanCard from '../components/PlanCard';
 import SectionLabel from '../components/SectionLabel';
 import HeroIllustration from '../components/illustrations/HeroIllustration';
+import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 
 function HomePage() {
   const pageRef = useRef(null);
+  const { resetDiscovery } = useDiscoveryJourney();
 
   useEffect(() => {
     const page = pageRef.current;
@@ -80,7 +82,7 @@ function HomePage() {
           <div className="home-container">
             <div className="section-intro section-intro--center" data-reveal><SectionLabel>Your starting point</SectionLabel><h2 id="plans-title">Ready to explore your fit?</h2><p>Take a few minutes to share what matters to you.</p></div>
             <div className="plans__grid">
-              <PlanCard featured icon="✦" eyebrow="DISCOVERY QUIZ" title="Find your starting point" description="A short, guided way to explore your music, goals, and everyday needs." benefits={['Choose the music you love', 'Consider space, budget, and lifestyle', 'Clarify what you want from playing']} href="/discovery" action="Start the discovery" />
+              <PlanCard featured icon="✦" eyebrow="DISCOVERY QUIZ" title="Find your starting point" description="A short, guided way to explore your music, goals, and everyday needs." benefits={['Choose the music you love', 'Consider space, budget, and lifestyle', 'Clarify what you want from playing']} href="/discovery" action="Start the discovery" onAction={resetDiscovery} />
             </div>
           </div>
         </section>

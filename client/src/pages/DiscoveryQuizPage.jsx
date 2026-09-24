@@ -1,103 +1,71 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import ArrowIcon from '../components/ArrowIcon';
 import ProductLayout from '../components/ProductLayout';
 import QuizOption from '../components/QuizOption';
 import QuizProgress from '../components/QuizProgress';
 import SectionLabel from '../components/SectionLabel';
-
-const questions = [
-  {
-    id: 'music',
-    title: 'What kind of music are you most interested in playing?',
-    helper: 'Choose all the styles that sound like you.',
-    multiple: true,
-    options: ['Rock / Alternative', 'Pop', 'Metal', 'Jazz / Blues', 'Classical', 'R&B / Funk', 'Other'],
-  },
-  {
-    id: 'role',
-    title: 'What sounds most appealing to you?',
-    helper: 'Choose the role you would enjoy most right now.',
-    multiple: false,
-    options: ['Playing melodies and solos', 'Playing chords and accompanying songs', 'Creating rhythm and groove', 'A mix of several roles'],
-  },
-  {
-    id: 'noise',
-    title: 'How important is keeping noise low?',
-    helper: 'Think about where you are likely to practice.',
-    multiple: false,
-    options: ['Very important', 'Somewhat important', 'Not important'],
-  },
-  {
-    id: 'budget',
-    title: 'What is your approximate starting budget?',
-    helper: 'A rough range is enough for now.',
-    multiple: false,
-    options: ['Under $200', '$200–$400', '$400–$700', '$700+'],
-  },
-  {
-    id: 'portability',
-    title: 'How important is portability?',
-    helper: 'Consider whether you want to bring your instrument along.',
-    multiple: false,
-    options: ['Very important', 'Somewhat important', 'Not important'],
-  },
-  {
-    id: 'goal',
-    title: 'What best describes your goal?',
-    helper: 'Choose all that feel right to you.',
-    multiple: true,
-    options: ['Play songs for myself', 'Play with other musicians', 'Write music', 'Perform', 'Learn casually as a hobby'],
-  },
-];
+import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
+import { questions } from '../features/quiz/questions.js';
+import { mapQuizAnswersToPreferences } from '../features/quiz/mapQuizAnswersToPreferences.js';
+import { calculateRecommendations } from '../features/recommendations/calculateRecommendations.js';
 
 function DiscoveryQuizPage() {
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState({});
-  const [matchesRequested, setMatchesRequested] = useState(false);
+  const navigate = useNavigate();
+  const { quizAnswers: answers, quizStep: step, setQuizStep: setStep, updateQuizAnswers, completeDiscovery, recommendations } = useDiscoveryJourney();
+  const [error, setError] = useState('');
   const headingRef = useRef(null);
-  const previousScreenRef = useRef({ step, matchesRequested });
+  const previousScreenRef = useRef(step);
 
   const complete = step === questions.length;
   const question = complete ? null : questions[step];
   const selectedAnswers = question ? (answers[question.id] ?? []) : [];
 
   useEffect(() => {
-    const previousScreen = previousScreenRef.current;
-    if (previousScreen.step === step && previousScreen.matchesRequested === matchesRequested) return;
-    previousScreenRef.current = { step, matchesRequested };
+    if (previousScreenRef.current === step) return;
+    previousScreenRef.current = step;
     headingRef.current?.focus();
-  }, [step, matchesRequested]);
+  }, [step]);
 
   function selectAnswer(value) {
-    setAnswers((previous) => {
+    updateQuizAnswers((previous) => {
       const selected = previous[question.id] ?? [];
       const next = question.multiple
         ? selected.includes(value) ? selected.filter((answer) => answer !== value) : [...selected, value]
         : [value];
       return { ...previous, [question.id]: next };
     });
+    setError('');
   }
 
   function goForward(event) {
     event.preventDefault();
     if (selectedAnswers.length > 0) setStep((current) => current + 1);
+    setError('');
   }
 
   function goBack() {
-    if (matchesRequested) {
-      setMatchesRequested(false);
-    } else {
-      setStep((current) => Math.max(0, current - 1));
+    setStep((current) => Math.max(0, current - 1));
+    setError('');
+  }
+
+  function showMatches() {
+    try {
+      const preferences = mapQuizAnswersToPreferences(answers);
+      const nextRecommendations = calculateRecommendations(preferences);
+      completeDiscovery(preferences, nextRecommendations);
+      navigate('/results');
+    } catch (cause) {
+      if (import.meta.env.DEV) console.error('Could not complete discovery:', cause);
+      setError('We couldn’t prepare your matches. Please review your answers and try again.');
     }
   }
 
   return (
     <ProductLayout
-      currentStage={matchesRequested ? 'choose' : 'discover'}
-      completedStages={complete ? ['discover'] : []}
-      availableStages={complete ? ['choose'] : []}
-      onStageSelect={(stage) => setMatchesRequested(stage === 'choose')}
+      currentStage="discover"
+      availableStages={recommendations.length > 0 ? ['choose'] : []}
+      onStageSelect={(stage) => { if (stage === 'choose') navigate('/results'); }}
       headerActions={<Link className="product-header__exit" to="/">Exit quiz <span aria-hidden="true">↗</span></Link>}
     >
       <main className="quiz-page__main">
@@ -119,12 +87,12 @@ function DiscoveryQuizPage() {
                 <legend className="sr-only">{question.multiple ? 'Choose all that apply' : 'Choose one answer'}</legend>
                 {question.options.map((option) => (
                   <QuizOption
-                    key={option}
+                    key={option.value}
                     questionId={question.id}
-                    value={option}
-                    label={option}
+                    value={option.value}
+                    label={option.label}
                     multiple={question.multiple}
-                    selected={selectedAnswers.includes(option)}
+                    selected={selectedAnswers.includes(option.value)}
                     onSelect={selectAnswer}
                   />
                 ))}
@@ -140,27 +108,16 @@ function DiscoveryQuizPage() {
           </form>
         )}
 
-        {complete && !matchesRequested && (
+        {complete && (
           <section className="quiz-card quiz-finish" aria-labelledby="quiz-finish-title">
             <div className="quiz-finish__symbol" aria-hidden="true">♫</div>
             <span className="quiz-card__eyebrow">DISCOVERY COMPLETE</span>
             <h2 id="quiz-finish-title" ref={headingRef} tabIndex={-1}>You're ready to see your matches.</h2>
             <p>You’ve shared what matters to you. The next step is finding instruments that fit.</p>
+            {error && <p className="quiz-finish__error" role="alert">{error}</p>}
             <div className="quiz-finish__actions">
-              <button className="button button--primary" type="button" onClick={() => setMatchesRequested(true)}>See My Matches <ArrowIcon /></button>
+              <button className="button button--primary" type="button" onClick={showMatches}>See My Matches <ArrowIcon /></button>
               <button className="quiz-card__back" type="button" onClick={goBack}>← Previous question</button>
-            </div>
-          </section>
-        )}
-
-        {complete && matchesRequested && (
-          <section className="quiz-card quiz-finish" aria-labelledby="quiz-results-title">
-            <div className="quiz-finish__symbol" aria-hidden="true">♫</div>
-            <span className="quiz-card__eyebrow">WHAT COMES NEXT</span>
-            <h2 id="quiz-results-title" ref={headingRef} tabIndex={-1}>Your matches are coming soon.</h2>
-            <p>Instrument recommendations aren’t available yet. You can return to your discovery without starting over.</p>
-            <div className="quiz-finish__actions">
-              <button className="button button--primary" type="button" onClick={() => setMatchesRequested(false)}>Back to discovery <ArrowIcon /></button>
             </div>
           </section>
         )}
