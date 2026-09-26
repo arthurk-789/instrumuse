@@ -66,7 +66,7 @@ function DiscoveryQuizPage() {
       currentStage="discover"
       availableStages={recommendations.length > 0 ? ['choose'] : []}
       onStageSelect={(stage) => { if (stage === 'choose') navigate('/results'); }}
-      headerActions={<Link className="product-header__exit" to="/">Exit quiz <span aria-hidden="true">↗</span></Link>}
+      headerActions={<Link className="product-header__exit" to="/">Exit quiz</Link>}
     >
       <main className="quiz-page__main">
         <div className="quiz-page__intro">

@@ -35,7 +35,7 @@ function RecommendationResultsPage() {
       completedStages={resultsAreUsable ? ['discover'] : []}
       availableStages={resultsAreUsable && selectedInstrumentId ? ['get-started'] : []}
       onStageSelect={selectStage}
-      headerActions={<Link className="product-header__exit" to="/">Home <span aria-hidden="true">↗</span></Link>}
+      headerActions={<Link className="product-header__exit" to="/">Home</Link>}
     >
       <main className="results-page__main">
         {topMatches.length === 0 ? (
@@ -79,7 +79,7 @@ function RecommendationResultsPage() {
 
             <div className="results-page__afterword">
               <p>Still deciding? You can revisit your answers before choosing.</p>
-              <Link to="/discovery">Return to discovery <span aria-hidden="true">→</span></Link>
+              <Link to="/discovery">Return to discovery</Link>
             </div>
           </>
         )}

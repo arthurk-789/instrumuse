@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 function Brand({ footer = false, href = '/', to }) {
   const content = (
     <>
-      <span className="brand__mark" aria-hidden="true"><i /><i /><i /></span>
+      <img className="brand__mark" src="/instrumuse_logo.png" alt="" width="36" height="36" />
       <span>Instru<span className="brand__accent">Muse</span></span>
     </>
   );

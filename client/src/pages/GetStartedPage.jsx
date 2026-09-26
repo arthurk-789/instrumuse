@@ -26,7 +26,7 @@ function GetStartedPage() {
       currentStage={currentStage}
       completedStages={completedStages}
       onStageSelect={handleStageSelect}
-      headerActions={<Link className="product-header__exit" to="/">Exit journey <span aria-hidden="true">↗</span></Link>}
+      headerActions={<Link className="product-header__exit" to="/">Exit journey</Link>}
     >
       <main className="quiz-page__main">
         <div className="quiz-page__intro">

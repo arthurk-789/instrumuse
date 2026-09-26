@@ -5,18 +5,33 @@ import DiscoveryQuizPage from './pages/DiscoveryQuizPage';
 import DiscoveryJourneyProvider from './features/discovery/DiscoveryJourneyProvider';
 import RecommendationResultsPage from './pages/RecommendationResultsPage';
 import GetStartedPage from './pages/GetStartedPage';
+import AccountPage from './pages/AccountPage';
+import ProductComingSoonPage from './pages/ProductComingSoonPage';
+import ProtectedRoute from './components/ProtectedRoute';
+import SignedOutRoute from './components/SignedOutRoute';
+import AuthProvider from './features/auth/AuthProvider';
 
 function App() {
   return (
-    <DiscoveryJourneyProvider>
-      <Routes>
-        <Route path='/' element={<HomePage/>}/>
-        <Route path='/discovery' element={<DiscoveryQuizPage/>}/>
-        <Route path='/results' element={<RecommendationResultsPage/>}/>
-        <Route path='/get-started' element={<GetStartedPage/>}/>
-        <Route path='*' element={<NotFoundPage/>}/>
-      </Routes>
-    </DiscoveryJourneyProvider>
+    <AuthProvider>
+      <DiscoveryJourneyProvider>
+        <Routes>
+          <Route path='/' element={<HomePage/>}/>
+          <Route element={<SignedOutRoute/>}>
+            <Route path='/account' element={<AccountPage/>}/>
+          </Route>
+          {/* Add all future product-only routes inside this shared guard. */}
+          <Route element={<ProtectedRoute/>}>
+            <Route path='/discovery' element={<DiscoveryQuizPage/>}/>
+            <Route path='/results' element={<RecommendationResultsPage/>}/>
+            <Route path='/get-started' element={<GetStartedPage/>}/>
+            <Route path='/learn' element={<ProductComingSoonPage stage="learn"/>}/>
+            <Route path='/progress' element={<ProductComingSoonPage stage="progress"/>}/>
+          </Route>
+          <Route path='*' element={<NotFoundPage/>}/>
+        </Routes>
+      </DiscoveryJourneyProvider>
+    </AuthProvider>
   )
 }
 

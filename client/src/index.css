@@ -50,13 +50,10 @@ svg { @apply h-5 w-5; }
 
 .site-header { @apply relative z-20 border-b border-border/70 bg-background/90; backdrop-filter: blur(18px); }
 .site-header__inner { @apply flex h-20 items-center justify-between gap-5; }
+.site-header__actions { @apply flex shrink-0 items-center gap-3; }
 .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-2.5 text-xl font-bold tracking-[-0.04em] text-foreground no-underline; }
 .brand__accent { @apply text-accent; }
-.brand__mark { @apply relative inline-flex h-9 w-9 items-end justify-center gap-0.5 overflow-hidden rounded-xl bg-accent pb-2 shadow-[0_4px_14px_rgba(0,82,255,0.25)]; background: linear-gradient(135deg, #0052FF, #4D7CFF); }
-.brand__mark i { @apply block w-1 rounded-full bg-white; }
-.brand__mark i:nth-child(1) { @apply h-3; }
-.brand__mark i:nth-child(2) { @apply h-5; }
-.brand__mark i:nth-child(3) { @apply h-3.5; }
+.brand__mark { @apply block h-9 w-9 shrink-0 object-contain; }
 .site-nav { @apply hidden items-center gap-8; }
 .site-nav a, .site-footer a:not(.brand) { @apply text-sm font-medium text-muted-foreground no-underline transition-colors duration-200; }
 .site-nav a:hover, .site-footer a:not(.brand):hover { @apply text-foreground; }
@@ -336,10 +333,26 @@ svg { @apply h-5 w-5; }
 .product-header { @apply sticky top-0 z-20 border-b border-border/70 bg-background/90; backdrop-filter: blur(18px); }
 .product-header__inner { @apply grid min-h-16 grid-cols-[1fr_auto] items-center gap-x-4; }
 .product-header__inner > .brand { @apply my-2.5 justify-self-start; }
-.product-header__actions { @apply col-start-2 row-start-1 flex min-w-11 items-center justify-end; }
+.product-header__actions { @apply col-start-2 row-start-1 flex min-w-11 items-center justify-end gap-2; }
 .product-header__exit { @apply inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground no-underline transition-colors duration-200; }
 .product-header__exit:hover { @apply text-foreground; }
 .product-header__exit span { @apply text-base text-accent; }
+.account-link { @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground no-underline transition-all duration-200; }
+.account-link:hover { @apply border-accent/30 bg-accent/5 text-accent; }
+.account-link.is-current { @apply border-accent/30 bg-accent/10 text-accent; }
+.account-link svg { @apply h-5 w-5; }
+.account-link:focus-visible, .account-menu__item:focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background; }
+.account-menu-container { @apply relative shrink-0; }
+.account-menu-panel { @apply absolute top-full right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-[0_10px_15px_rgba(0,0,0,0.08)]; }
+.account-menu__user { @apply border-b border-border px-4 py-3; }
+.account-menu__user p { @apply truncate text-sm font-semibold; }
+.account-menu__group { @apply grid gap-1 p-2; }
+.account-menu__group--logout { @apply border-t border-border; }
+.account-menu__item { @apply flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-sm font-medium text-foreground no-underline transition-colors duration-200; }
+.account-menu__item:hover, .account-menu__item:focus-visible { @apply bg-accent/5 text-accent; }
+.account-menu__item[aria-disabled="true"] { @apply cursor-default text-muted-foreground; }
+.account-menu__item[aria-disabled="true"]:hover { @apply bg-transparent; }
+.account-menu__soon { @apply rounded-full bg-muted px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground; }
 .product-layout a:focus-visible, .product-layout button:focus-visible, .product-layout summary:focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background; }
 
 .journey-stepper { @apply col-span-2 row-start-2 min-w-0; }
@@ -385,6 +398,8 @@ svg { @apply h-5 w-5; }
 
 @media (min-width: 1024px) {
   .product-header__inner { @apply min-h-24 grid-cols-[auto_minmax(0,1fr)_auto] gap-x-5; }
+  .product-header__inner--simple { @apply grid-cols-[1fr_auto]; }
+  .product-header__inner--simple .product-header__actions { @apply col-start-2; }
   .product-header__actions { @apply col-start-3 min-w-20; }
   .journey-stepper { @apply col-span-1 col-start-2 row-start-1; }
   .journey-stepper__mobile { @apply hidden; }
@@ -536,4 +551,44 @@ svg { @apply h-5 w-5; }
   .recommendation-card--featured h2 { @apply text-[2.6rem]; }
   .recommendation-card--featured .recommendation-card__score { @apply min-w-[112px]; }
   .recommendation-card--featured .recommendation-card__score strong { @apply text-3xl; }
+}
+
+.account-page__main { @apply mx-auto grid w-full max-w-6xl gap-10 px-5 py-12; }
+.account-page__intro { @apply max-w-xl; }
+.account-page__intro h1 { @apply mt-6 font-display text-[2.5rem] leading-[1.1] tracking-[-0.02em]; }
+.account-page__intro h1[tabindex="-1"]:focus { outline: none; }
+.account-page__intro > p { @apply mt-5 max-w-lg text-base leading-[1.7] text-muted-foreground; }
+.account-card { @apply w-full max-w-xl rounded-2xl border border-border bg-card p-6 shadow-[0_10px_15px_rgba(0,0,0,0.08)]; }
+.account-mode-switch { @apply flex gap-1 rounded-xl bg-muted p-1; }
+.account-mode-switch__button { @apply min-h-11 flex-1 rounded-lg px-4 text-sm font-semibold text-muted-foreground transition-all duration-200; }
+.account-mode-switch__button:hover { @apply text-foreground; }
+.account-mode-switch__button.is-active { @apply bg-card text-accent shadow-[0_1px_3px_rgba(0,0,0,0.06)]; }
+.account-card__heading { @apply mt-8; }
+.account-card__heading h2 { @apply font-display text-[1.8rem] leading-[1.2]; }
+.account-card__heading p { @apply mt-2 text-sm leading-relaxed text-muted-foreground; }
+.account-form { @apply mt-8 grid gap-5; }
+.account-form__field { @apply grid gap-2; }
+.account-form__field label { @apply text-sm font-semibold text-foreground; }
+.account-form__field input { @apply min-h-12 w-full rounded-xl border border-border bg-card px-4 text-base text-foreground transition-all duration-200; }
+.account-form__field input::placeholder { @apply text-muted-foreground/70; }
+.account-form__field input:hover { @apply border-accent/30; }
+.account-form__field input:focus-visible { @apply border-accent outline-none ring-2 ring-accent ring-offset-2 ring-offset-background; }
+.account-form__field input[aria-invalid="true"] { @apply border-accent; }
+.account-form__hint { @apply text-xs leading-relaxed text-muted-foreground; }
+.account-form__error { @apply rounded-lg border-l-2 border-accent bg-accent/5 px-3 py-2 text-sm font-medium leading-relaxed text-foreground; }
+.account-form__submit { @apply mt-1 min-h-14 w-full; }
+.account-card__switch-copy { @apply mt-7 text-center text-sm text-muted-foreground; }
+.account-card__switch-copy button { @apply min-h-11 rounded-lg px-1 font-semibold text-accent underline underline-offset-4 transition-colors duration-200; }
+.account-card__switch-copy button:hover { @apply text-foreground; }
+
+@media (min-width: 640px) {
+  .account-page__main { @apply px-6 py-16; }
+  .account-card { @apply p-9; }
+}
+
+@media (min-width: 1024px) {
+  .account-page__main { @apply grid-cols-[0.9fr_1.1fr] items-start gap-12 py-24; }
+  .account-page__intro { @apply pt-9; }
+  .account-page__intro h1 { @apply text-[3.25rem]; }
+  .account-card { @apply justify-self-end; }
 }

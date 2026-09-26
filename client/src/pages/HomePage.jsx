@@ -1,15 +1,14 @@
 import { useEffect, useRef } from 'react';
 import ArrowIcon from '../components/ArrowIcon';
+import AccountLink from '../components/AccountLink';
 import Brand from '../components/Brand';
 import FeatureCard from '../components/FeatureCard';
 import PlanCard from '../components/PlanCard';
 import SectionLabel from '../components/SectionLabel';
 import HeroIllustration from '../components/illustrations/HeroIllustration';
-import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 
 function HomePage() {
   const pageRef = useRef(null);
-  const { resetDiscovery } = useDiscoveryJourney();
 
   useEffect(() => {
     const page = pageRef.current;
@@ -35,7 +34,10 @@ function HomePage() {
         <div className="home-container site-header__inner">
           <Brand href="#top" />
           <nav className="site-nav" aria-label="Main navigation"><a href="#fit-factors">What matters</a><a href="#why-it-fits">Why InstruMuse</a></nav>
-          <a className="header-link" href="#start-discovery">Explore <ArrowIcon /></a>
+          <div className="site-header__actions">
+            <a className="header-link" href="#start-discovery">Explore</a>
+            <AccountLink />
+          </div>
         </div>
       </header>
 
@@ -82,14 +84,14 @@ function HomePage() {
           <div className="home-container">
             <div className="section-intro section-intro--center" data-reveal><SectionLabel>Your starting point</SectionLabel><h2 id="plans-title">Ready to explore your fit?</h2><p>Take a few minutes to share what matters to you.</p></div>
             <div className="plans__grid">
-              <PlanCard featured icon="✦" eyebrow="DISCOVERY QUIZ" title="Find your starting point" description="A short, guided way to explore your music, goals, and everyday needs." benefits={['Choose the music you love', 'Consider space, budget, and lifestyle', 'Clarify what you want from playing']} href="/discovery" action="Start the discovery" onAction={resetDiscovery} />
+              <PlanCard featured icon="✦" eyebrow="DISCOVERY QUIZ" title="Find your starting point" description="A short, guided way to explore your music, goals, and everyday needs." benefits={['Choose the music you love', 'Consider space, budget, and lifestyle', 'Clarify what you want from playing']} href="/account" action="Get Started" />
             </div>
           </div>
         </section>
 
       </main>
 
-      <footer className="site-footer"><div className="home-container site-footer__inner"><Brand footer href="#top" /><p>Discover your sound. Begin your journey.</p><a href="#top">Back to top ↑</a></div></footer>
+      <footer className="site-footer"><div className="home-container site-footer__inner"><Brand footer href="#top" /><p>Discover your sound. Begin your journey.</p><a href="#top">Back to top</a></div></footer>
     </div>
   );
 }
