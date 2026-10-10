@@ -6,6 +6,7 @@ import DiscoveryJourneyProvider from './features/discovery/DiscoveryJourneyProvi
 import RecommendationResultsPage from './pages/RecommendationResultsPage';
 import GetStartedPage from './pages/GetStartedPage';
 import AccountPage from './pages/AccountPage';
+import InstrumentFamiliarizationPage from './pages/InstrumentFamiliarizationPage';
 import ProductComingSoonPage from './pages/ProductComingSoonPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import SignedOutRoute from './components/SignedOutRoute';
@@ -24,6 +25,7 @@ function App() {
           <Route element={<ProtectedRoute/>}>
             <Route path='/discovery' element={<DiscoveryQuizPage/>}/>
             <Route path='/results' element={<RecommendationResultsPage/>}/>
+            <Route path='/choose/:instrumentId' element={<InstrumentFamiliarizationPage/>}/>
             <Route path='/get-started' element={<GetStartedPage/>}/>
             <Route path='/learn' element={<ProductComingSoonPage stage="learn"/>}/>
             <Route path='/progress' element={<ProductComingSoonPage stage="progress"/>}/>

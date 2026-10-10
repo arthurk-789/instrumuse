@@ -17,8 +17,9 @@ function JourneyStepper({ currentStage = 'discover', completedStages = [], avail
   const currentIndex = stages.findIndex((stage) => stage.id === currentStage);
 
   function getStatus(id) {
-    if (id === currentStage) return 'current';
+    // A completed stage can remain the current page while its confirmation is shown.
     if (completedStages.includes(id)) return 'completed';
+    if (id === currentStage) return 'current';
     if (availableStages.includes(id)) return 'available';
     return 'upcoming';
   }
@@ -46,11 +47,11 @@ function JourneyStepper({ currentStage = 'discover', completedStages = [], avail
       return (
         <li className={`journey-stepper__item is-${status}`} key={stage.id}>
           {canNavigate ? (
-            <button className="journey-stepper__step" type="button" onClick={() => onStageSelect(stage.id)}>
+            <button className="journey-stepper__step" type="button" aria-current={stage.id === currentStage ? 'step' : undefined} onClick={() => onStageSelect(stage.id)}>
               {content}
             </button>
           ) : (
-            <span className="journey-stepper__step" aria-current={status === 'current' ? 'step' : undefined} aria-disabled={status === 'upcoming' ? true : undefined}>
+            <span className="journey-stepper__step" aria-current={stage.id === currentStage ? 'step' : undefined} aria-disabled={status === 'upcoming' ? true : undefined}>
               {content}
             </span>
           )}

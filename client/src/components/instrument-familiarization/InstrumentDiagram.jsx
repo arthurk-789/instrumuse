@@ -1,0 +1,284 @@
+const guitarStrings = [150, 153, 156, 159, 162, 165];
+const bassStrings = [151, 155, 160, 164];
+const fretPositions = [268, 289, 310, 330, 349, 367, 384, 400, 415, 429, 442];
+
+function GuitarNeck({ strings }) {
+  return (
+    <>
+      <rect className="instrument-diagram__body" x="239" y="141" width="221" height="35" rx="5" />
+      <rect className="instrument-diagram__accent" x="247" y="144" width="207" height="29" rx="2" />
+      <path className="instrument-diagram__body" d="M454 143 512 133Q535 133 533 149L513 175 454 174Z" />
+      {strings.map((_, index) => {
+        const x = 472 + Math.floor(index / 2) * 22;
+        const y = index % 2 === 0 ? 126 : 182;
+
+        return (
+          <g key={index}>
+            <path className="instrument-diagram__detail" d={`M${x} ${y}V${index % 2 === 0 ? 141 : 172}`} />
+            <ellipse className="instrument-diagram__body" cx={x} cy={y} rx="7" ry="4" />
+          </g>
+        );
+      })}
+      {fretPositions.map((x) => <path className="instrument-diagram__detail" key={x} d={`M${x} 145V172`} />)}
+      {[280, 323, 359, 393, 422].map((x) => <circle className="instrument-diagram__black-key" key={x} cx={x} cy="158" r="2" />)}
+      <rect className="instrument-diagram__key" x="451" y="143" width="5" height="31" rx="1" />
+    </>
+  );
+}
+
+function Strings({ positions }) {
+  return positions.map((y) => <path className="instrument-diagram__string" key={y} d={`M141 ${y}H502`} />);
+}
+
+function ElectricGuitarDrawing() {
+  return (
+    <>
+      <path className="instrument-diagram__body" d="
+        M239 141
+        C226 141 218 139 216 132
+        C217 121 241 108 259 88
+        C270 78 272 70 261 72
+        C242 74 224 88 207 102
+        C193 114 181 116 170 111
+        C157 105 151 90 130 91
+        C100 92 76 110 70 140
+        C64 168 71 202 93 225
+        C114 247 145 256 174 251
+        C191 249 200 235 214 232
+        C226 229 240 237 251 230
+        C261 224 264 214 256 209
+        C245 201 227 187 239 175Z
+      " />
+      <path className="instrument-diagram__accent" d="M153 120C177 133 205 143 236 144L240 175C220 186 224 206 210 224C190 228 174 218 157 209L130 185Z" />
+      <GuitarNeck strings={guitarStrings} />
+      <rect className="instrument-diagram__black-key" x="183" y="141" width="12" height="35" rx="3" />
+      <rect className="instrument-diagram__black-key" x="212" y="141" width="12" height="35" rx="3" />
+      <rect className="instrument-diagram__key" x="135" y="140" width="15" height="37" rx="3" />
+      <Strings positions={guitarStrings} />
+      <path className="instrument-diagram__detail" d="M218 127 229 116M144 177 169 195" />
+      <circle className="instrument-diagram__black-key" cx="229" cy="116" r="3" />
+      <circle className="instrument-diagram__key" cx="216" cy="198" r="7" />
+      <circle className="instrument-diagram__key" cx="202" cy="218" r="7" />
+      <ellipse className="instrument-diagram__black-key" cx="186" cy="244" rx="7" ry="3" />
+    </>
+  );
+}
+
+function AcousticGuitarDrawing() {
+  const bodyPath = `
+    M247 141L247 123
+    C247 107 238 96 222 93L212 91
+    C198 89 189 102 180 110
+    C173 117 165 119 156 113
+    C145 105 139 84 122 81
+    C104 77 88 91 81 104
+    C73 120 70 138 70 158
+    C70 178 73 196 81 212
+    C88 225 104 239 122 235
+    C139 232 145 211 156 203
+    C165 197 173 199 180 206
+    C189 214 198 227 212 225L222 223
+    C238 220 247 209 247 193L247 175Z
+  `;
+
+  return (
+    <>
+      <path className="instrument-diagram__body" d={bodyPath} />
+      <path className="instrument-diagram__detail" d={bodyPath} transform="translate(160 158) scale(0.9) translate(-160 -158)" />
+      <circle className="instrument-diagram__accent" cx="202" cy="158" r="27" />
+      <circle className="instrument-diagram__black-key" cx="202" cy="158" r="22" />
+      <GuitarNeck strings={guitarStrings} />
+      <rect className="instrument-diagram__black-key" x="133" y="133" width="18" height="51" rx="4" />
+      <rect className="instrument-diagram__key" x="138" y="144" width="5" height="29" rx="1" />
+      <Strings positions={guitarStrings} />
+    </>
+  );
+}
+
+function BassGuitarDrawing() {
+  return (
+    <>
+      <path className="instrument-diagram__body" d="M239 143C267 118 264 80 246 84 231 87 230 115 210 112 180 102 183 71 163 85 146 101 151 113 131 123 96 142 86 184 108 219 134 252 180 252 211 225 237 207 257 179 239 174Z" />
+      <path className="instrument-diagram__accent" d="M172 112 239 139 242 174 177 206 149 179Z" />
+      <GuitarNeck strings={bassStrings} />
+      <rect className="instrument-diagram__black-key" x="183" y="143" width="12" height="31" rx="3" />
+      <rect className="instrument-diagram__black-key" x="210" y="143" width="12" height="31" rx="3" />
+      <rect className="instrument-diagram__key" x="136" y="140" width="15" height="37" rx="3" />
+      <Strings positions={bassStrings} />
+      <circle className="instrument-diagram__key" cx="218" cy="198" r="7" />
+      <circle className="instrument-diagram__key" cx="203" cy="220" r="7" />
+      <ellipse className="instrument-diagram__black-key" cx="181" cy="243" rx="7" ry="3" />
+    </>
+  );
+}
+
+function KeyboardDrawing() {
+  const whiteKeys = Array.from({ length: 28 }, (_, index) => index);
+  const blackKeys = whiteKeys.filter((index) => [0, 1, 3, 4, 5].includes(index % 7) && index < 27);
+
+  return (
+    <>
+      <path className="instrument-diagram__detail" d="M206 215 384 313M394 215 216 313" />
+      <rect className="instrument-diagram__body" x="73" y="112" width="454" height="118" rx="12" />
+      <rect className="instrument-diagram__accent" x="83" y="122" width="434" height="30" rx="6" />
+      {[100, 107, 114, 121, 128, 462, 469, 476, 483, 490].map((x) => <path className="instrument-diagram__detail" key={x} d={`M${x} 129V144`} />)}
+      <rect className="instrument-diagram__black-key" x="269" y="128" width="40" height="18" rx="3" />
+      <circle className="instrument-diagram__key" cx="328" cy="137" r="5" />
+      {whiteKeys.map((index) => <rect className="instrument-diagram__key" key={index} x={90 + index * 15} y="160" width="15" height="58" rx="1" />)}
+      {blackKeys.map((index) => <rect className="instrument-diagram__black-key" key={index} x={100 + index * 15} y="160" width="9" height="34" rx="1" />)}
+      <path className="instrument-diagram__detail" d="M196 157V151H297V157" />
+      <circle className="instrument-diagram__black-key" cx="350" cy="137" r="3" />
+      <path className="instrument-diagram__detail" d="M378 229V267Q378 280 351 282" />
+      <rect className="instrument-diagram__body" x="281" y="282" width="73" height="14" rx="5" />
+      <rect className="instrument-diagram__accent" x="320" y="273" width="19" height="23" rx="4" />
+    </>
+  );
+}
+
+function DrumDrawing() {
+  return (
+    <>
+      <ellipse className="instrument-diagram__body" cx="382" cy="69" rx="29" ry="11" />
+      <path className="instrument-diagram__detail" d="M382 80V150M382 135 363 157M382 135 402 157" />
+      <path className="instrument-diagram__detail" d="M133 99V271M133 253 103 281M133 253 163 281M464 109V267M464 249 440 280M464 249 490 280M149 175V286M149 272 123 297M149 272 174 297" />
+      <ellipse className="instrument-diagram__accent" cx="133" cy="102" rx="58" ry="10" />
+      <ellipse className="instrument-diagram__accent" cx="464" cy="108" rx="60" ry="11" />
+      <ellipse className="instrument-diagram__accent" cx="149" cy="174" rx="43" ry="7" />
+      <ellipse className="instrument-diagram__accent" cx="149" cy="181" rx="43" ry="7" />
+      <path className="instrument-diagram__detail" d="M252 125 269 205M352 124 332 207" />
+      <rect className="instrument-diagram__body" x="215" y="123" width="70" height="45" rx="10" />
+      <ellipse className="instrument-diagram__key" cx="250" cy="123" rx="35" ry="13" />
+      <rect className="instrument-diagram__body" x="316" y="124" width="78" height="48" rx="10" />
+      <ellipse className="instrument-diagram__key" cx="355" cy="124" rx="39" ry="14" />
+      <rect className="instrument-diagram__body" x="412" y="191" width="71" height="67" rx="10" />
+      <ellipse className="instrument-diagram__key" cx="447" cy="191" rx="36" ry="14" />
+      <path className="instrument-diagram__detail" d="M419 252V286M473 252V286" />
+      <rect className="instrument-diagram__body" x="160" y="208" width="70" height="31" rx="8" />
+      <ellipse className="instrument-diagram__key" cx="195" cy="208" rx="35" ry="12" />
+      <path className="instrument-diagram__detail" d="M195 239V270M195 260 175 281M195 260 215 281" />
+      <circle className="instrument-diagram__body" cx="300" cy="229" r="71" />
+      <circle className="instrument-diagram__key" cx="300" cy="229" r="60" />
+      <circle className="instrument-diagram__accent" cx="300" cy="229" r="22" />
+      <path className="instrument-diagram__detail" d="M239 275 231 295M361 275 369 295M300 284V308" />
+      <rect className="instrument-diagram__accent" x="286" y="301" width="28" height="19" rx="4" />
+      <rect className="instrument-diagram__body" x="131" y="286" width="34" height="12" rx="4" />
+      <path className="instrument-diagram__detail" d="M269 42 321 70M279 74 320 40" />
+    </>
+  );
+}
+
+// Callouts are keyed by the same physical-part IDs as the orientation content.
+// Each entry is [label x, label y, part x, part y].
+const diagrams = {
+  'electric-guitar': {
+    Drawing: ElectricGuitarDrawing,
+    markers: {
+      body: [61, 253, 105, 226],
+      neck: [371, 79, 371, 142],
+      fretboard: [340, 226, 340, 168],
+      frets: [305, 83, 310, 144],
+      headstock: [510, 85, 501, 143],
+      tuners: [558, 183, 516, 182],
+      strings: [435, 236, 422, 158],
+      pickups: [174, 63, 188, 141],
+      'pickup-selector': [262, 56, 229, 116],
+      'volume-control': [268, 215, 216, 198],
+      'tone-control': [240, 280, 202, 218],
+      bridge: [108, 78, 142, 143],
+      'output-jack': [147, 293, 186, 244],
+    },
+  },
+  'acoustic-guitar': {
+    Drawing: AcousticGuitarDrawing,
+    markers: {
+      body: [61, 253, 105, 226],
+      soundboard: [77, 94, 110, 133],
+      'sound-hole': [199, 66, 202, 136],
+      neck: [371, 79, 371, 142],
+      fretboard: [340, 226, 340, 168],
+      frets: [305, 83, 310, 144],
+      headstock: [510, 85, 501, 143],
+      tuners: [558, 183, 516, 182],
+      strings: [402, 282, 404, 158],
+      bridge: [110, 284, 136, 183],
+      saddle: [183, 291, 141, 174],
+      nut: [455, 228, 453, 172],
+    },
+  },
+  keyboard: {
+    Drawing: KeyboardDrawing,
+    markers: {
+      keyboard: [61, 270, 87, 228],
+      'white-keys': [192, 270, 192, 216],
+      'black-keys': [356, 80, 359, 168],
+      'key-groups': [245, 61, 245, 151],
+      pedals: [266, 324, 291, 294],
+      'sustain-pedal': [377, 324, 330, 292],
+      speakers: [105, 68, 114, 128],
+      'headphone-output': [414, 53, 350, 137],
+    },
+  },
+  'bass-guitar': {
+    Drawing: BassGuitarDrawing,
+    markers: {
+      body: [62, 249, 114, 221],
+      neck: [371, 79, 371, 142],
+      fretboard: [340, 226, 340, 168],
+      frets: [305, 83, 310, 144],
+      headstock: [510, 85, 501, 143],
+      tuners: [552, 191, 494, 182],
+      strings: [435, 236, 422, 158],
+      pickups: [195, 65, 189, 143],
+      bridge: [109, 82, 142, 143],
+      controls: [261, 261, 209, 210],
+      'output-jack': [148, 294, 181, 243],
+    },
+  },
+  drums: {
+    Drawing: DrumDrawing,
+    markers: {
+      kick: [360, 332, 321, 288],
+      snare: [100, 244, 169, 217],
+      'rack-toms': [306, 91, 250, 123],
+      'floor-tom': [526, 243, 468, 210],
+      'hi-hat': [64, 177, 115, 177],
+      crash: [81, 58, 133, 102],
+      ride: [530, 65, 474, 108],
+      throne: [418, 31, 382, 68],
+      pedals: [220, 330, 295, 311],
+      sticks: [246, 28, 293, 56],
+    },
+  },
+};
+
+function InstrumentDiagram({ type, instrumentName, parts = [], activePartId }) {
+  const diagram = diagrams[type];
+  if (!diagram) return null;
+
+  const { Drawing, markers } = diagram;
+  const description = `Simplified ${instrumentName} parts diagram. Numbered markers correspond to the parts list.`;
+
+  return (
+    <svg className="instrument-diagram" viewBox="0 0 600 360" role="img" aria-label={description}>
+      <title>{description}</title>
+      <g aria-hidden="true">
+        <Drawing />
+        {parts.map((part, index) => {
+          const marker = markers[part.id];
+          if (!marker) return null;
+          const [x, y, partX, partY] = marker;
+
+          return (
+            <g className={`instrument-diagram__marker${activePartId === part.id ? ' is-active' : ''}`} key={part.id}>
+              <path className="instrument-diagram__marker-line" d={`M${x} ${y}L${partX} ${partY}`} />
+              <circle className="instrument-diagram__marker-dot" cx={x} cy={y} r="13" />
+              <text className="instrument-diagram__marker-label" x={x} y={y} textAnchor="middle" dominantBaseline="central">{index + 1}</text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}
+
+export default InstrumentDiagram;

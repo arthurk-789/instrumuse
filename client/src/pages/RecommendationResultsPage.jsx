@@ -8,7 +8,7 @@ import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyConte
 function RecommendationResultsPage() {
   const navigate = useNavigate();
   const headingRef = useRef(null);
-  const { recommendations, selectedInstrumentId, selectInstrument } = useDiscoveryJourney();
+  const { recommendations, selectedInstrumentId, exploreInstrument } = useDiscoveryJourney();
   const resultsAreUsable = Array.isArray(recommendations) && recommendations.length > 0
     && recommendations.every((match) => typeof match?.instrumentId === 'string'
       && typeof match.instrumentName === 'string'
@@ -19,9 +19,9 @@ function RecommendationResultsPage() {
 
   useEffect(() => { headingRef.current?.focus(); }, []);
 
-  function chooseInstrument(instrumentId) {
-    selectInstrument(instrumentId);
-    navigate('/get-started');
+  function exploreMatch(instrumentId) {
+    exploreInstrument(instrumentId);
+    navigate(`/choose/${instrumentId}`);
   }
 
   function selectStage(stage) {
@@ -50,7 +50,7 @@ function RecommendationResultsPage() {
             <div className="results-page__intro">
               <SectionLabel pulse>Your instrument matches</SectionLabel>
               <h1 ref={headingRef} tabIndex={-1}>Here's where you could begin.</h1>
-              <p>These instruments rose to the top based on your answers. Explore the fit, consider the tradeoffs, and choose the one you want to start with.</p>
+              <p>These instruments rose to the top based on your answers. Get to know their parts, sound, and everyday needs before choosing where to begin.</p>
               <p className="results-page__score-note">Match percentages are compatibility scores, not a guarantee that an instrument is right for you.</p>
             </div>
 
@@ -60,7 +60,7 @@ function RecommendationResultsPage() {
                 rank={1}
                 featured
                 selected={topMatches[0].instrumentId === selectedInstrumentId}
-                onChoose={chooseInstrument}
+                onExplore={exploreMatch}
               />
               {topMatches.length > 1 && (
                 <section className="results-page__alternatives" aria-label="Other instrument matches">
@@ -70,7 +70,7 @@ function RecommendationResultsPage() {
                       recommendation={recommendation}
                       rank={index + 2}
                       selected={recommendation.instrumentId === selectedInstrumentId}
-                      onChoose={chooseInstrument}
+                      onExplore={exploreMatch}
                     />
                   ))}
                 </section>

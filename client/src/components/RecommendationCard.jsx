@@ -1,6 +1,6 @@
 import ArrowIcon from './ArrowIcon';
 
-function RecommendationCard({ recommendation, rank, featured = false, selected = false, onChoose }) {
+function RecommendationCard({ recommendation, rank, featured = false, selected = false, onExplore }) {
   const strengths = Array.isArray(recommendation.strengths)
     ? recommendation.strengths.filter((factor) => typeof factor?.label === 'string').slice(0, featured ? 4 : 2)
     : [];
@@ -63,10 +63,10 @@ function RecommendationCard({ recommendation, rank, featured = false, selected =
         <button
           className={`button ${featured ? 'button--primary' : 'button--secondary'} recommendation-card__choose`}
           type="button"
-          onClick={() => onChoose(recommendation.instrumentId)}
-          aria-label={`${selected ? 'Continue with' : 'Choose'} ${recommendation.instrumentName}`}
+          onClick={() => onExplore(recommendation.instrumentId)}
+          aria-label={`Explore ${recommendation.instrumentName}`}
         >
-          {selected ? 'Continue with this instrument' : 'Choose this instrument'} <ArrowIcon />
+          Explore this instrument <ArrowIcon />
         </button>
       </div>
     </article>
