@@ -45,12 +45,14 @@ function FamiliarizationRecovery({ hasResults, unsupported }) {
 
 function InstrumentOrientation({ instrument }) {
   const navigate = useNavigate();
-  const { recommendations, selectedInstrumentId, exploreInstrument, selectInstrument, clearCandidateInstrument } = useDiscoveryJourney();
+  const { recommendations, selectedInstrumentId, exploreInstrument, selectInstrument, clearCandidateInstrument, getStarted } = useDiscoveryJourney();
   const headingRef = useRef(null);
   const confirmationRef = useRef(null);
   const isConfirmed = selectedInstrumentId === instrument.id;
   const previouslyConfirmedRef = useRef(isConfirmed);
   const currentChoice = recommendations.find((match) => match.instrumentId === selectedInstrumentId);
+  const isPrepared = Boolean(currentChoice) && getStarted.instrumentId === selectedInstrumentId && getStarted.completed;
+  const completedStages = isPrepared ? ['discover', 'choose', 'get-started'] : currentChoice ? ['discover', 'choose'] : ['discover'];
 
   useEffect(() => {
     // Direct links to a recommended instrument should establish the same candidate as the card CTA.
@@ -66,7 +68,8 @@ function InstrumentOrientation({ instrument }) {
       clearCandidateInstrument();
       navigate('/results');
     }
-    if (stage === 'get-started' && isConfirmed) navigate('/get-started');
+    if (stage === 'get-started' && currentChoice) navigate('/get-started');
+    if (stage === 'learn' && isPrepared) navigate('/learn');
   }
 
   function confirmInstrument() {
@@ -81,8 +84,8 @@ function InstrumentOrientation({ instrument }) {
   return (
     <ProductLayout
       currentStage="choose"
-      completedStages={isConfirmed ? ['discover', 'choose'] : ['discover']}
-      availableStages={isConfirmed ? ['get-started'] : []}
+      completedStages={completedStages}
+      availableStages={isPrepared ? ['learn'] : currentChoice ? ['get-started'] : []}
       onStageSelect={selectStage}
       headerActions={<Link className="product-header__exit" to="/">Home</Link>}
     >

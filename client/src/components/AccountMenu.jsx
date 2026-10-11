@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import InstrumentCatalogLink from './InstrumentCatalogLink';
 import { useAuth } from '../features/auth/AuthContext.js';
 import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 
@@ -100,6 +101,7 @@ function AccountMenu({ children }) {
                 Account Settings <span className="account-menu__soon">Soon</span>
               </button>
               <Link className="account-menu__item" to="/progress" role="menuitem" tabIndex={-1} onClick={() => setIsOpen(false)}>My Progress</Link>
+              <InstrumentCatalogLink className="account-menu__item" role="menuitem" tabIndex={-1} onClick={() => setIsOpen(false)}>Instrument Catalog</InstrumentCatalogLink>
             </div>
             <div className="account-menu__group account-menu__group--logout" role="group" aria-label="Session actions">
               <button className="account-menu__item" type="button" role="menuitem" tabIndex={-1} onClick={logOut}>Log Out</button>

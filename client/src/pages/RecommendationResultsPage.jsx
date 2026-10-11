@@ -2,13 +2,14 @@ import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router';
 import ProductLayout from '../components/ProductLayout';
 import RecommendationCard from '../components/RecommendationCard';
+import InstrumentCatalogLink from '../components/InstrumentCatalogLink';
 import SectionLabel from '../components/SectionLabel';
 import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 
 function RecommendationResultsPage() {
   const navigate = useNavigate();
   const headingRef = useRef(null);
-  const { recommendations, selectedInstrumentId, exploreInstrument } = useDiscoveryJourney();
+  const { recommendations, selectedInstrumentId, exploreInstrument, getStarted } = useDiscoveryJourney();
   const resultsAreUsable = Array.isArray(recommendations) && recommendations.length > 0
     && recommendations.every((match) => typeof match?.instrumentId === 'string'
       && typeof match.instrumentName === 'string'
@@ -16,6 +17,9 @@ function RecommendationResultsPage() {
       && Array.isArray(match.strengths) && Array.isArray(match.tradeoffs)
       && Array.isArray(match.constraints));
   const topMatches = resultsAreUsable ? recommendations.slice(0, 3) : [];
+  const hasSelection = resultsAreUsable && recommendations.some((match) => match.instrumentId === selectedInstrumentId);
+  const isPrepared = hasSelection && getStarted.instrumentId === selectedInstrumentId && getStarted.completed;
+  const completedStages = isPrepared ? ['discover', 'choose', 'get-started'] : hasSelection ? ['discover', 'choose'] : resultsAreUsable ? ['discover'] : [];
 
   useEffect(() => { headingRef.current?.focus(); }, []);
 
@@ -26,14 +30,15 @@ function RecommendationResultsPage() {
 
   function selectStage(stage) {
     if (stage === 'discover') navigate('/discovery');
-    if (stage === 'get-started' && resultsAreUsable && selectedInstrumentId) navigate('/get-started');
+    if (stage === 'get-started' && hasSelection) navigate('/get-started');
+    if (stage === 'learn' && isPrepared) navigate('/learn');
   }
 
   return (
     <ProductLayout
       currentStage={resultsAreUsable ? 'choose' : 'discover'}
-      completedStages={resultsAreUsable ? ['discover'] : []}
-      availableStages={resultsAreUsable && selectedInstrumentId ? ['get-started'] : []}
+      completedStages={completedStages}
+      availableStages={isPrepared ? ['learn'] : hasSelection ? ['get-started'] : []}
       onStageSelect={selectStage}
       headerActions={<Link className="product-header__exit" to="/">Home</Link>}
     >
@@ -80,6 +85,7 @@ function RecommendationResultsPage() {
             <div className="results-page__afterword">
               <p>Still deciding? You can revisit your answers before choosing.</p>
               <Link to="/discovery">Return to discovery</Link>
+              <InstrumentCatalogLink>Browse all supported instruments</InstrumentCatalogLink>
             </div>
           </>
         )}

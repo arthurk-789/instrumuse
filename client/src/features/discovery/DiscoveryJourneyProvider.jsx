@@ -1,5 +1,17 @@
 import { useCallback, useState } from 'react';
 import { DiscoveryJourneyContext } from './DiscoveryJourneyContext.js';
+import { instruments } from '../../data/instruments.js';
+
+function createGetStartedState(instrumentId = null) {
+  return {
+    instrumentId,
+    step: 0,
+    setupId: null,
+    checkedEquipment: [],
+    checkedReadiness: [],
+    completed: false,
+  };
+}
 
 function DiscoveryJourneyProvider({ children }) {
   const [quizAnswers, setQuizAnswers] = useState({});
@@ -8,6 +20,25 @@ function DiscoveryJourneyProvider({ children }) {
   const [recommendations, setRecommendations] = useState([]);
   const [candidateInstrumentId, setCandidateInstrumentId] = useState(null);
   const [selectedInstrumentId, setSelectedInstrumentId] = useState(null);
+  // Temporary preparation state only: checkboxes do not verify equipment ownership.
+  const [getStarted, setGetStarted] = useState(createGetStartedState);
+
+  const updateGetStarted = useCallback((update) => {
+    setGetStarted((previous) => ({
+      ...previous,
+      ...(typeof update === 'function' ? update(previous) : update),
+    }));
+  }, []);
+
+  const completeGetStarted = useCallback(() => {
+    const hasConfirmedInstrument = instruments.some((instrument) => instrument.id === selectedInstrumentId)
+      && recommendations.some((match) => match.instrumentId === selectedInstrumentId);
+    if (!hasConfirmedInstrument || getStarted.instrumentId !== selectedInstrumentId) {
+      throw new Error('Choose an available instrument before completing preparation.');
+    }
+    // Readiness is self-reported; this is not lesson completion or persisted progress.
+    setGetStarted((previous) => ({ ...previous, completed: true }));
+  }, [getStarted.instrumentId, recommendations, selectedInstrumentId]);
 
   function updateQuizAnswers(update) {
     setQuizAnswers((previous) => typeof update === 'function' ? update(previous) : update);
@@ -16,6 +47,7 @@ function DiscoveryJourneyProvider({ children }) {
     setRecommendations([]);
     setCandidateInstrumentId(null);
     setSelectedInstrumentId(null);
+    setGetStarted(createGetStartedState());
   }
 
   function completeDiscovery(nextPreferences, nextRecommendations) {
@@ -36,6 +68,7 @@ function DiscoveryJourneyProvider({ children }) {
     setRecommendations(nextRecommendations);
     setCandidateInstrumentId(null);
     setSelectedInstrumentId(null);
+    setGetStarted(createGetStartedState());
   }
 
   const exploreInstrument = useCallback((instrumentId) => {
@@ -52,6 +85,9 @@ function DiscoveryJourneyProvider({ children }) {
     }
     setCandidateInstrumentId(instrumentId);
     setSelectedInstrumentId(instrumentId);
+    if (instrumentId !== selectedInstrumentId) {
+      setGetStarted(createGetStartedState(instrumentId));
+    }
   }
 
   function clearCandidateInstrument() {
@@ -66,6 +102,7 @@ function DiscoveryJourneyProvider({ children }) {
     setRecommendations([]);
     setCandidateInstrumentId(null);
     setSelectedInstrumentId(null);
+    setGetStarted(createGetStartedState());
   }
 
   return (
@@ -77,6 +114,9 @@ function DiscoveryJourneyProvider({ children }) {
       recommendations,
       candidateInstrumentId,
       selectedInstrumentId,
+      getStarted,
+      updateGetStarted,
+      completeGetStarted,
       updateQuizAnswers,
       completeDiscovery,
       exploreInstrument,
