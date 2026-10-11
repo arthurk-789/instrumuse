@@ -342,18 +342,28 @@ svg { @apply h-5 w-5; }
 .account-link.is-current { @apply border-accent/30 bg-accent/10 text-accent; }
 .account-link svg { @apply h-5 w-5; }
 .account-link:focus-visible, .account-menu__item:focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background; }
-.account-menu-container { @apply relative shrink-0; }
+.dropdown-menu-container { @apply relative shrink-0; }
 .account-menu-panel { @apply absolute top-full right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-[0_10px_15px_rgba(0,0,0,0.08)]; }
 .account-menu__user { @apply border-b border-border px-4 py-3; }
 .account-menu__user p { @apply truncate text-sm font-semibold; }
-.account-menu__group { @apply grid gap-1 p-2; }
+.account-menu__group, .dropdown-menu__group { @apply grid gap-1 p-2; }
 .account-menu__group--logout { @apply border-t border-border; }
-.account-menu__item { @apply flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-sm font-medium text-foreground no-underline transition-colors duration-200; }
-.account-menu__item:hover, .account-menu__item:focus-visible { @apply bg-accent/5 text-accent; }
+.account-menu__item, .dropdown-menu__item { @apply flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-sm font-medium text-foreground no-underline transition-colors duration-200; }
+.account-menu__item:hover, .account-menu__item:focus-visible, .dropdown-menu__item:hover, .dropdown-menu__item:focus-visible { @apply bg-accent/5 text-accent; }
 .account-menu__item[aria-disabled="true"] { @apply cursor-default text-muted-foreground; }
 .account-menu__item[aria-disabled="true"]:hover { @apply bg-transparent; }
 .account-menu__soon { @apply rounded-full bg-muted px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground; }
 .product-layout a:focus-visible, .product-layout button:focus-visible, .product-layout summary:focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background; }
+.more-menu { @apply shrink-0; }
+.more-menu__trigger { @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-muted-foreground transition-colors duration-200; }
+.more-menu__trigger:hover { @apply bg-muted text-foreground; }
+.more-menu__trigger.is-current { @apply bg-accent/5 text-accent; }
+.more-menu__panel { @apply absolute top-full right-0 z-50 mt-2 w-56 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-[0_10px_15px_rgba(0,0,0,0.08)]; }
+
+@media (max-width: 400px) {
+  .product-header__inner:has(.more-menu) > .brand .brand__wordmark,
+  .site-header__inner:has(.more-menu) > .brand .brand__wordmark { @apply sr-only; }
+}
 
 .journey-stepper { @apply col-span-2 row-start-2 min-w-0; }
 .journey-stepper__desktop { @apply hidden; }

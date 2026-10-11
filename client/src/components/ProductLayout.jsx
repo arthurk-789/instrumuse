@@ -1,6 +1,7 @@
 import AccountLink from './AccountLink';
 import Brand from './Brand';
 import JourneyStepper from './JourneyStepper';
+import MoreMenu from './MoreMenu';
 
 // Product pages reflect the shared journey state and decide how unlocked stages open.
 function ProductLayout({ children, currentStage = 'discover', completedStages, availableStages, onStageSelect, headerActions, showJourneyStepper = true }) {
@@ -12,6 +13,7 @@ function ProductLayout({ children, currentStage = 'discover', completedStages, a
           {showJourneyStepper && <JourneyStepper currentStage={currentStage} completedStages={completedStages} availableStages={availableStages} onStageSelect={onStageSelect} />}
           <div className="product-header__actions">
             {headerActions}
+            <MoreMenu />
             <AccountLink />
           </div>
         </div>

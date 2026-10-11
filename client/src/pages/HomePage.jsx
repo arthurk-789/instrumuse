@@ -4,6 +4,7 @@ import AccountLink from '../components/AccountLink';
 import Brand from '../components/Brand';
 import FeatureCard from '../components/FeatureCard';
 import PlanCard from '../components/PlanCard';
+import MoreMenu from '../components/MoreMenu';
 import SectionLabel from '../components/SectionLabel';
 import HeroIllustration from '../components/illustrations/HeroIllustration';
 
@@ -36,6 +37,7 @@ function HomePage() {
           <nav className="site-nav" aria-label="Main navigation"><a href="#fit-factors">What matters</a><a href="#why-it-fits">Why InstruMuse</a></nav>
           <div className="site-header__actions">
             <a className="header-link" href="#start-discovery">Explore</a>
+            <MoreMenu />
             <AccountLink />
           </div>
         </div>
