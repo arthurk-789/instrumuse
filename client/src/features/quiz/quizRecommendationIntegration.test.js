@@ -103,13 +103,72 @@ test('rhythm and band answers favor bass and drums over acoustic guitar', () => 
   ));
 });
 
+test('existing classical, melody and portability answers bring violin into the leading matches', () => {
+  const results = recommendationsFor({
+    ...baseAnswers,
+    music: ['classical'],
+    portability: ['veryImportant'],
+    goal: ['performSolo'],
+  });
+  const violin = resultFor(results, 'violin');
+
+  assertStructuredRanking(results);
+  assert.ok(rankOf(results, 'violin') < 3);
+  assert.ok(rankOf(results, 'violin') < rankOf(results, 'electric-guitar'));
+  assert.ok(violin.strengths.some((factor) => factor.factor === 'genres.classical'));
+  assert.ok(violin.explanationFactors.some((factor) => factor.factor === 'practical.portability'));
+});
+
+test('existing jazz/funk melody and ensemble answers bring saxophone into the leading matches', () => {
+  const results = recommendationsFor({
+    ...baseAnswers,
+    music: ['jazzBlues', 'rnbFunk'],
+    budget: ['over700'],
+    portability: ['somewhatImportant'],
+    goal: ['playWithOthers', 'performSolo'],
+  });
+  const saxophone = resultFor(results, 'saxophone');
+
+  assertStructuredRanking(results);
+  assert.ok(rankOf(results, 'saxophone') < 3);
+  assert.ok(rankOf(results, 'saxophone') < rankOf(results, 'acoustic-guitar'));
+  assert.ok(saxophone.explanationFactors.some((factor) =>
+    factor.factor === 'genres.jazz' && factor.impact > 0
+  ));
+  // The quiz's open-ended budget is deliberately conservative, not unlimited.
+  assert.ok(saxophone.constraints.some((constraint) =>
+    constraint.factor === 'startingCost' && constraint.severity === 'medium'
+  ));
+});
+
+test('very quiet practice lowers violin/saxophone fit through the current quiz mapping', () => {
+  const answers = {
+    ...baseAnswers,
+    music: ['classical', 'jazzBlues'],
+    budget: ['over700'],
+    portability: ['somewhatImportant'],
+    goal: ['performSolo'],
+  };
+  const unrestricted = recommendationsFor(answers);
+  const quiet = recommendationsFor({ ...answers, noise: ['veryImportant'] });
+
+  for (const instrumentId of ['violin', 'saxophone']) {
+    const result = resultFor(quiet, instrumentId);
+    assert.ok(result.score < resultFor(unrestricted, instrumentId).score);
+    assert.ok(rankOf(quiet, 'piano-digital-keyboard') < rankOf(quiet, instrumentId));
+    assert.ok(result.constraints.some((constraint) =>
+      constraint.factor === 'quietPractice' && constraint.conflict
+    ));
+  }
+});
+
 test('under-$200 answers mark unaffordable instruments without discarding all matches', () => {
   const budgetAnswers = { ...baseAnswers, budget: ['under200'] };
   const constrained = recommendationsFor(budgetAnswers);
   const generous = recommendationsFor({ ...budgetAnswers, budget: ['over700'] });
 
   assertStructuredRanking(constrained);
-  for (const instrumentId of ['bass-guitar', 'drums']) {
+  for (const instrumentId of ['bass-guitar', 'drums', 'violin', 'saxophone']) {
     const result = resultFor(constrained, instrumentId);
     assert.ok(result.constraints.some((constraint) =>
       constraint.factor === 'startingCost' && constraint.conflict && constraint.severity === 'high'

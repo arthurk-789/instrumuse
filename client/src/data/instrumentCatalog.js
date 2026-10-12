@@ -54,6 +54,32 @@ const catalogDetails = {
       'Some players prefer its role in a group to playing alone.',
     ],
   },
+  violin: {
+    description: 'A portable bowed string instrument for expressive melodies, orchestral music, and folk traditions.',
+    pros: [
+      'Compact and highly portable in its case.',
+      'Expressive melodic instrument for solo and ensemble playing.',
+      'Broad classical and folk repertoire, with uses in other styles.',
+    ],
+    considerations: [
+      'Clear tone and accurate pitch can take time to develop without frets.',
+      'Acoustic volume is not as easily reduced as electronic sound.',
+      'Strings, bridge, and bow need regular care.',
+    ],
+  },
+  saxophone: {
+    description: 'A reed-driven woodwind for jazz, blues, funk, pop, and ensemble music. Alto is the beginner reference here.',
+    pros: [
+      'Strong melodic and solo role, including improvisation.',
+      'Valuable in bands, ensembles, and horn sections.',
+      'Portable in its case compared with larger instrument setups.',
+    ],
+    considerations: [
+      'Naturally loud, without normal headphone practice support.',
+      'Needs usable reeds, routine cleaning, and care for delicate keys.',
+      'Starting setups can cost more; tone and breath control develop with practice.',
+    ],
+  },
   drums: {
     description: 'An acoustic or electronic kit for creating rhythm, groove, and musical energy.',
     pros: [

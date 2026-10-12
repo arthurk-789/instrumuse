@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { instruments } from '../../data/instruments.js';
 import { calculateRecommendations } from './calculateRecommendations.js';
 
 const preference = (desired, importance) => ({ desired, importance });
@@ -33,11 +34,15 @@ const apartmentRockBeginner = {
   goals: { playInBand: preference(1, 0.9) },
 };
 
-test('ranks the five instruments with bounded, explainable scores', () => {
+test('ranks every canonical instrument with bounded, explainable scores', () => {
   const results = calculateRecommendations(apartmentRockBeginner);
 
-  assert.equal(results.length, 5);
-  assert.equal(new Set(results.map((result) => result.instrumentId)).size, 5);
+  assert.equal(results.length, instruments.length);
+  assert.equal(new Set(results.map((result) => result.instrumentId)).size, instruments.length);
+  assert.deepEqual(
+    new Set(results.map((result) => result.instrumentId)),
+    new Set(instruments.map((instrument) => instrument.id)),
+  );
 
   for (let index = 0; index < results.length; index += 1) {
     const result = results[index];
@@ -225,7 +230,7 @@ test('missing preferences do not become implicit negative preferences', () => {
   const sparse = calculateRecommendations({});
   const informed = calculateRecommendations(apartmentRockBeginner);
 
-  assert.equal(sparse.length, 5);
+  assert.equal(sparse.length, instruments.length);
   assert.ok(sparse.every((result) => Number.isFinite(result.score)));
   assert.ok(sparse.every((result) => result.constraints.length === 0));
   assert.ok(sparse[0].confidence.score < informed[0].confidence.score);

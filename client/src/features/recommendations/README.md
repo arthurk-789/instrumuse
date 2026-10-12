@@ -4,6 +4,8 @@
 
 The catalog in `../../data/instruments.js` contains manually curated, provisional product assumptions. Costs are approximate USD beginner-setup amounts, while other attributes use 0–1 values. They should be reviewed with music educators and instrument specialists, then improved using user research, recommendation acceptance, retention, and instrument-change behavior. No initial value is scientifically validated.
 
+The canonical catalog currently covers electric guitar, steel-string acoustic guitar, digital keyboard, bass guitar, acoustic drums, standard acoustic violin, and beginner alto saxophone. Violin and saxophone are ordinary profiles with the same schema and ranking rules, not instrument-specific exceptions. Both are acoustic and have no native headphone-practice support; practice mutes do not change that assumption. Rounded violin ($250 minimum / $500 typical) and alto saxophone ($500 / $1,000) setup costs are provisional planning inputs, not current retailer quotes or price guarantees. Lower `ongoingCost` values represent lower ongoing affordability, not cheaper upkeep.
+
 ## Preference contract
 
 The engine accepts domain attributes, not the current Discovery Quiz's answer text. A future quiz adapter should translate answer IDs to this shape:

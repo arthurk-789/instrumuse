@@ -167,6 +167,77 @@ function DrumDrawing() {
   );
 }
 
+function ViolinDrawing() {
+  return (
+    <>
+      <path className="instrument-diagram__body" d="M218 126C204 120 184 126 181 145C177 163 188 174 197 180L190 187C201 192 202 203 193 209L185 216C168 228 169 250 181 267C194 285 215 292 230 292C245 292 266 285 279 267C291 250 292 228 275 216L267 209C258 203 259 192 270 187L263 180C272 174 283 163 279 145C276 126 256 120 242 126Z" />
+      <path className="instrument-diagram__detail" d="M218 133C203 127 190 133 187 147C184 163 198 172 204 181M242 133C257 127 270 133 273 147C276 163 262 172 256 181M190 221C175 235 178 253 188 266C201 281 218 285 230 285C242 285 259 281 272 266C282 253 285 235 270 221" />
+      <rect className="instrument-diagram__body" x="220" y="74" width="20" height="83" rx="4" />
+      <path className="instrument-diagram__accent" d="M221 89H239L244 199H216Z" />
+      <path className="instrument-diagram__body" d="M220 48H240L238 84H222Z" />
+      <path className="instrument-diagram__body" d="M223 49C215 39 217 25 229 24C242 23 246 38 237 44L235 49Z" />
+      <path className="instrument-diagram__detail" d="M231 31C223 29 222 39 230 39C235 39 237 33 231 31M226 52V80M234 52V80" />
+      {[57, 73].map((y) => (
+        <g key={y}>
+          <path className="instrument-diagram__detail" d={`M208 ${y}H252`} />
+          <ellipse className="instrument-diagram__hardware" cx="207" cy={y} rx="7" ry="4" />
+          <ellipse className="instrument-diagram__hardware" cx="253" cy={y} rx="7" ry="4" />
+        </g>
+      ))}
+      <path className="instrument-diagram__black-key" d="M223 237H237L243 265Q230 277 217 265Z" />
+      <path className="instrument-diagram__key" d="M220 215Q230 210 240 215L244 224H216Z" />
+      <path className="instrument-diagram__detail" d="M224 222Q230 215 236 222" />
+      {[226, 229, 232, 235].map((x) => (
+        <g key={x}>
+          <path className="instrument-diagram__string" d={`M${x} 55V246`} />
+          <circle className="instrument-diagram__hardware" cx={x} cy="245" r="2" />
+        </g>
+      ))}
+      <path className="instrument-diagram__detail" d="M202 195C193 197 203 207 198 215C191 224 193 231 200 232M258 195C267 197 257 207 262 215C269 224 267 231 260 232" />
+      <circle className="instrument-diagram__black-key" cx="202" cy="195" r="2" />
+      <circle className="instrument-diagram__black-key" cx="258" cy="195" r="2" />
+      <ellipse className="instrument-diagram__hardware" cx="204" cy="277" rx="24" ry="11" transform="rotate(12 204 277)" />
+      {/* The bow is a separate accessory, shown beside the instrument. */}
+      <path className="instrument-diagram__body" d="M375 42Q384 35 385 47Q380 153 381 280H377Q377 153 375 42Z" />
+      <path className="instrument-diagram__string" d="M375 46 371 274M373 46 369 274" />
+      <rect className="instrument-diagram__hardware" x="367" y="271" width="16" height="14" rx="2" />
+      <path className="instrument-diagram__detail" d="M377 285V294M373 294H382" />
+    </>
+  );
+}
+
+function SaxophoneDrawing() {
+  return (
+    <>
+      {/* A support accessory connects to the body; it is not part of the tubing. */}
+      <path className="instrument-diagram__detail" d="M92 90C63 25 153 25 134 90L116 127 151 174 251 184M92 90 116 127" />
+      <path className="instrument-diagram__hardware" d="M246 180H255V189H246Z" />
+      <path className="instrument-diagram__accent" d="M211 57C240 44 270 58 267 80C266 95 255 102 248 116L236 110C243 95 257 85 253 76C249 65 231 63 211 70Z" />
+      <path className="instrument-diagram__body" d="M236 109 254 112 278 244C282 264 301 277 318 263C332 252 335 233 333 220L354 215C363 249 350 279 326 292C302 307 276 292 266 274C257 260 256 244 252 226Z" />
+      <path className="instrument-diagram__accent" d="M333 222 340 182 330 163Q350 148 381 159L370 185 355 226Z" />
+      <ellipse className="instrument-diagram__surface" cx="355" cy="164" rx="26" ry="10" transform="rotate(-7 355 164)" />
+      <ellipse className="instrument-diagram__hardware" cx="355" cy="164" rx="18" ry="5" transform="rotate(-7 355 164)" />
+      <path className="instrument-diagram__black-key" d="M180 47 215 54 211 69 179 58Z" />
+      <path className="instrument-diagram__key" d="M180 58 210 64 208 68 180 61Z" />
+      <path className="instrument-diagram__hardware" d="M197 51 204 52 201 66 194 65Z" />
+      <path className="instrument-diagram__detail" d="M196 55 204 57M196 61 202 62M255 121 275 237M242 113 255 94 261 92M252 120 248 110" />
+      {[132, 153, 174, 197, 218].map((y, index) => {
+        const x = 247 + index * 4;
+        return (
+          <g key={y}>
+            <path className="instrument-diagram__detail" d={`M${x} ${y}H${x + 15}`} />
+            <circle className="instrument-diagram__key" cx={x} cy={y} r="7" />
+            <circle className="instrument-diagram__hardware" cx={x} cy={y} r="3" />
+          </g>
+        );
+      })}
+      <path className="instrument-diagram__hardware" d="M267 183 278 188 276 193 267 190Z" />
+      <path className="instrument-diagram__detail" d="M274 241Q288 232 298 245L294 268Q278 273 273 258ZM306 266Q319 260 326 270L321 281Q309 288 302 280ZM274 252 295 252M308 274 324 274" />
+      <path className="instrument-diagram__detail" d="M282 276Q301 294 320 282M263 117 279 210" />
+    </>
+  );
+}
+
 // Callouts are keyed by the same physical-part IDs as the orientation content.
 // Each entry is [label x, label y, part x, part y].
 const diagrams = {
@@ -247,6 +318,40 @@ const diagrams = {
       throne: [418, 31, 382, 68],
       pedals: [220, 330, 295, 311],
       sticks: [246, 28, 293, 56],
+    },
+  },
+  violin: {
+    Drawing: ViolinDrawing,
+    markers: {
+      body: [127, 253, 183, 256],
+      neck: [302, 107, 240, 105],
+      fingerboard: [137, 153, 221, 160],
+      scroll: [178, 25, 229, 32],
+      pegbox: [286, 34, 239, 61],
+      'tuning-pegs': [302, 73, 253, 73],
+      strings: [312, 184, 234, 189],
+      bridge: [321, 218, 239, 219],
+      tailpiece: [312, 291, 237, 265],
+      'fine-tuners': [312, 253, 236, 245],
+      'chin-rest': [161, 317, 203, 280],
+      'f-holes': [126, 204, 198, 215],
+      bow: [433, 154, 380, 154],
+    },
+  },
+  saxophone: {
+    Drawing: SaxophoneDrawing,
+    markers: {
+      mouthpiece: [164, 22, 184, 51],
+      reed: [156, 93, 184, 61],
+      ligature: [239, 23, 200, 57],
+      neck: [308, 57, 256, 71],
+      body: [205, 257, 260, 240],
+      keys: [190, 143, 251, 153],
+      'key-guards': [290, 328, 286, 253],
+      bell: [420, 145, 369, 162],
+      'octave-key': [324, 105, 254, 96],
+      'thumb-rest': [335, 196, 273, 189],
+      'neck-strap': [75, 140, 104, 109],
     },
   },
 };

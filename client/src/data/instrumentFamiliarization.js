@@ -6,6 +6,14 @@
 // https://www.fmicassets.com/Damroot/Original/10001/OM_leg_bass_2011_Owner%27s_Manual_For_Fender_Basses_English.pdf
 // https://hub.yamaha.com/pianos/p-digital/whats-the-difference-between-a-digital-keyboard-and-a-digital-piano/
 // https://www.yamaha.com/en/musical_instrument_guide/drums/mechanism/
+// Violin and saxophone structure and everyday-care references (orientation only):
+// https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/
+// https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism002.html
+// https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism003.html
+// https://www.yamaha.com/en/musical_instrument_guide/violin/maintenance/
+// https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/
+// https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/mechanism002.html
+// https://www.yamaha.com/en/musical_instrument_guide/saxophone/maintenance/maintenance002.html
 
 export const instrumentFamiliarization = {
   'electric-guitar': {
@@ -346,6 +354,159 @@ export const instrumentFamiliarization = {
         'Bass may use fewer notes than a lead part, but timing and consistency still matter greatly.',
         'Its role is often easier to understand when heard alongside drums and the rest of a band.',
         'String thickness, neck length, and instrument weight can take time to feel familiar.',
+      ],
+    },
+  },
+  violin: {
+    id: 'violin',
+    name: 'Violin',
+    family: 'Bowed acoustic string instrument',
+    diagramType: 'violin',
+    overview: {
+      description: 'A compact, usually four-string instrument with a high melodic register. A bow sets the strings vibrating, and the hollow body projects the sound acoustically.',
+      musicalRole: 'Carries expressive melodies and solo lines, or joins other instruments in an ensemble.',
+      whyChoose: 'May appeal if you are drawn to an expressive melodic voice, from orchestral music to folk traditions and contemporary styles.',
+      commonUses: ['Classical', 'Folk / Fiddle', 'Film music', 'Pop', 'Jazz'],
+    },
+    parts: [
+      { id: 'body', name: 'Body', description: 'The hollow wooden section that resonates and projects the strings’ vibration.' },
+      { id: 'neck', name: 'Neck', description: 'The section connecting the body to the pegbox and supporting the fingerboard.' },
+      { id: 'fingerboard', name: 'Fingerboard', description: 'The smooth surface beneath the strings. A standard violin has no frets.' },
+      { id: 'scroll', name: 'Scroll', description: 'The carved spiral at the top of the instrument.' },
+      { id: 'pegbox', name: 'Pegbox', description: 'The section below the scroll that houses the tuning pegs.' },
+      { id: 'tuning-pegs', name: 'Tuning pegs', description: 'Mechanisms that hold the string ends and adjust string tension and pitch.' },
+      { id: 'strings', name: 'Strings', description: 'Usually four strings of different thicknesses and pitches, stretched between pegs and tailpiece.' },
+      { id: 'bridge', name: 'Bridge', description: 'The shaped wooden support that holds the strings above the body and transfers vibration to it.' },
+      { id: 'tailpiece', name: 'Tailpiece', description: 'The fitting near the bottom of the body that anchors the strings.' },
+      { id: 'fine-tuners', name: 'Fine tuners', description: 'Small adjusters for precise pitch changes. Their number and placement vary by violin.' },
+      { id: 'chin-rest', name: 'Chin rest', description: 'A shaped fitting on the lower body that provides a contact surface near the player’s chin.' },
+      { id: 'f-holes', name: 'F-holes', description: 'The two curved openings in the top of the body, named for their shape.' },
+      { id: 'bow', name: 'Bow', description: 'A separate stick with a ribbon of hair that sets the strings vibrating through friction.' },
+    ],
+    terms: [
+      { term: 'Bow', definition: 'The separate hair-strung accessory used to set the strings vibrating.' },
+      { term: 'Fingerboard', definition: 'The fretless surface beneath the strings along the neck.' },
+      { term: 'Bridge', definition: 'The wooden support carrying string vibration into the body.' },
+      { term: 'Tuning peg', definition: 'A mechanism in the pegbox that changes a string’s tension and pitch.' },
+      { term: 'Fine tuner', definition: 'A small adjuster for finer changes to a string’s pitch.' },
+      { term: 'Open string', definition: 'A string sounding at its full length, without a finger shortening it.' },
+      { term: 'Pitch', definition: 'How high or low a musical sound is.' },
+      { term: 'Intonation', definition: 'Playing notes accurately in tune.' },
+      { term: 'Rosin', definition: 'A resin applied to bow hair to help it grip the strings.' },
+      { term: 'Shoulder rest', definition: 'A removable support accessory fitted beneath the violin; separate from the instrument itself.' },
+      { term: 'Chin rest', definition: 'The fitted contact surface on the lower part of the violin body.' },
+    ],
+    configuration: {
+      description: 'A standard violin makes sound without power or an amplifier. Its usual setup includes a bow, rosin, a protective case, and a tuning method. A shoulder rest is a separate accessory. Practice mutes can reduce volume, but do not make an acoustic violin silent.',
+      chains: [],
+    },
+    roles: [
+      { name: 'Melody & solo lines', description: 'Its high register and expressive sound can bring a tune to the foreground.' },
+      { name: 'Orchestra & ensemble', description: 'Violin sections and smaller groups share melodies and build harmony across several instruments.' },
+      { name: 'Folk & improvisation', description: 'Often called a fiddle in folk traditions; also contributes melodic ideas, fills, and improvised solos in some styles.' },
+    ],
+    concepts: [
+      { name: 'Four-string standard tuning', description: 'The common open-string names, from lowest to highest pitch. This is a reference, not a tuning exercise.', callout: 'G · D · A · E' },
+      { name: 'A fretless fingerboard', description: 'There are no metal frets to mark note positions. Accurate pitch develops as part of learning later.' },
+      { name: 'Bow, bridge & resonance', description: 'Bow friction starts string vibration. The bridge passes that vibration into the body, making it audible in the room.' },
+      { name: 'Expression & phrasing', description: 'Changes in sound and how musical lines flow give the violin its expressive character.' },
+    ],
+    equipment: [
+      { name: 'Violin', category: 'essential', description: 'A suitably sized, playable instrument with intact strings and bridge.' },
+      { name: 'Bow', category: 'essential', description: 'The separate accessory used with the violin’s strings.' },
+      { name: 'Rosin', category: 'essential', description: 'Helps bow hair grip the strings.' },
+      { name: 'Case', category: 'essential', description: 'Protects the instrument and bow during storage and transport.' },
+      { name: 'Tuner or tuning method', category: 'essential', description: 'Provides a pitch reference for regular tuning.' },
+      { name: 'Shoulder rest', category: 'useful', description: 'An optional support accessory; suitability depends on the player and setup.' },
+      { name: 'Cleaning cloth & spare strings', category: 'useful', description: 'Everyday care supplies and replacements for strings that wear or break.' },
+      { name: 'Practice mute', category: 'optional', description: 'Can reduce acoustic volume, but cannot provide silent or headphone practice.' },
+    ],
+    expectations: {
+      ownership: [
+        { name: 'Space', description: 'The instrument is compact, but a clear area is needed around the bow.' },
+        { name: 'Noise', description: 'Sound projects into the room. Acoustic volume is less adjustable than electronic volume, with no native headphone option.' },
+        { name: 'Portability', description: 'Violin and bow travel together in a compact protective case.' },
+        { name: 'Setup & upkeep', description: 'Expect regular tuning and care of the strings, bridge, bow hair, and wooden body. An instructor or shop can help with setup issues.' },
+      ],
+      beginnerNotes: [
+        'A clear early sound can take patience while bow coordination and pitch accuracy develop.',
+        'The lack of frets creates expressive possibilities as well as a different early learning curve.',
+        'You can enjoy violin alone or with others; it is not limited to an orchestral path.',
+      ],
+    },
+  },
+  saxophone: {
+    id: 'saxophone',
+    name: 'Saxophone',
+    family: 'Reed-driven woodwind instrument',
+    diagramType: 'saxophone',
+    overview: {
+      description: 'A woodwind instrument whose sound begins with a vibrating reed on a mouthpiece. Keys change the sounding pitch. Alto saxophone is a common beginner choice and the reference for this overview.',
+      musicalRole: 'Carries melodies, improvised solos, and rhythmic horn-section accents in many styles.',
+      whyChoose: 'May appeal if you enjoy a prominent melodic voice and the interplay of solo lines, groove, and ensemble music.',
+      commonUses: ['Jazz', 'Blues', 'Funk', 'Pop', 'R&B', 'Concert band'],
+    },
+    parts: [
+      { id: 'mouthpiece', name: 'Mouthpiece', description: 'The part at the top that holds the reed and connects to the neck.' },
+      { id: 'reed', name: 'Reed', description: 'A thin strip, often cane or synthetic material, whose vibration starts the sound.' },
+      { id: 'ligature', name: 'Ligature', description: 'The fitting that holds the reed against the mouthpiece.' },
+      { id: 'neck', name: 'Neck', description: 'The curved, removable section joining the mouthpiece to the body.' },
+      { id: 'body', name: 'Body', description: 'The main tube with tone holes, rods, and key mechanisms.' },
+      { id: 'keys', name: 'Keys', description: 'Linked controls that open and close tone holes to change the sounding pitch.' },
+      { id: 'key-guards', name: 'Key guards', description: 'Protective frames around some exposed keys; not handles for carrying the instrument.' },
+      { id: 'bell', name: 'Bell', description: 'The flared opening at the end of the instrument’s tube.' },
+      { id: 'octave-key', name: 'Octave key', description: 'Part of a mechanism that helps the instrument speak in a higher register.' },
+      { id: 'thumb-rest', name: 'Thumb rest', description: 'A support on the rear of the body for the right thumb; shown schematically in the diagram.' },
+      { id: 'neck-strap', name: 'Neck strap', description: 'A separate support accessory that clips to the instrument and helps carry its weight.' },
+    ],
+    terms: [
+      { term: 'Reed', definition: 'The thin, replaceable vibrating strip attached to the mouthpiece.' },
+      { term: 'Mouthpiece', definition: 'The component that holds the reed and directs air into the instrument.' },
+      { term: 'Ligature', definition: 'The fitting securing the reed to the mouthpiece.' },
+      { term: 'Embouchure', definition: 'The way the mouth interacts with the mouthpiece and reed.' },
+      { term: 'Octave key', definition: 'A control linked to small vents that support a higher register.' },
+      { term: 'Fingering', definition: 'The combination of keys associated with a particular note.' },
+      { term: 'Tone', definition: 'The character or quality of a sound, such as warm, bright, or breathy.' },
+      { term: 'Breath support', definition: 'The controlled airflow that supports the instrument’s sound; developed during learning later.' },
+      { term: 'Neck strap', definition: 'A separate accessory supporting some of the instrument’s weight.' },
+      { term: 'Key', definition: 'A lever or linked control that opens or closes a tone hole.' },
+    ],
+    configuration: {
+      description: 'An acoustic saxophone needs no amplifier. The body, neck, mouthpiece, reed, and ligature work together, with a neck strap for support. This overview uses alto saxophone; other saxophone sizes have different ranges and dimensions. There is no normal silent headphone setup.',
+      chains: [],
+    },
+    roles: [
+      { name: 'Melody, solos & improvisation', description: 'A strong melodic voice that can carry a tune, develop improvised ideas, or take a featured solo.' },
+      { name: 'Horn sections & ensembles', description: 'Works with other saxophones, brass, and rhythm-section instruments in jazz, funk, pop, and concert bands.' },
+      { name: 'Rhythmic accents & fills', description: 'Short melodic phrases and coordinated section accents add movement around a song’s main line.' },
+    ],
+    concepts: [
+      { name: 'A woodwind, despite its metal body', description: 'The reed-and-mouthpiece sound source places the saxophone in the woodwind family.' },
+      { name: 'One reed, many pitches', description: 'Air sets the reed vibrating, while the key system changes the effective length of the sounding tube.' },
+      { name: 'Alto as a starting reference', description: 'Alto is a common beginner saxophone. The family also includes soprano, tenor, and baritone models.' },
+      { name: 'Sound & control develop together', description: 'Recognizable notes may arrive relatively early, while tone, airflow, and coordination continue to develop.' },
+    ],
+    equipment: [
+      { name: 'Saxophone', category: 'essential', description: 'A playable instrument; alto is the beginner reference used here.' },
+      { name: 'Mouthpiece & ligature', category: 'essential', description: 'Required components that may already be included with the instrument.' },
+      { name: 'Reeds', category: 'essential', description: 'Compatible, usable reeds are a normal consumable part of the setup.' },
+      { name: 'Neck strap', category: 'essential', description: 'Supports the instrument’s weight while it is held.' },
+      { name: 'Case', category: 'essential', description: 'Protects the instrument and its mechanically delicate keys in transit.' },
+      { name: 'Cleaning swab & reed storage', category: 'useful', description: 'Supplies for removing moisture and storing reeds safely after use.' },
+      { name: 'Extra reeds & cork grease', category: 'useful', description: 'Replacement reeds and a suitable product for the neck cork, used according to the instrument’s guidance.' },
+      { name: 'Stand or mouthpiece cap', category: 'optional', description: 'Extras for supported breaks or protection; neither replaces a case for transport.' },
+    ],
+    expectations: {
+      ownership: [
+        { name: 'Space', description: 'Needs room to hold the instrument comfortably and a safe place for its case.' },
+        { name: 'Noise', description: 'Naturally projects a strong acoustic sound. Shared homes and quiet apartments need consideration.' },
+        { name: 'Portability', description: 'An alto in its case is portable, though bulkier than a violin and less compact than it looks without the case.' },
+        { name: 'Setup & upkeep', description: 'Expect assembly, reed replacement, and swabbing or drying after use. Delicate keys and pads need careful handling and occasional professional attention.' },
+      ],
+      beginnerNotes: [
+        'A first recognizable note and a confident, consistent tone are different milestones; both can develop at your pace.',
+        'Embouchure, airflow, and finger coordination become part of learning, not this orientation.',
+        'A neck strap, dry instrument, and protected reed are ordinary parts of ownership, not advanced extras.',
       ],
     },
   },
