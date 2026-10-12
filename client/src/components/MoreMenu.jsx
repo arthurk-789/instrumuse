@@ -1,5 +1,6 @@
 import DropdownMenu from './DropdownMenu';
 import InstrumentCatalogLink from './InstrumentCatalogLink';
+import InstrumentComparisonLink from './InstrumentComparisonLink';
 import { useAuth } from '../features/auth/AuthContext.js';
 
 function MoreMenu() {
@@ -23,6 +24,7 @@ function MoreMenu() {
         {({ closeMenu }) => (
           <div className="dropdown-menu__group">
             <InstrumentCatalogLink className="dropdown-menu__item" role="menuitem" tabIndex={-1} onClick={closeMenu}>Instrument Catalog</InstrumentCatalogLink>
+            <InstrumentComparisonLink className="dropdown-menu__item" role="menuitem" tabIndex={-1} onClick={closeMenu}>Compare Instruments</InstrumentComparisonLink>
           </div>
         )}
       </DropdownMenu>

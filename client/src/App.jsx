@@ -8,6 +8,7 @@ import GetStartedPage from './pages/GetStartedPage';
 import AccountPage from './pages/AccountPage';
 import InstrumentFamiliarizationPage from './pages/InstrumentFamiliarizationPage';
 import InstrumentCatalogPage from './pages/InstrumentCatalogPage';
+import InstrumentComparisonPage from './pages/InstrumentComparisonPage';
 import ProductComingSoonPage from './pages/ProductComingSoonPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import SignedOutRoute from './components/SignedOutRoute';
@@ -25,6 +26,8 @@ function App() {
           {/* Add all future product-only routes inside this shared guard. */}
           <Route element={<ProtectedRoute/>}>
             <Route path='/instruments' element={<InstrumentCatalogPage/>}/>
+            <Route path='/instruments/:instrumentId' element={<InstrumentFamiliarizationPage informational/>}/>
+            <Route path='/compare' element={<InstrumentComparisonPage/>}/>
             <Route path='/discovery' element={<DiscoveryQuizPage/>}/>
             <Route path='/results' element={<RecommendationResultsPage/>}/>
             <Route path='/choose/:instrumentId' element={<InstrumentFamiliarizationPage/>}/>

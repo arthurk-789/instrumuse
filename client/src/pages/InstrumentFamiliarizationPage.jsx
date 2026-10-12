@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import ArrowIcon from '../components/ArrowIcon';
 import ProductLayout from '../components/ProductLayout';
 import SectionLabel from '../components/SectionLabel';
 import FamiliarizationSection from '../components/instrument-familiarization/FamiliarizationSection';
 import InstrumentParts from '../components/instrument-familiarization/InstrumentParts';
 import { instrumentFamiliarization } from '../data/instrumentFamiliarization.js';
+import { instruments } from '../data/instruments.js';
 import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 
 const sectionLinks = [
@@ -24,27 +25,29 @@ const equipmentCategories = [
   { id: 'optional', label: 'Optional', description: 'Extras for your situation.' },
 ];
 
-function FamiliarizationRecovery({ hasResults, unsupported }) {
+function FamiliarizationRecovery({ hasResults, unsupported, informational = false }) {
+  const location = useLocation();
   const headingRef = useRef(null);
 
   useEffect(() => { headingRef.current?.focus(); }, [unsupported, hasResults]);
 
   return (
-    <ProductLayout currentStage={hasResults ? 'choose' : 'discover'} completedStages={hasResults ? ['discover'] : []} headerActions={<Link className="product-header__exit" to="/">Home</Link>}>
+    <ProductLayout showJourneyStepper={!informational} currentStage={hasResults ? 'choose' : 'discover'} completedStages={hasResults ? ['discover'] : []} headerActions={<Link className="product-header__exit" to="/">Home</Link>}>
       <main className="results-page__main">
         <section className="results-page__empty" aria-labelledby="instrument-recovery-title">
-          <SectionLabel>Instrument discovery</SectionLabel>
+          <SectionLabel>{informational ? 'Instrument guide' : 'Instrument discovery'}</SectionLabel>
           <h1 id="instrument-recovery-title" ref={headingRef} tabIndex={-1}>{unsupported ? 'That instrument isn’t here.' : 'Start with your matches.'}</h1>
-          <p>{hasResults ? 'Return to your recommendations to explore an available instrument.' : 'Complete discovery first, then get to know the instruments that fit you.'}</p>
-          <Link className="button button--primary" to={hasResults ? '/results' : '/discovery'}>{hasResults ? 'Back to My Matches' : 'Start the discovery'}</Link>
+          <p>{informational ? 'Return to comparison to explore a supported instrument.' : hasResults ? 'Return to your recommendations to explore an available instrument.' : 'Complete discovery first, then get to know the instruments that fit you.'}</p>
+          <Link className="button button--primary" to={informational ? '/compare' : hasResults ? '/results' : '/discovery'} state={informational ? location.state : undefined}>{informational ? 'Back to comparison' : hasResults ? 'Back to My Matches' : 'Start the discovery'}</Link>
         </section>
       </main>
     </ProductLayout>
   );
 }
 
-function InstrumentOrientation({ instrument }) {
+function InstrumentOrientation({ instrument, informational = false }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { recommendations, selectedInstrumentId, exploreInstrument, selectInstrument, clearCandidateInstrument, getStarted } = useDiscoveryJourney();
   const headingRef = useRef(null);
   const confirmationRef = useRef(null);
@@ -56,13 +59,29 @@ function InstrumentOrientation({ instrument }) {
 
   useEffect(() => {
     // Direct links to a recommended instrument should establish the same candidate as the card CTA.
-    exploreInstrument(instrument.id);
+    if (!informational) exploreInstrument(instrument.id);
     headingRef.current?.focus();
     // React Router preserves scroll across pages; start each instrument at its introduction.
     window.scrollTo(0, 0);
-  }, [instrument.id, exploreInstrument]);
+  }, [instrument.id, exploreInstrument, informational]);
+
+  function backToComparison() {
+    const comparisonState = location.state;
+    // Only app-created comparison links opt into history navigation. Direct visits use the route fallback.
+    if (Array.isArray(comparisonState?.comparisonInstrumentIds) && window.history.state?.idx > 0) navigate(-1);
+    else navigate('/compare', { state: comparisonState, replace: true });
+  }
+
+  function navigateToSection(event, sectionId) {
+    if (!informational || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Section jumps must not add entries between the instrument guide and its comparison page.
+    navigate(`${location.pathname}${location.search}#${sectionId}`, { replace: true, state: location.state });
+    document.getElementById(sectionId)?.scrollIntoView({ block: 'start' });
+  }
 
   function selectStage(stage) {
+    if (informational) return;
     if (stage === 'discover') navigate('/discovery');
     if (stage === 'choose') {
       clearCandidateInstrument();
@@ -73,16 +92,18 @@ function InstrumentOrientation({ instrument }) {
   }
 
   function confirmInstrument() {
+    if (informational) return;
     selectInstrument(instrument.id);
   }
 
   useEffect(() => {
-    if (isConfirmed && !previouslyConfirmedRef.current) confirmationRef.current?.focus();
+    if (!informational && isConfirmed && !previouslyConfirmedRef.current) confirmationRef.current?.focus();
     previouslyConfirmedRef.current = isConfirmed;
-  }, [isConfirmed]);
+  }, [isConfirmed, informational]);
 
   return (
     <ProductLayout
+      showJourneyStepper={!informational}
       currentStage="choose"
       completedStages={completedStages}
       availableStages={isPrepared ? ['learn'] : currentChoice ? ['get-started'] : []}
@@ -90,11 +111,15 @@ function InstrumentOrientation({ instrument }) {
       headerActions={<Link className="product-header__exit" to="/">Home</Link>}
     >
       <main className="familiarization-page">
-        <Link className="familiarization-back" to="/results" onClick={clearCandidateInstrument}>Back to My Matches</Link>
+        {informational ? (
+          <button className="familiarization-back" type="button" onClick={backToComparison}>Back to comparison</button>
+        ) : (
+          <Link className="familiarization-back" to="/results" onClick={clearCandidateInstrument}>Back to My Matches</Link>
+        )}
 
         <section className="familiarization-hero" id="instrument-overview" aria-labelledby="instrument-title">
           <div className="familiarization-hero__copy">
-            <SectionLabel>Meet your instrument</SectionLabel>
+            <SectionLabel>{informational ? 'Instrument guide' : 'Meet your instrument'}</SectionLabel>
             <p className="familiarization-hero__family">{instrument.family}</p>
             <h1 id="instrument-title" ref={headingRef} tabIndex={-1}>{instrument.name}</h1>
             <p className="familiarization-hero__description">{instrument.overview.description}</p>
@@ -110,10 +135,10 @@ function InstrumentOrientation({ instrument }) {
           </aside>
         </section>
 
-        {currentChoice && !isConfirmed && <p className="familiarization-current-choice">Your current choice is <strong>{currentChoice.instrumentName}</strong>. Exploring this option won’t change it until you confirm.</p>}
+        {!informational && currentChoice && !isConfirmed && <p className="familiarization-current-choice">Your current choice is <strong>{currentChoice.instrumentName}</strong>. Exploring this option won’t change it until you confirm.</p>}
 
         <nav className="familiarization-nav" aria-label="Explore this instrument">
-          {sectionLinks.map((section) => <a href={`#${section.id}`} key={section.id}>{section.label}</a>)}
+          {sectionLinks.filter((section) => !informational || section.id !== 'instrument-selection').map((section) => <a href={`#${section.id}`} key={section.id} onClick={(event) => navigateToSection(event, section.id)}>{section.label}</a>)}
         </nav>
 
         <FamiliarizationSection id="instrument-parts" label="01 / Get acquainted" title="Know the instrument." description="Select a part to see what it is and where it belongs.">
@@ -193,7 +218,7 @@ function InstrumentOrientation({ instrument }) {
           </div>
         </FamiliarizationSection>
 
-        <section className="familiarization-selection-frame" id="instrument-selection" aria-labelledby="instrument-selection-title">
+        {!informational && <section className="familiarization-selection-frame" id="instrument-selection" aria-labelledby="instrument-selection-title">
           <div className="familiarization-selection">
             <SectionLabel>{isConfirmed ? 'Choose complete' : 'Your choice'}</SectionLabel>
             <h2 id="instrument-selection-title" ref={confirmationRef} tabIndex={-1}>{isConfirmed ? `${instrument.name} selected.` : 'Does this feel like your starting point?'}</h2>
@@ -208,22 +233,23 @@ function InstrumentOrientation({ instrument }) {
               )}
             </div>
           </div>
-        </section>
+        </section>}
       </main>
     </ProductLayout>
   );
 }
 
-function InstrumentFamiliarizationPage() {
+function InstrumentFamiliarizationPage({ informational = false }) {
   const { instrumentId } = useParams();
   const { recommendations } = useDiscoveryJourney();
-  // Guard object lookup as well as recommendation membership, including unknown URLs.
+  // Informational routes use canonical instruments; choosing still requires a recommendation.
   const instrument = Object.hasOwn(instrumentFamiliarization, instrumentId) ? instrumentFamiliarization[instrumentId] : null;
   const hasResults = recommendations.length > 0;
   const isRecommended = recommendations.some((match) => match.instrumentId === instrumentId);
+  const isSupported = instruments.some((candidate) => candidate.id === instrumentId);
 
-  if (!instrument || !isRecommended) return <FamiliarizationRecovery hasResults={hasResults} unsupported={!instrument} />;
-  return <InstrumentOrientation key={instrument.id} instrument={instrument} />;
+  if (!instrument || !isSupported || (!informational && !isRecommended)) return <FamiliarizationRecovery hasResults={hasResults} unsupported={!instrument || !isSupported} informational={informational} />;
+  return <InstrumentOrientation key={`${informational ? 'information' : 'choose'}-${instrument.id}`} instrument={instrument} informational={informational} />;
 }
 
 export default InstrumentFamiliarizationPage;
