@@ -431,6 +431,7 @@ svg { @apply h-5 w-5; }
 .quiz-progress__track { @apply mt-3 flex gap-2; }
 .quiz-progress__segment { @apply h-1.5 flex-1 rounded-full bg-border transition-all duration-300; }
 .quiz-progress__segment.is-filled { background: linear-gradient(to right, #0052FF, #4D7CFF); }
+.quiz-progress__segment.is-current { @apply bg-accent/20 ring-1 ring-accent; }
 
 .quiz-card { @apply overflow-hidden rounded-2xl border border-border bg-card shadow-[0_20px_25px_rgba(0,0,0,0.1)]; animation: quizStepIn 350ms cubic-bezier(0.16,1,0.3,1) both; }
 .quiz-card__body { @apply p-6; }
@@ -585,7 +586,10 @@ svg { @apply h-5 w-5; }
 .account-form__field input[aria-invalid="true"] { @apply border-accent; }
 .account-form__hint { @apply text-xs leading-relaxed text-muted-foreground; }
 .account-form__error { @apply rounded-lg border-l-2 border-accent bg-accent/5 px-3 py-2 text-sm font-medium leading-relaxed text-foreground; }
-.account-form__submit { @apply mt-1 min-h-14 w-full; }
+.account-form__availability { @apply mt-1 flex items-start gap-3 rounded-xl border border-accent/20 bg-accent/5 p-4; }
+.account-form__availability > svg { @apply mt-0.5 h-5 w-5 shrink-0 text-accent; }
+.account-form__availability-title { @apply text-sm font-semibold text-foreground; }
+.account-form__availability-description { @apply mt-1 text-xs leading-relaxed text-muted-foreground; }
 .account-card__switch-copy { @apply mt-7 text-center text-sm text-muted-foreground; }
 .account-card__switch-copy button { @apply min-h-11 rounded-lg px-1 font-semibold text-accent underline underline-offset-4 transition-colors duration-200; }
 .account-card__switch-copy button:hover { @apply text-foreground; }

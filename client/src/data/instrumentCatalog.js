@@ -77,7 +77,7 @@ const catalogDetails = {
     considerations: [
       'Naturally loud, without normal headphone practice support.',
       'Needs usable reeds, routine cleaning, and care for delicate keys.',
-      'Starting setups can cost more; tone and breath control develop with practice.',
+      'Starting setups can cost more. Tone and breath control develop with practice.',
     ],
   },
   drums: {
@@ -88,7 +88,7 @@ const catalogDetails = {
       'Electronic kits offer adjustable sound and headphone use.',
     ],
     considerations: [
-      'Acoustic kits are loud; electronic pads still make noise.',
+      'Acoustic kits are loud, and electronic pads still make noise.',
       'A kit needs floor space and several pieces of equipment.',
       'Coordinating hands and feet takes practice.',
     ],

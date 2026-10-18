@@ -34,7 +34,7 @@ const detailSections = [
   {
     id: 'equipment',
     title: 'Core equipment',
-    description: 'The essentials from Get Started. Bundles vary; some items may already come with your instrument.',
+    description: 'The essentials from Get Started. Bundles vary. Some items may already come with your instrument.',
     rows: [{
       id: 'essentials',
       label: 'Beginner setup',
@@ -191,7 +191,7 @@ function InstrumentComparisonPage() {
         <aside className="comparison-note" aria-label="About these comparisons">
           <h2>A starting point, not a verdict.</h2>
           <p>These descriptions reflect typical beginner setups, not fixed rules or personal match scores. Costs are approximate USD estimates. Support, equipment, and practice can change your experience.</p>
-          <p>Drum attributes describe an acoustic kit; an electronic alternative appears under equipment. Headphone practice always depends on compatible equipment, and physical playing noise may remain.</p>
+          <p>Drum attributes describe an acoustic kit. An electronic alternative appears under equipment. Headphone practice always depends on compatible equipment, and physical playing noise may remain.</p>
         </aside>
       </main>
     </ProductLayout>

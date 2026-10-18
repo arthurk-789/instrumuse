@@ -7,7 +7,11 @@ function QuizProgress({ current, completed, total, complete }) {
       </div>
       <div className="quiz-progress__track" role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={completed} aria-valuetext={`${completed} of ${total} questions completed`}>
         {Array.from({ length: total }, (_, index) => (
-          <span className={`quiz-progress__segment${index < completed ? ' is-filled' : ''}`} key={index} />
+          <span
+            className={`quiz-progress__segment${index < completed ? ' is-filled' : ''}${!complete && index === current - 1 ? ' is-current' : ''}`}
+            aria-current={!complete && index === current - 1 ? 'step' : undefined}
+            key={index}
+          />
         ))}
       </div>
     </div>

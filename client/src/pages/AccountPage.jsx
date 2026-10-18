@@ -1,17 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import ProductLayout from '../components/ProductLayout';
 import SectionLabel from '../components/SectionLabel';
-import { useAuth } from '../features/auth/AuthContext.js';
 import { validateAccountForm } from '../features/auth/validateAccountForm.js';
-import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 
 const emptyForm = { email: '', password: '', confirmPassword: '' };
 
 function AccountPage() {
-  const navigate = useNavigate();
-  const { startPrototypeSession } = useAuth();
-  const { resetDiscovery } = useDiscoveryJourney();
   const [mode, setMode] = useState('signup');
   const [form, setForm] = useState(emptyForm);
   const [touched, setTouched] = useState({});
@@ -41,21 +36,7 @@ function AccountPage() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    const nextErrors = validateAccountForm(form, mode);
-    setTouched({ email: true, password: true, confirmPassword: isSignup });
-
-    if (Object.keys(nextErrors).length > 0) {
-      event.currentTarget.elements.namedItem(Object.keys(nextErrors)[0])?.focus();
-      return;
-    }
-
-    // Nothing is sent, persisted, or verified. Only the validated email enters the in-memory session.
-    const email = form.email.trim();
-    setForm(emptyForm);
-    setTouched({});
-    resetDiscovery();
-    startPrototypeSession(email);
-    navigate('/discovery', { replace: true });
+    // Account forms remain inactive until real backend authentication is integrated.
   }
 
   return (
@@ -67,7 +48,7 @@ function AccountPage() {
         <div className="account-page__intro">
           <SectionLabel>Your account</SectionLabel>
           <h1 ref={headingRef} tabIndex={-1}>Your music journey, in one place.</h1>
-          <p>Continue with a temporary demo session. No account is created or verified. Your email stays in memory until logout or refresh; passwords are never sent or saved.</p>
+          <p>Explore InstruMuse without an account. Account features are coming soon. These forms are not active yet.</p>
         </div>
 
         <section className="account-card" aria-labelledby="account-form-title">
@@ -78,7 +59,7 @@ function AccountPage() {
 
           <div className="account-card__heading">
             <h2 id="account-form-title">{isSignup ? 'Create your account' : 'Log in to InstruMuse'}</h2>
-            <p>{isSignup ? 'Start with a few details, then discover your fit.' : 'Any valid email and non-empty password can continue in this demo.'}</p>
+            <p id="account-coming-soon">Accounts coming soon. You can use the full app without signing in.</p>
           </div>
 
           <form className="account-form" onSubmit={handleSubmit} noValidate>
@@ -101,7 +82,16 @@ function AccountPage() {
               </div>
             )}
 
-            <button className="button button--primary account-form__submit" type="submit">{isSignup ? 'Create Account' : 'Log In'}</button>
+            <div className="account-form__availability" role="status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <div>
+                <p className="account-form__availability-title">Accounts coming soon</p>
+                <p className="account-form__availability-description">Sign up and log in are not available yet.</p>
+              </div>
+            </div>
           </form>
 
           <p className="account-card__switch-copy">

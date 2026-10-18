@@ -1,12 +1,8 @@
 import DropdownMenu from './DropdownMenu';
 import InstrumentCatalogLink from './InstrumentCatalogLink';
 import InstrumentComparisonLink from './InstrumentComparisonLink';
-import { useAuth } from '../features/auth/AuthContext.js';
 
 function MoreMenu() {
-  const { isAuthenticated } = useAuth();
-  if (!isAuthenticated) return null;
-
   return (
     <div className="more-menu">
       <DropdownMenu

@@ -5,7 +5,7 @@ import SectionLabel from '../components/SectionLabel';
 import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 
 const stages = {
-  learn: { label: 'Learn', title: 'Your first notes are next.', description: 'Your preparation is complete. Guided learning is coming soon; there are no lessons to start just yet.' },
+  learn: { label: 'Learn', title: 'Your first notes are next.', description: 'Your preparation is complete. Guided learning is coming soon. There are no lessons to start just yet.' },
   progress: { label: 'Progress', title: 'Room to grow, at your pace.', description: 'Progress tracking is coming soon. Your journey starts with finding an instrument that fits.' },
 };
 

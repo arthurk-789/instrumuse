@@ -159,7 +159,7 @@ function InstrumentPreparation({ content }) {
                   <p>Changing setup clears these preparation checks.</p>
                 </fieldset>
               )}
-              <p className="preparation-notice">A simple preparation list, not a shopping list. Check items only when you have them; your checks stay here while you explore the app.</p>
+              <p className="preparation-notice">A simple preparation list, not a shopping list. Check items only when you have them. Your checks stay here while you explore the app.</p>
               {equipmentCategories.map((category) => {
                 const items = content.equipment[category.id];
                 if (items.length === 0) return null;

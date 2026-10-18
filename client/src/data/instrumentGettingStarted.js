@@ -44,7 +44,7 @@ const drumSharedCare = [
   {
     id: 'stable-hardware',
     title: 'Keep hardware stable',
-    description: 'Check stands, clamps, and pedals before use. Tighten as the maker directs; excessive force can damage hardware.',
+    description: 'Check stands, clamps, and pedals before use. Tighten as the maker directs. Excessive force can damage hardware.',
   },
   {
     id: 'clear-paths',
@@ -60,7 +60,7 @@ export const instrumentGettingStarted = {
       essential: [
         { id: 'guitar', name: 'Electric guitar', description: 'Your instrument, in usable condition and ready to connect.' },
         { id: 'instrument-cable', name: 'Instrument cable', description: 'Connects the guitar\'s output jack to an amplifier or compatible audio device.' },
-        { id: 'audio-solution', name: 'Amplifier or headphone/audio solution', description: 'Makes the guitar\'s electrical signal audible. Headphones need a compatible amp or device; they do not plug straight into a typical guitar.' },
+        { id: 'audio-solution', name: 'Amplifier or headphone/audio solution', description: 'Makes the guitar\'s electrical signal audible. Headphones need a compatible amp or device. They do not plug straight into a typical guitar.' },
         { id: 'tuner', name: 'Tuner or reliable tuning method', description: 'A suitable tuner helps you check the strings before playing.' },
       ],
       recommended: [
@@ -72,7 +72,7 @@ export const instrumentGettingStarted = {
       optional: [
         { id: 'case', name: 'Gig bag or case', description: 'Protects the guitar during transport and storage.' },
         { id: 'headphones', name: 'Headphones', description: 'Useful for quieter practice when your audio device has a compatible headphone output.' },
-        { id: 'capo', name: 'Capo', description: 'An accessory used in some songs later; not needed to begin.' },
+        { id: 'capo', name: 'Capo', description: 'An accessory used in some songs later, but not needed to begin.' },
         { id: 'cloth', name: 'Cleaning cloth', description: 'A suitable soft cloth for a gentle wipe after use.' },
       ],
     },
@@ -93,11 +93,11 @@ export const instrumentGettingStarted = {
     ],
     careAndSafety: amplifiedInstrumentCare,
     preparation: [
-      { id: 'tuning', title: 'Tuning is a regular check', description: 'Plan to check tuning before playing; having a tuner nearby keeps preparation simple.' },
+      { id: 'tuning', title: 'Tuning is a regular check', description: 'Plan to check tuning before playing. Having a tuner nearby keeps preparation simple.' },
       { id: 'amplification', title: 'Your sound setup matters', description: 'Electric guitar normally needs amplification or a compatible monitoring device to produce its familiar sound.' },
-      { id: 'controls', title: 'Volume and gain are different', description: 'Volume concerns output level; gain concerns signal amplification and can affect sound character. Detailed controls can wait.' },
+      { id: 'controls', title: 'Volume and gain are different', description: 'Volume concerns output level. Gain concerns signal amplification and can affect sound character. Detailed controls can wait.' },
       { id: 'consumables', title: 'Some small items wear out', description: 'Strings and picks gradually wear and eventually need replacement. Spare items are helpful, not a reason to delay your first step.' },
-      { id: 'seated-standing', title: 'Seated or standing is fine', description: 'Either can work. For now, choose a safe, comfortable space; playing technique belongs in lessons.' },
+      { id: 'seated-standing', title: 'Seated or standing is fine', description: 'Either can work. For now, choose a safe, comfortable space. Playing technique belongs in lessons.' },
     ],
     readinessChecklist: [
       { id: 'have-guitar', label: 'I have my electric guitar.', required: true },
@@ -182,7 +182,7 @@ export const instrumentGettingStarted = {
     setupSteps: [
       { id: 'support', title: 'Check the support', description: 'Place the keyboard securely on its stand or surface and check that it is stable.' },
       { id: 'power', title: 'Connect the correct power source', description: 'With the keyboard off, connect its compatible supply according to the manufacturer\'s instructions.' },
-      { id: 'pedal', title: 'Connect a pedal if you use one', description: 'Follow your keyboard manual for pedal compatibility and connection order; some models need the pedal connected before power-on.' },
+      { id: 'pedal', title: 'Connect a pedal if you use one', description: 'Follow your keyboard manual for pedal compatibility and connection order. Some models need the pedal connected before power-on.' },
       { id: 'low-volume', title: 'Start with low volume', description: 'Turn the output volume down before switching on.' },
       { id: 'power-on', title: 'Switch on and check sound', description: 'Power on and test that keys produce sound. This is only a setup check, not a playing exercise.' },
       { id: 'headphones', title: 'Use headphones if needed', description: 'Lower the volume before connecting compatible headphones to the specified output. Its location varies by brand and model.' },
@@ -250,7 +250,7 @@ export const instrumentGettingStarted = {
       { id: 'tuning', title: 'Tuning is part of preparation', description: 'Check tuning before playing. Strings can change pitch even when the instrument has been stored.' },
       { id: 'rhythm', title: 'Bass often connects with drums', description: 'The bass commonly supports the rhythm and the low end of a group. Playing those roles comes later.' },
       { id: 'amplification', title: 'Plan a compatible sound output', description: 'Bass usually needs amplification or another suitable monitoring solution to be heard as intended.' },
-      { id: 'four-strings', title: 'A simple four-string starting point', description: 'This preparation assumes four strings; basses with other configurations exist, but are not needed to begin.' },
+      { id: 'four-strings', title: 'A simple four-string starting point', description: 'This preparation assumes four strings. Basses with other configurations exist, but are not needed to begin.' },
       { id: 'string-replacement', title: 'Tuning is not string replacement', description: 'Bass strings eventually wear, but replacement is much less frequent than everyday tuning checks.' },
     ],
     readinessChecklist: [
@@ -292,10 +292,10 @@ export const instrumentGettingStarted = {
     setupSteps: [
       { id: 'open-case', title: 'Open the case securely', description: 'Place the case flat on a stable surface and open it fully before handling the instrument.' },
       { id: 'remove-carefully', title: 'Lift out the violin and bow gently', description: 'Release the case fastenings as intended. Handle both carefully and avoid touching the bow hair unnecessarily.' },
-      { id: 'inspect', title: 'Look over strings, bridge, and bow', description: 'Check for obvious damage or anything displaced. If the bridge, strings, or bow look wrong, ask an instructor or shop before use; do not attempt a repair.' },
-      { id: 'prepare-bow', title: 'Prepare the bow as directed', description: 'Follow the maker\'s guidance for bow tension and rosin if needed. Never overtighten the bow or apply excessive rosin; ask for help if unsure.' },
+      { id: 'inspect', title: 'Look over strings, bridge, and bow', description: 'Check for obvious damage or anything displaced. If the bridge, strings, or bow look wrong, ask an instructor or shop before use. Do not attempt a repair.' },
+      { id: 'prepare-bow', title: 'Prepare the bow as directed', description: 'Follow the maker\'s guidance for bow tension and rosin if needed. Never overtighten the bow or apply excessive rosin. Ask for help if unsure.' },
       { id: 'shoulder-rest', title: 'Fit a shoulder rest if you use one', description: 'Attach a compatible rest gently according to its instructions. It is a recommended accessory, not a requirement to begin.' },
-      { id: 'tuning-check', title: 'Have your tuning method ready', description: 'Use your tuner to check pitch. Do not force tuning pegs or make unfamiliar adjustments; get guidance when needed.' },
+      { id: 'tuning-check', title: 'Have your tuning method ready', description: 'Use your tuner to check pitch. Do not force tuning pegs or make unfamiliar adjustments. Get guidance when needed.' },
       { id: 'space-check', title: 'Check your bow clearance', description: 'Confirm your chosen space leaves room around the instrument and bow before your lesson begins.' },
       { id: 'store-case', title: 'Put the case out of the way', description: 'Keep the empty case secure and accessible, where it will not become a trip hazard or be knocked over.' },
     ],
@@ -308,7 +308,7 @@ export const instrumentGettingStarted = {
       { id: 'professional-help', title: 'Leave repairs to an experienced person', description: 'Bridge movement, damaged strings, and bow problems may need an instructor or shop. Preparation is not repair training.' },
     ],
     preparation: [
-      { id: 'tuning', title: 'Tuning is a regular check', description: 'A standard violin has four strings commonly tuned G, D, A, E. This is orientation only; tuning technique will come with guidance.' },
+      { id: 'tuning', title: 'Tuning is a regular check', description: 'A standard violin has four strings commonly tuned G, D, A, E. This is orientation only. Tuning technique will come with guidance.' },
       { id: 'pitch', title: 'Pitch is not marked by frets', description: 'The fingerboard has no frets, so accurate pitch placement develops over time. There is no fingering exercise to complete here.' },
       { id: 'early-sound', title: 'Your first sound can take patience', description: 'Bow coordination and a clear tone develop with practice. Early sound is not a measure of your long-term potential.' },
       { id: 'ownership', title: 'The bow is part of the routine', description: 'Rosin, bow hair, strings, and the bridge need care. Keep your case and basic supplies ready without buying every accessory.' },
@@ -330,7 +330,7 @@ export const instrumentGettingStarted = {
       essential: [
         { id: 'saxophone', name: 'Saxophone', description: 'A usable saxophone. This preparation uses alto saxophone as the common beginner reference point.' },
         { id: 'mouthpiece', name: 'Mouthpiece', description: 'A compatible mouthpiece is required, even when it is already included with the instrument.' },
-        { id: 'ligature', name: 'Ligature', description: 'The compatible fitting that holds the reed against the mouthpiece; it may be included in your setup.' },
+        { id: 'ligature', name: 'Ligature', description: 'The compatible fitting that holds the reed against the mouthpiece. It may be included in your setup.' },
         { id: 'reeds', name: 'Usable reeds', description: 'At least one undamaged reed suitable for your mouthpiece and beginner setup.' },
         { id: 'neck-strap', name: 'Neck strap', description: 'A compatible, secure strap helps support the instrument\'s weight while you hold it.' },
         { id: 'case', name: 'Saxophone case', description: 'A fitted case protects the instrument and delicate keywork during transport and storage.' },
@@ -344,7 +344,7 @@ export const instrumentGettingStarted = {
       ],
       optional: [
         { id: 'mouthpiece-cap', name: 'Mouthpiece cap', description: 'A compatible cap helps protect the mouthpiece and reed when not in use.' },
-        { id: 'instrument-stand', name: 'Saxophone stand', description: 'A compatible, stable stand can provide a secure temporary resting place; the case remains important for storage.' },
+        { id: 'instrument-stand', name: 'Saxophone stand', description: 'A compatible, stable stand can provide a secure temporary resting place. The case remains important for storage.' },
         { id: 'cloth', name: 'Cleaning cloth', description: 'A suitable soft cloth for gently wiping the exterior without catching delicate keywork.' },
       ],
     },
@@ -376,7 +376,7 @@ export const instrumentGettingStarted = {
     preparation: [
       { id: 'alto-reference', title: 'Alto is the reference point here', description: 'Alto saxophone is a common beginner starting point. Other saxophones exist, but this preparation does not require choosing another model.' },
       { id: 'reed-routine', title: 'Reeds are a normal consumable', description: 'A usable reed is part of the sound setup. Reeds need care and periodic replacement, even when the saxophone itself is in good condition.' },
-      { id: 'early-sound', title: 'Tone develops over time', description: 'Beginners can often produce recognizable notes relatively early. Tone, embouchure, and breath control develop with lessons; no technique is required here.' },
+      { id: 'early-sound', title: 'Tone develops over time', description: 'Beginners can often produce recognizable notes relatively early. Tone, embouchure, and breath control develop with lessons. No technique is required here.' },
       { id: 'acoustic-volume', title: 'Plan around acoustic volume', description: 'A standard saxophone is not a silent-practice instrument. A suitable practice location matters more than expecting a mute to provide headphone-like quiet.' },
       { id: 'cleaning-routine', title: 'Allow time to put it away', description: 'Reed care, drying, and secure case storage are part of each session. Have basic cleaning supplies ready before your first lesson.' },
     ],
@@ -391,7 +391,7 @@ export const instrumentGettingStarted = {
     ],
   },
   drums: {
-    intro: 'Prepare a stable kit, a suitable space, and a safe listening environment. Choose the setup you have; both belong to the same drums journey.',
+    intro: 'Prepare a stable kit, a suitable space, and a safe listening environment. Choose the setup you have. Both belong to the same drums journey.',
     setups: [
       {
         id: 'acoustic',
@@ -402,16 +402,16 @@ export const instrumentGettingStarted = {
             { id: 'kit', name: 'Acoustic drum kit', description: 'A usable beginner kit with its required drums and cymbals.' },
             { id: 'sticks', name: 'Drumsticks', description: 'A suitable pair in good condition, ready for your first lesson.' },
             { id: 'throne', name: 'Drum throne', description: 'A stable drum seat that supports you securely.' },
-            { id: 'kick-pedal', name: 'Kick pedal', description: 'The pedal that operates the bass drum; check whether your kit includes it.' },
+            { id: 'kick-pedal', name: 'Kick pedal', description: 'The pedal that operates the bass drum. Check whether your kit includes it.' },
             { id: 'hi-hat-hardware', name: 'Hi-hat pedal and stand', description: 'The hardware that supports and operates the hi-hat, unless already integrated into your setup.' },
             { id: 'hardware', name: 'Required stands and hardware', description: 'Secure supports, mounts, and clamps for your drums and cymbals.' },
           ],
           recommended: [
-            { id: 'hearing-protection', name: 'Hearing protection', description: 'Strongly recommended for loud acoustic practice. Prepare suitable hearing protection before playing; ordinary headphones are not a substitute.' },
+            { id: 'hearing-protection', name: 'Hearing protection', description: 'Strongly recommended for loud acoustic practice. Prepare suitable hearing protection before playing. Ordinary headphones are not a substitute.' },
             ...drumEquipmentRecommended,
           ],
           optional: [
-            { id: 'extra-cymbals', name: 'Additional cymbals', description: 'More sound options later; a larger kit is not required for a beginning.' },
+            { id: 'extra-cymbals', name: 'Additional cymbals', description: 'Additional cymbals offer more sound options later, but a larger kit is not required to begin.' },
             { id: 'dampening', name: 'Dampening accessories', description: 'Can change drum resonance, but do not replace hearing protection or considerate practice planning.' },
             { id: 'stick-bag', name: 'Stick bag or storage', description: 'Keeps sticks together and out of walking paths.' },
           ],
@@ -430,7 +430,7 @@ export const instrumentGettingStarted = {
           { id: 'hearing-and-sticks', title: 'Prepare protection and sticks', description: 'Use suitable hearing protection before any loud playing, and have an undamaged pair of sticks ready.' },
         ],
         careAndSafety: [
-          { id: 'hearing-safety', title: 'Protect your hearing', description: 'Use suitable hearing protection around loud acoustic drums. Keep exposure considerate; stop and seek advice if sound causes discomfort.' },
+          { id: 'hearing-safety', title: 'Protect your hearing', description: 'Use suitable hearing protection around loud acoustic drums. Keep exposure considerate. Stop and seek advice if sound causes discomfort.' },
           ...drumSharedCare,
           { id: 'cymbal-stands', title: 'Check cymbal stand balance', description: 'Keep stands stable and supports arranged as directed. Avoid placing cymbals where they could easily be knocked over.' },
         ],
@@ -464,7 +464,7 @@ export const instrumentGettingStarted = {
           ],
           recommended: drumEquipmentRecommended,
           optional: [
-            { id: 'hearing-protection', name: 'Hearing protection', description: 'Useful when the surrounding sound is loud; safe headphone and monitor levels still matter.' },
+            { id: 'hearing-protection', name: 'Hearing protection', description: 'Useful when the surrounding sound is loud. Safe headphone and monitor levels still matter.' },
             { id: 'extra-pads', name: 'Additional compatible cymbal pads', description: 'An expansion option only if supported by your module. It is not needed to begin.' },
             { id: 'vibration-dampening', name: 'Compatible dampening accessories', description: 'May help with pedal vibration, but do not remove all noise reaching neighbors.' },
             { id: 'stick-bag', name: 'Stick bag or storage', description: 'Keeps sticks accessible without leaving them in movement paths.' },
