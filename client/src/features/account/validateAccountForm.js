@@ -1,4 +1,4 @@
-// UX validation only. Real authentication must also validate inputs server-side.
+// Field feedback for the account page preview only.
 export function validateAccountForm(form, mode) {
   const errors = {};
 

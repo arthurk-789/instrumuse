@@ -10,29 +10,25 @@ import InstrumentFamiliarizationPage from './pages/InstrumentFamiliarizationPage
 import InstrumentCatalogPage from './pages/InstrumentCatalogPage';
 import InstrumentComparisonPage from './pages/InstrumentComparisonPage';
 import ProductComingSoonPage from './pages/ProductComingSoonPage';
-import AuthProvider from './features/auth/AuthProvider';
 
 function App() {
   return (
-    <AuthProvider>
-      <DiscoveryJourneyProvider>
-        <Routes>
-          <Route path='/' element={<HomePage/>}/>
-          <Route path='/account' element={<AccountPage/>}/>
-          {/* MVP routes are public. Journey prerequisites still belong to their pages. */}
-          <Route path='/instruments' element={<InstrumentCatalogPage/>}/>
-          <Route path='/instruments/:instrumentId' element={<InstrumentFamiliarizationPage informational/>}/>
-          <Route path='/compare' element={<InstrumentComparisonPage/>}/>
-          <Route path='/discovery' element={<DiscoveryQuizPage/>}/>
-          <Route path='/results' element={<RecommendationResultsPage/>}/>
-          <Route path='/choose/:instrumentId' element={<InstrumentFamiliarizationPage/>}/>
-          <Route path='/get-started' element={<GetStartedPage/>}/>
-          <Route path='/learn' element={<ProductComingSoonPage stage="learn"/>}/>
-          <Route path='/progress' element={<ProductComingSoonPage stage="progress"/>}/>
-          <Route path='*' element={<NotFoundPage/>}/>
-        </Routes>
-      </DiscoveryJourneyProvider>
-    </AuthProvider>
+    <DiscoveryJourneyProvider>
+      <Routes>
+        <Route path='/' element={<HomePage/>}/>
+        <Route path='/account' element={<AccountPage/>}/>
+        <Route path='/instruments' element={<InstrumentCatalogPage/>}/>
+        <Route path='/instruments/:instrumentId' element={<InstrumentFamiliarizationPage informational/>}/>
+        <Route path='/compare' element={<InstrumentComparisonPage/>}/>
+        <Route path='/discovery' element={<DiscoveryQuizPage/>}/>
+        <Route path='/results' element={<RecommendationResultsPage/>}/>
+        <Route path='/choose/:instrumentId' element={<InstrumentFamiliarizationPage/>}/>
+        <Route path='/get-started' element={<GetStartedPage/>}/>
+        <Route path='/learn' element={<ProductComingSoonPage stage="learn"/>}/>
+        <Route path='/progress' element={<ProductComingSoonPage stage="progress"/>}/>
+        <Route path='*' element={<NotFoundPage/>}/>
+      </Routes>
+    </DiscoveryJourneyProvider>
   )
 }
 

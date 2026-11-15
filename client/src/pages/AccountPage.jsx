@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import ProductLayout from '../components/ProductLayout';
 import SectionLabel from '../components/SectionLabel';
-import { validateAccountForm } from '../features/auth/validateAccountForm.js';
+import { validateAccountForm } from '../features/account/validateAccountForm.js';
 
 const emptyForm = { email: '', password: '', confirmPassword: '' };
 
@@ -36,7 +36,7 @@ function AccountPage() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    // Account forms remain inactive until real backend authentication is integrated.
+    // This preview does not submit form values.
   }
 
   return (

@@ -95,16 +95,6 @@ function DiscoveryJourneyProvider({ children }) {
     setCandidateInstrumentId(null);
   }
 
-  function resetDiscovery() {
-    setQuizAnswers({});
-    setQuizStep(0);
-    setPreferences(null);
-    setRecommendations([]);
-    setCandidateInstrumentId(null);
-    setSelectedInstrumentId(null);
-    setGetStarted(createGetStartedState());
-  }
-
   return (
     <DiscoveryJourneyContext.Provider value={{
       quizAnswers,
@@ -122,7 +112,6 @@ function DiscoveryJourneyProvider({ children }) {
       exploreInstrument,
       selectInstrument,
       clearCandidateInstrument,
-      resetDiscovery,
     }}>
       {children}
     </DiscoveryJourneyContext.Provider>
