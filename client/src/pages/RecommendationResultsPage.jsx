@@ -5,18 +5,19 @@ import RecommendationCard from '../components/RecommendationCard';
 import InstrumentCatalogLink from '../components/InstrumentCatalogLink';
 import SectionLabel from '../components/SectionLabel';
 import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
+import { selectDisplayedMatches } from '../features/recommendations/selectDisplayedMatches.js';
 
 function RecommendationResultsPage() {
   const navigate = useNavigate();
   const headingRef = useRef(null);
-  const { recommendations, selectedInstrumentId, exploreInstrument, getStarted } = useDiscoveryJourney();
+  const { preferences, recommendations, selectedInstrumentId, exploreInstrument, getStarted } = useDiscoveryJourney();
   const resultsAreUsable = Array.isArray(recommendations) && recommendations.length > 0
     && recommendations.every((match) => typeof match?.instrumentId === 'string'
       && typeof match.instrumentName === 'string'
       && Number.isFinite(match.score) && match.score >= 0 && match.score <= 1
       && Array.isArray(match.strengths) && Array.isArray(match.tradeoffs)
       && Array.isArray(match.constraints));
-  const topMatches = resultsAreUsable ? recommendations.slice(0, 3) : [];
+  const topMatches = resultsAreUsable ? selectDisplayedMatches(recommendations, preferences?.discoveryClass) : [];
   const hasSelection = resultsAreUsable && recommendations.some((match) => match.instrumentId === selectedInstrumentId);
   const isPrepared = hasSelection && getStarted.instrumentId === selectedInstrumentId && getStarted.completed;
   const completedStages = isPrepared ? ['discover', 'choose', 'get-started'] : hasSelection ? ['discover', 'choose'] : resultsAreUsable ? ['discover'] : [];
@@ -55,7 +56,7 @@ function RecommendationResultsPage() {
             <div className="results-page__intro">
               <SectionLabel pulse>Your instrument matches</SectionLabel>
               <h1 ref={headingRef} tabIndex={-1}>Here's where you could begin.</h1>
-              <p>These instruments rose to the top based on your answers. Get to know their parts, sound, and everyday needs before choosing where to begin.</p>
+              <p>These are your strongest matches, with an option from your preferred instrument group if you chose one. Explore each instrument before deciding where to begin.</p>
               <p className="results-page__score-note">Match percentages are compatibility scores, not a guarantee that an instrument is right for you.</p>
             </div>
 

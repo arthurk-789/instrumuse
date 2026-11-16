@@ -14,6 +14,14 @@
 // https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/
 // https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/mechanism002.html
 // https://www.yamaha.com/en/musical_instrument_guide/saxophone/maintenance/maintenance002.html
+// Ukulele tuning and wind instrument structure references:
+// https://support.kalabrand.com/hc/en-us/articles/360028870411-What-Is-The-Difference-Between-High-G-and-Low-G-Tuning
+// https://www.yamaha.com/en/musical_instrument_guide/flute/mechanism/
+// https://www.yamaha.com/en/musical_instrument_guide/flute/mechanism/mechanism002.html
+// https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/
+// https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism004.html
+// https://www.yamaha.com/en/musical_instrument_guide/trumpet/mechanism/
+// https://www.yamaha.com/en/musical_instrument_guide/trumpet/mechanism/mechanism002.html
 
 export const instrumentFamiliarization = {
   'electric-guitar': {
@@ -507,6 +515,254 @@ export const instrumentFamiliarization = {
         'A first recognizable note and a confident, consistent tone are different milestones. Both can develop at your pace.',
         'Embouchure, airflow, and finger coordination become part of learning, not this orientation.',
         'A neck strap, dry instrument, and protected reed are ordinary parts of ownership, not advanced extras.',
+      ],
+    },
+  },
+  ukulele: {
+    id: 'ukulele',
+    name: 'Ukulele',
+    family: 'Acoustic string instrument',
+    diagramType: 'ukulele',
+    overview: {
+      description: 'A compact four-string instrument with a light, lively acoustic sound. This guide uses a standard soprano or concert ukulele as the reference.',
+      musicalRole: 'Often provides chords and rhythm for a singer, but can also carry melodies on its own.',
+      whyChoose: 'It may appeal if you want to sing with a portable instrument or play without setting up an amp.',
+      commonUses: ['Hawaiian music', 'Folk', 'Pop', 'Singer-songwriter'],
+    },
+    parts: [
+      { id: 'body', name: 'Body', description: 'The hollow main section that helps project the sound of the vibrating strings.' },
+      { id: 'sound-hole', name: 'Sound hole', description: 'An opening in the front of the body that contributes to its acoustic resonance.' },
+      { id: 'neck', name: 'Neck', description: 'The section connecting the body to the headstock and supporting the fretboard.' },
+      { id: 'fretboard', name: 'Fretboard', description: 'The surface along the neck underneath the strings.' },
+      { id: 'frets', name: 'Frets', description: 'The thin strips across the fretboard that define note positions.' },
+      { id: 'strings', name: 'Strings', description: 'Four strings that vibrate when strummed or plucked.' },
+      { id: 'bridge', name: 'Bridge', description: 'The part on the body that anchors the strings and transfers their vibration to the soundboard.' },
+      { id: 'tuners', name: 'Tuning machines', description: 'Four adjustable mechanisms on the headstock that change string tension and pitch.' },
+    ],
+    terms: [
+      { term: 'Strum', definition: 'A sweep that sounds several strings in quick succession.' },
+      { term: 'Pluck', definition: 'Sounding an individual string by setting it in motion.' },
+      { term: 'Open string', definition: 'A string sounding at its full length without a finger selecting a fret.' },
+      { term: 'Reentrant tuning', definition: 'A tuning in which the strings are not arranged in strictly ascending or descending pitch order.' },
+      { term: 'Soprano / concert', definition: 'Two common ukulele sizes. A concert ukulele is generally a little larger than a soprano.' },
+    ],
+    configuration: {
+      description: 'A standard acoustic ukulele is self-contained. The strings, bridge, and body produce sound without power, an amp, or headphones.',
+      chains: [],
+    },
+    roles: [
+      { name: 'Singing accompaniment', description: 'Strummed chords can support a voice without a large setup.' },
+      { name: 'Rhythm & harmony', description: 'Short chord patterns can add rhythm and harmonic color to a group.' },
+      { name: 'Melody & solo playing', description: 'Individual notes and solo arrangements let the ukulele carry a tune.' },
+    ],
+    concepts: [
+      { name: 'Four open strings', description: 'A common soprano or concert setup uses high-G reentrant tuning. The letters follow string order, not lowest-to-highest pitch.', callout: 'G · C · E · A' },
+      { name: 'Compact fretted layout', description: 'The neck and fretboard are shorter than on a typical guitar, so the spacing feels different.' },
+      { name: 'Resonance', description: 'The bridge carries string vibration into the body, where the soundboard and enclosed air help project it.' },
+    ],
+    equipment: [
+      { name: 'Ukulele', category: 'essential', description: 'A playable acoustic instrument with strings and working tuning machines.' },
+      { name: 'Tuner or tuning method', category: 'essential', description: 'Provides a pitch reference for checking the open strings.' },
+      { name: 'Case or gig bag', category: 'useful', description: 'Protects the instrument in storage and transit.' },
+      { name: 'Spare strings', category: 'useful', description: 'A compatible set matched to the size and tuning of the instrument.' },
+      { name: 'Strap or stand', category: 'optional', description: 'A strap can offer support on a compatible instrument. A stable stand is useful at home.' },
+    ],
+    expectations: {
+      ownership: [
+        { name: 'Space', description: 'A small case or bag needs little space to store.' },
+        { name: 'Noise', description: 'It is often less projecting than larger instruments, but it is still audible in the room.' },
+        { name: 'Portability', description: 'A soprano or concert ukulele is light and compact in its bag.' },
+        { name: 'Setup & upkeep', description: 'Expect regular tuning and occasional string replacement.' },
+      ],
+      beginnerNotes: [
+        'A small instrument can make setup feel approachable. Changing notes smoothly still takes coordination.',
+        'New strings may drift out of tune as they settle.',
+      ],
+    },
+  },
+  flute: {
+    id: 'flute',
+    name: 'Flute',
+    family: 'Air-driven woodwind instrument',
+    diagramType: 'flute',
+    overview: {
+      description: 'A keyed woodwind with a clear, sometimes airy sound. The standard concert flute is held sideways and makes sound without a reed.',
+      musicalRole: 'Carries melodies, ensemble passages, and solo lines with a wide range of tone and expression.',
+      whyChoose: 'It may appeal if you enjoy clear melodies and the idea of shaping tone with breath.',
+      commonUses: ['Classical', 'Concert band', 'Chamber music', 'Jazz'],
+    },
+    parts: [
+      { id: 'headjoint', name: 'Headjoint', description: 'The section at the closed end of the flute that includes the lip plate and embouchure hole.' },
+      { id: 'lip-plate', name: 'Lip plate', description: 'The shaped surface surrounding the opening where airflow produces sound.' },
+      { id: 'embouchure-hole', name: 'Embouchure hole', description: 'The opening where air meets an edge and sets the air column inside the tube vibrating.' },
+      { id: 'body', name: 'Body', description: 'The main tube, which holds most of the keys and tone holes.' },
+      { id: 'keys', name: 'Keys', description: 'Linked mechanisms that cover and uncover tone holes to change the sounding pitch.' },
+      { id: 'footjoint', name: 'Footjoint', description: 'The short end section with additional keys for lower notes.' },
+    ],
+    terms: [
+      { term: 'Concert flute', definition: 'The standard transverse flute in C shown here, distinct from instruments such as the piccolo.' },
+      { term: 'Transverse', definition: 'Held sideways rather than directed forward.' },
+      { term: 'Tone hole', definition: 'An opening in the tube that changes how much of the air column resonates.' },
+      { term: 'Pad', definition: 'A soft seal under a key cup that closes a tone hole.' },
+      { term: 'Tone', definition: 'The character of the sound, such as airy, clear, or bright.' },
+    ],
+    configuration: {
+      description: 'A typical concert flute separates into a headjoint, body, and footjoint for storage. It does not need a reed, electronics, or a separate mouthpiece.',
+      chains: [],
+    },
+    roles: [
+      { name: 'Melody & solo playing', description: 'A clear sound can carry a tune or stand out over accompaniment.' },
+      { name: 'Concert band & orchestra', description: 'Flutes may share a melody or add a contrasting high layer to the ensemble.' },
+      { name: 'Chamber music & improvisation', description: 'The flute also has roles in small groups, jazz, and other styles.' },
+    ],
+    concepts: [
+      { name: 'Air, not a reed', description: 'Air passing across the edge of the headjoint opening makes the air in the tube vibrate.' },
+      { name: 'One moving line', description: 'The flute usually plays a single note at a time, so its role is typically melodic rather than chordal.' },
+      { name: 'Linked keywork', description: 'Pressing a key can move a pad elsewhere on the instrument. The mechanism and pads need gentle handling.' },
+    ],
+    equipment: [
+      { name: 'Concert flute', category: 'essential', description: 'A playable instrument with its headjoint, body, and footjoint.' },
+      { name: 'Fitted case', category: 'essential', description: 'Supports the separate sections and protects the delicate keys.' },
+      { name: 'Flute swab or cleaning rod and cloth', category: 'essential', description: 'A compatible tool and cloth for removing moisture after use.' },
+      { name: 'Music stand', category: 'useful', description: 'Keeps music or a method book in an easy-to-see position.' },
+      { name: 'Soft polishing cloth', category: 'useful', description: 'For surface care as recommended by the instrument maker.' },
+    ],
+    expectations: {
+      ownership: [
+        { name: 'Space', description: 'The case stores compactly. Playing needs some clear space to one side.' },
+        { name: 'Noise', description: 'The sound can carry through a shared space, and a standard flute has no headphone output.' },
+        { name: 'Portability', description: 'Three case-sized sections make the instrument easy to carry.' },
+        { name: 'Setup & upkeep', description: 'Allow time for gentle assembly and moisture removal after a session.' },
+      ],
+      beginnerNotes: [
+        'Finding a steady sound can take time. An airy first sound is not a sign that the instrument is wrong for you.',
+        'The side-facing layout feels different from instruments that point forward.',
+      ],
+    },
+  },
+  clarinet: {
+    id: 'clarinet',
+    name: 'Clarinet',
+    family: 'Reed-driven woodwind instrument',
+    diagramType: 'clarinet',
+    overview: {
+      description: 'A keyed woodwind with a single reed and contrasting tone colors across its range. This guide shows the common B-flat clarinet.',
+      musicalRole: 'Plays solos and melodies, blends in woodwind sections, and can carry expressive lines in chamber music or jazz.',
+      whyChoose: 'It may appeal if you like expressive melodies and want an instrument that works well in both small and large groups.',
+      commonUses: ['Classical', 'Concert band', 'Chamber music', 'Jazz'],
+    },
+    parts: [
+      { id: 'mouthpiece', name: 'Mouthpiece', description: 'Supports the reed and directs air into the instrument.' },
+      { id: 'reed', name: 'Reed', description: 'The thin strip that vibrates against the mouthpiece to start the sound.' },
+      { id: 'ligature', name: 'Ligature', description: 'The fitting that holds the reed in place against the mouthpiece.' },
+      { id: 'barrel', name: 'Barrel', description: 'The short section between the mouthpiece and upper joint. It can affect overall tuning.' },
+      { id: 'upper-joint', name: 'Upper joint', description: 'The main section nearest the barrel, with tone holes and keywork.' },
+      { id: 'lower-joint', name: 'Lower joint', description: 'The main section nearest the bell, with its own tone holes and keywork.' },
+      { id: 'keys', name: 'Keys', description: 'Linked levers and pads that open or close tone holes.' },
+      { id: 'bell', name: 'Bell', description: 'The flared section at the end of the instrument.' },
+    ],
+    terms: [
+      { term: 'Single reed', definition: 'One flexible strip that vibrates against a mouthpiece.' },
+      { term: 'Ligature', definition: 'The band or clamp securing the reed to the mouthpiece.' },
+      { term: 'Register', definition: 'A range of notes with a characteristic tone quality.' },
+      { term: 'Joint cork', definition: 'The cork around a connection that helps adjoining sections fit snugly.' },
+      { term: 'Tone hole', definition: 'An opening in the body that changes the sounding pitch when covered or uncovered.' },
+    ],
+    configuration: {
+      description: 'A typical B-flat clarinet disassembles into mouthpiece, barrel, upper joint, lower joint, and bell. The mouthpiece uses one compatible reed held by a ligature. No amplification is needed for normal use.',
+      chains: [],
+    },
+    roles: [
+      { name: 'Melody & expression', description: 'The clarinet can move from a darker, rounded sound to a brighter one as the range changes.' },
+      { name: 'Woodwind section', description: 'It can blend into a concert band or orchestra and take turns carrying the tune.' },
+      { name: 'Small groups & jazz', description: 'The clarinet can take a featured line or play a supporting part in a smaller ensemble.' },
+    ],
+    concepts: [
+      { name: 'Reed-driven sound', description: 'Air sets the single reed vibrating. That motion transfers energy into the air column inside the instrument.' },
+      { name: 'One note at a time', description: 'The clarinet is generally melodic. Harmony usually comes from other instruments playing alongside it.' },
+      { name: 'B-flat setup', description: 'B-flat is the usual beginner clarinet type. Its written and sounding pitches differ, which matters when playing with others.' },
+    ],
+    equipment: [
+      { name: 'B-flat clarinet', category: 'essential', description: 'A playable instrument with its joints, barrel, and bell.' },
+      { name: 'Mouthpiece and ligature', category: 'essential', description: 'Compatible parts that hold and support a reed.' },
+      { name: 'Reeds', category: 'essential', description: 'An undamaged reed matched to the mouthpiece is needed to make sound.' },
+      { name: 'Fitted case', category: 'essential', description: 'Holds the separate pieces securely and protects the keywork.' },
+      { name: 'Swab and cork grease', category: 'useful', description: 'Supports drying and cork care as directed for the instrument.' },
+      { name: 'Spare reeds and reed storage', category: 'useful', description: 'Keeps replacement reeds available and protected.' },
+      { name: 'Music stand', category: 'optional', description: 'Holds music or a beginner book without taking up much room.' },
+    ],
+    expectations: {
+      ownership: [
+        { name: 'Space', description: 'The case is compact and the instrument is held in front of the player.' },
+        { name: 'Noise', description: 'Acoustic notes are audible to others. There is no native headphone option.' },
+        { name: 'Portability', description: 'The instrument packs into a small case when taken apart.' },
+        { name: 'Setup & upkeep', description: 'Allow time to fit the reed, assemble the joints gently, and remove moisture after use.' },
+      ],
+      beginnerNotes: [
+        'A reliable sound develops with time. Reed condition can affect how the instrument responds.',
+        'Common ensemble learning paths use notation, but you do not need to understand it for this orientation.',
+      ],
+    },
+  },
+  trumpet: {
+    id: 'trumpet',
+    name: 'Trumpet',
+    family: 'Brass instrument',
+    diagramType: 'trumpet',
+    overview: {
+      description: 'A compact brass instrument with a focused, projecting sound. This guide shows a standard B-flat trumpet with three piston valves.',
+      musicalRole: 'Carries prominent melodies, short accents, solos, and section parts.',
+      whyChoose: 'It may appeal if you enjoy a bright lead voice in jazz, concert bands, orchestras, or brass groups.',
+      commonUses: ['Jazz', 'Concert band', 'Classical', 'Brass ensemble', 'Pop'],
+    },
+    parts: [
+      { id: 'mouthpiece', name: 'Mouthpiece', description: 'A removable cup-shaped piece that connects the player to the instrument.' },
+      { id: 'leadpipe', name: 'Leadpipe', description: 'The first section of tubing, which receives the mouthpiece.' },
+      { id: 'valves', name: 'Valves', description: 'The three piston mechanisms that redirect air through different lengths of tubing.' },
+      { id: 'valve-slides', name: 'Valve slides', description: 'The extra lengths of tubing associated with the individual valves.' },
+      { id: 'tuning-slide', name: 'Main tuning slide', description: 'A movable curved section that changes the overall length of the instrument for tuning.' },
+      { id: 'bell', name: 'Bell', description: 'The flared end that helps project sound into the room.' },
+      { id: 'water-key', name: 'Water key', description: 'A small lever and opening used to release moisture from the tubing.' },
+    ],
+    terms: [
+      { term: 'Brass', definition: 'A family of instruments in which the player’s vibrating lips set an air column in motion.' },
+      { term: 'Piston valve', definition: 'A sliding part that redirects air through added tubing.' },
+      { term: 'Slide', definition: 'A movable portion of tubing that can change the length of the air path.' },
+      { term: 'Projection', definition: 'How strongly a sound carries out into the surrounding space.' },
+      { term: 'Mute', definition: 'A device that fits in the bell to change sound character or lower its volume, depending on the type.' },
+    ],
+    configuration: {
+      description: 'The trumpet body holds the leadpipe, valves, slides, and bell. The detachable mouthpiece fits into its receiver. A typical acoustic trumpet does not need power or a reed.',
+      chains: [],
+    },
+    roles: [
+      { name: 'Melody & lead', description: 'A focused sound can carry the main tune or stand out in a solo.' },
+      { name: 'Brass & horn sections', description: 'Trumpets can share a line, play harmonized parts with other players, or add rhythmic accents.' },
+      { name: 'Jazz improvisation', description: 'A familiar solo voice in jazz as well as a supporting voice in bands.' },
+    ],
+    concepts: [
+      { name: 'Brass sound production', description: 'The player’s lips vibrate at the mouthpiece and set the air column in the tubing in motion.' },
+      { name: 'Tubing length', description: 'Valves and slides change the air path. This guide covers what those parts are, not how to play notes.' },
+      { name: 'Volume and mutes', description: 'An acoustic trumpet can project strongly. Some mutes reduce output, but they do not make it silent.' },
+    ],
+    equipment: [
+      { name: 'B-flat trumpet', category: 'essential', description: 'A playable instrument with moving valves and intact tubing.' },
+      { name: 'Mouthpiece', category: 'essential', description: 'A mouthpiece that fits the instrument’s receiver.' },
+      { name: 'Fitted case', category: 'essential', description: 'Keeps the bell, tubing, and valves protected.' },
+      { name: 'Valve oil and cleaning supplies', category: 'useful', description: 'Help maintain the valves and remove buildup when used according to the maker’s guidance.' },
+      { name: 'Music stand', category: 'useful', description: 'Holds music or a book where it can be read comfortably.' },
+      { name: 'Practice mute', category: 'optional', description: 'May reduce audible output, though it can change how the instrument feels and sounds.' },
+    ],
+    expectations: {
+      ownership: [
+        { name: 'Space', description: 'A compact instrument with room needed in front of the bell when playing.' },
+        { name: 'Noise', description: 'Plan for a sound that carries. A normal acoustic setup has no headphone output.' },
+        { name: 'Portability', description: 'The instrument and mouthpiece fit together in a protective case.' },
+        { name: 'Setup & upkeep', description: 'Expect regular valve care, moisture removal, and occasional cleaning.' },
+      ],
+      beginnerNotes: [
+        'Control and endurance take time to develop. A loud sound is not the same thing as a steady sound.',
+        'If a slide, valve, or mouthpiece sticks, avoid forcing it and ask a teacher or repair shop for help.',
       ],
     },
   },

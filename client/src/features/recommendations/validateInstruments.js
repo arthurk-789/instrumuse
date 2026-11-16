@@ -1,3 +1,5 @@
+import { discoveryClasses, soundCharacters } from '../../data/discoveryAttributes.js';
+
 const scoreKeys = {
   genres: [
     'rock',
@@ -130,7 +132,7 @@ export function validateInstruments(instruments) {
   instruments.forEach((instrument, index) => {
     const path = `instruments[${index}]`;
     requireObject(instrument, path);
-    requireExactKeys(instrument, ['id', 'name', 'family', ...categories], path);
+    requireExactKeys(instrument, ['id', 'name', 'family', 'discoveryClass', 'soundCharacters', ...categories], path);
 
     if (typeof instrument.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(instrument.id)) {
       throw new Error(`${path}.id must be a non-empty lowercase, hyphenated ID.`);
@@ -144,6 +146,15 @@ export function validateInstruments(instruments) {
       if (typeof instrument[key] !== 'string' || instrument[key].trim() === '') {
         throw new Error(`${path}.${key} must be a non-empty string.`);
       }
+    }
+
+    if (typeof instrument.discoveryClass !== 'string' || !Object.hasOwn(discoveryClasses, instrument.discoveryClass)) {
+      throw new Error(`${path}.discoveryClass must be a supported instrument class.`);
+    }
+    const tags = instrument.soundCharacters;
+    if (!Array.isArray(tags) || tags.length === 0 || new Set(tags).size !== tags.length
+      || [...tags].some((tag) => typeof tag !== 'string' || !Object.hasOwn(soundCharacters, tag))) {
+      throw new Error(`${path}.soundCharacters must contain unique supported sound tags.`);
     }
 
     for (const category of categories) {

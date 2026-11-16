@@ -13,6 +13,13 @@ const baseAnswers = {
   budget: ['from400To700'],
   portability: ['notImportant'],
   goal: ['playForMyself'],
+  instrumentClass: ['notSure'],
+  space: ['noConcern'],
+  sound: ['notSure'],
+  interaction: ['noPreference'],
+  upkeep: ['noPreference'],
+  early: ['notSure'],
+  practice: ['notSure'],
 };
 
 function recommendationsFor(answers) {

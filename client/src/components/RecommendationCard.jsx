@@ -10,6 +10,7 @@ function RecommendationCard({ recommendation, rank, featured = false, selected =
   const constraints = Array.isArray(recommendation.constraints)
     ? recommendation.constraints.filter((constraint) => typeof constraint?.label === 'string')
     : [];
+  const secondaryStrength = recommendation.secondaryStrength;
   const matchPercent = Math.round(Math.max(0, Math.min(1, recommendation.score)) * 100);
   const titleId = `recommendation-${recommendation.instrumentId}-title`;
 
@@ -34,6 +35,9 @@ function RecommendationCard({ recommendation, rank, featured = false, selected =
               <h3>Why it fits</h3>
               <ul className="recommendation-card__reasons recommendation-card__reasons--strengths">
                 {strengths.map((factor) => <li key={`${factor.source}-${factor.factor}`}>{factor.label}</li>)}
+                {featured && secondaryStrength && (
+                  <li>{secondaryStrength.tier === 'nuance' ? 'A smaller factor: ' : 'Also fits: '}{secondaryStrength.label}</li>
+                )}
               </ul>
             </div>
           )}

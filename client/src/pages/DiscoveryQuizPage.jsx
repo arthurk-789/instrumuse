@@ -91,6 +91,7 @@ function DiscoveryQuizPage() {
                     questionId={question.id}
                     value={option.value}
                     label={option.label}
+                    description={option.description}
                     multiple={question.multiple}
                     selected={selectedAnswers.includes(option.value)}
                     onSelect={selectAnswer}

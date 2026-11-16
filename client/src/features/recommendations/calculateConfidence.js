@@ -1,9 +1,9 @@
-import { categoryWeights, recommendationConfig } from '../../data/recommendationConfig.js';
+import { categoryWeights, preferenceKeys, recommendationConfig } from '../../data/recommendationConfig.js';
 import { clamp01 } from './attributeCompatibility.js';
 
 export function calculateConfidence(preferences) {
   const config = recommendationConfig.confidence;
-  const entries = Object.values(preferences).flatMap((category) => Object.values(category));
+  const entries = Object.keys(preferenceKeys).flatMap((category) => Object.values(preferences[category]));
   const answeredPreferences = entries.length;
   const importanceTotal = entries.reduce((sum, entry) => sum + entry.importance, 0);
   const musicalAnswered = Object.keys(preferences.genres).length > 0

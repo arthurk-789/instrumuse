@@ -8,6 +8,18 @@ test('every canonical recommendation profile passes schema validation', () => {
   assert.equal(validateInstruments(instruments), instruments);
 });
 
+test('discovery classes and sound tags are validated against their shared vocabulary', () => {
+  const wrongClass = structuredClone(instruments);
+  wrongClass[0].discoveryClass = 'guitars';
+  assert.throws(() => validateInstruments(wrongClass), /discoveryClass must be a supported/);
+
+  const wrongTags = structuredClone(instruments);
+  wrongTags[0].soundCharacters = ['bright-breathy', 'bright-breathy'];
+  assert.throws(() => validateInstruments(wrongTags), /soundCharacters must contain unique/);
+  wrongTags[0].soundCharacters = ['unrecognized'];
+  assert.throws(() => validateInstruments(wrongTags), /soundCharacters must contain unique supported/);
+});
+
 test('standard violin and alto saxophone profiles use canonical IDs and acoustic constraints', () => {
   const violin = instruments.find((instrument) => instrument.id === 'violin');
   const saxophone = instruments.find((instrument) => instrument.id === 'saxophone');

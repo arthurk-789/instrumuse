@@ -390,6 +390,183 @@ export const instrumentGettingStarted = {
       { id: 'space-ready', label: 'My practice space is suitable for the instrument\'s volume.', required: true },
     ],
   },
+  // Standard G-C-E-A tuning: https://www.fender.com/articles/setup/how-to-tune-a-ukulele
+  ukulele: {
+    intro: 'A soprano or concert ukulele, a way to check tuning, and a comfortable spot are enough to get ready.',
+    equipment: {
+      essential: [
+        { id: 'ukulele', name: 'Ukulele', description: 'A standard four-string soprano or concert ukulele in usable condition.' },
+        { id: 'tuner', name: 'Tuner or reliable tuning method', description: 'Use a tuning method that can check all four strings for your instrument.' },
+      ],
+      recommended: [
+        { id: 'case', name: 'Gig bag or case', description: 'A fitted bag or case protects the ukulele when you store it or take it with you.' },
+        { id: 'strap', name: 'Ukulele strap', description: 'Use a strap if you want extra support. Check which attachment style fits your instrument.' },
+        { id: 'spare-strings', name: 'Spare strings', description: 'Choose a set intended for your ukulele size and tuning.' },
+        { id: 'stand', name: 'Ukulele stand', description: 'A secure place to rest a small instrument between sessions.' },
+      ],
+      optional: [
+        { id: 'cloth', name: 'Soft cleaning cloth', description: 'Handy for a gentle wipe before putting the instrument away.' },
+      ],
+    },
+    practiceEnvironment: [
+      { id: 'space', title: 'Choose a comfortable corner', description: 'You do not need much room, but keep enough space to hold the instrument without hitting furniture.' },
+      { id: 'storage', title: 'Have a safe place to set it down', description: 'Choose a stand, case, or secure surface away from foot traffic and edges.' },
+      { id: 'volume', title: 'Consider shared spaces', description: 'Ukulele does not need amplification, but people nearby can still hear it. Pick a time and place that work for your household.' },
+    ],
+    setupSteps: [
+      { id: 'inspect', title: 'Look over the instrument', description: 'Check that all four strings are present and that the bridge and tuning machines look secure. Ask a shop to check anything loose or damaged.' },
+      { id: 'tuning-check', title: 'Have your tuning method ready', description: 'Confirm which tuning your model uses before checking pitch. A full tuning lesson comes later.' },
+      { id: 'place-supplies', title: 'Keep the essentials close', description: 'Place the tuner nearby and clear a safe spot for the instrument and anything you brought with it.' },
+    ],
+    careAndSafety: stringInstrumentCare,
+    preparation: [
+      { id: 'standard-tuning', title: 'Know your usual tuning', description: 'G, C, E, A is common on soprano and concert ukuleles. Check your model if you are unsure, since other sizes and setups may differ.' },
+      { id: 'string-settling', title: 'Expect to check tuning regularly', description: 'New strings can take time to settle, so it is normal to check the tuning often at first.' },
+      { id: 'acoustic-setup', title: 'Keep the setup simple', description: 'A typical acoustic ukulele needs no cables, amp, or power supply.' },
+    ],
+    readinessChecklist: [
+      { id: 'have-ukulele', label: 'I have a usable ukulele with four strings.', required: true },
+      { id: 'have-tuner', label: 'I have a reliable tuning method.', required: true },
+      { id: 'space-ready', label: 'I have a comfortable practice spot and a safe place to put my ukulele.', required: true },
+    ],
+  },
+  // Assembly: https://manual.yamaha.com/bo/flute_assist_attachment/astfl/en/ASTFL_ug_en_003_002.html
+  // Cleaning: https://www.yamaha.com/en/musical_instrument_guide/flute/maintenance/
+  flute: {
+    intro: 'Get the three sections of a standard C concert flute ready and plan for safe assembly, cleaning, and storage.',
+    equipment: {
+      essential: [
+        { id: 'flute', name: 'Concert flute', description: 'A usable C flute with a headjoint, body, and footjoint.' },
+        { id: 'case', name: 'Flute case', description: 'Use a fitted case that holds each section securely and protects the keywork.' },
+        { id: 'cleaning-tool', name: 'Flute cleaning rod and cloth or suitable swab', description: 'Use the cleaning tool specified for your flute to remove moisture from inside the tube.' },
+      ],
+      recommended: [
+        { id: 'music-stand', name: 'Music stand', description: 'Keeps future lesson materials visible and leaves your hands free.' },
+        { id: 'cloth', name: 'Soft exterior cleaning cloth', description: 'Use a suitable soft cloth to wipe the outside gently without pressing the keys.' },
+      ],
+      optional: [
+        { id: 'case-cover', name: 'Case cover', description: 'Adds an outer layer of protection when carrying your fitted case.' },
+      ],
+    },
+    practiceEnvironment: [
+      { id: 'side-clearance', title: 'Leave room beside you', description: 'A concert flute extends sideways. Make sure it will clear walls, furniture, and people nearby.' },
+      { id: 'acoustic-volume', title: 'Pick a suitable practice time', description: 'The sound can carry into nearby rooms, particularly in a quiet home. A standard flute has no headphone output.' },
+      { id: 'case-area', title: 'Set the case on a stable surface', description: 'Open it flat, away from edges, and keep the small cleaning supplies where you can find them.' },
+    ],
+    setupSteps: [
+      { id: 'identify-sections', title: 'Identify the three sections', description: 'Locate the headjoint, body, and footjoint before taking them out. Lift the sections by sturdy areas rather than by the keys.' },
+      { id: 'join-sections', title: 'Fit the sections gently', description: 'Follow your model’s instructions to join and align the sections. Avoid pressure on the keys or lip plate, and stop if the joints resist.' },
+      { id: 'ready-cleaning', title: 'Set out your cleaning tool', description: 'Have a flute-safe swab or a rod with the appropriate cloth ready before the session.' },
+    ],
+    careAndSafety: [
+      { id: 'dry', title: 'Remove moisture after use', description: 'Follow the maker’s directions to dry the inside of each section. If using a cleaning rod, cover the tip with the specified cloth so bare metal does not scrape the flute.' },
+      { id: 'protect-keys', title: 'Protect the keys and pads', description: 'Avoid grabbing the keywork, touching the pads, or using household cleaners. Have stiff keys or tight joints checked rather than forcing them.' },
+      { id: 'store', title: 'Return the sections to the case', description: 'Once clean and dry, put each section in its fitted slot. Do not leave loose supplies where they might press against the keys.' },
+    ],
+    preparation: [
+      { id: 'reed-free', title: 'There are no reeds to buy', description: 'The headjoint contains the opening that makes sound possible, so you do not need a separate reed or detachable mouthpiece.' },
+      { id: 'alignment', title: 'Learn your model’s alignment marks', description: 'If your flute has alignment marks, check the manual for what they mean. A teacher or shop can confirm the setup if you are unsure.' },
+    ],
+    readinessChecklist: [
+      { id: 'have-flute', label: 'I have all three sections of my flute and a fitted case.', required: true },
+      { id: 'have-cleaning-tool', label: 'I have a compatible cleaning rod and cloth or flute swab.', required: true },
+      { id: 'assembly-ready', label: 'I can identify the sections and assemble them without force.', required: true },
+      { id: 'space-ready', label: 'My practice space has enough side clearance.', required: true },
+    ],
+  },
+  // Assembly and care: https://uk.yamaha.com/files/download/other_assets/0/335910/clarinet_en_om_b0.pdf
+  clarinet: {
+    intro: 'Set out your B-flat clarinet, mouthpiece, ligature, and reed. Get familiar with assembly and how to put it away.',
+    equipment: {
+      essential: [
+        { id: 'clarinet', name: 'B-flat clarinet', description: 'A usable clarinet with a barrel, upper and lower joints, and bell.' },
+        { id: 'mouthpiece', name: 'Mouthpiece', description: 'A mouthpiece that fits your B-flat clarinet and works with the reeds you have.' },
+        { id: 'ligature', name: 'Ligature', description: 'A fitting that secures the reed to the mouthpiece. Choose one compatible with your mouthpiece.' },
+        { id: 'reeds', name: 'Usable clarinet reeds', description: 'At least one undamaged reed suitable for your mouthpiece. Ask a teacher about a suitable starting strength if needed.' },
+        { id: 'case', name: 'Clarinet case', description: 'A fitted, protective case with space for the disassembled instrument.' },
+      ],
+      recommended: [
+        { id: 'extra-reeds', name: 'Extra reeds', description: 'Reeds are consumable, so keep compatible replacements handy.' },
+        { id: 'cork-grease', name: 'Cork grease', description: 'Use a small amount as directed if corked joints feel tight. Grease does not fix damaged cork.' },
+        { id: 'swab', name: 'Clarinet cleaning swab', description: 'A correctly sized swab helps dry the inside after a session. Follow your maker’s instructions.' },
+        { id: 'music-stand', name: 'Music stand', description: 'Keeps future lesson materials upright at a comfortable distance.' },
+      ],
+      optional: [
+        { id: 'reed-case', name: 'Reed case', description: 'Provides a protected place to store reeds as their maker recommends.' },
+        { id: 'mouthpiece-cap', name: 'Mouthpiece cap', description: 'Protects the mouthpiece and, during a short break, can help keep the reed tip from catching on something.' },
+      ],
+    },
+    practiceEnvironment: [
+      { id: 'assembly-space', title: 'Set aside a stable assembly spot', description: 'Make room for the open case and small parts on a clean, stable surface.' },
+      { id: 'room', title: 'Leave space in front of you', description: 'Give the assembled clarinet and its bell room to clear your chair, stand, or desk.' },
+      { id: 'volume', title: 'Plan for acoustic sound', description: 'A clarinet is audible to others and does not have native headphone support. Choose a time and place that work for your space.' },
+    ],
+    setupSteps: [
+      { id: 'inspect', title: 'Check the sections and joint corks', description: 'Make sure the sections, mouthpiece, and ligature are present. Have loose or crumbling corks inspected rather than forcing a poor fit.' },
+      { id: 'assemble', title: 'Assemble as the maker directs', description: 'Pay special attention to how the bridge keys meet between the upper and lower joints. Ask for a demonstration if you are not sure how to avoid bending them.' },
+      { id: 'reed', title: 'Prepare a reed and ligature', description: 'Check the reed for damage. Follow the reed maker’s preparation directions and the mouthpiece instructions to fit it securely.' },
+    ],
+    careAndSafety: [
+      { id: 'reed-care', title: 'Take the reed off after playing', description: 'Clean and store the reed according to its maker’s directions. Handle it carefully and avoid touching the thin tip.' },
+      { id: 'dry', title: 'Dry the bore and mouthpiece', description: 'Use the method and swab size your model calls for. Never force a swab if it catches or seems too large.' },
+      { id: 'key-care', title: 'Avoid pressure on keywork', description: 'Do not squeeze or bend keys while packing up. Keep all sections secure in their case and follow care instructions for your body material.' },
+    ],
+    preparation: [
+      { id: 'reed-compatibility', title: 'Reeds and mouthpieces need to fit', description: 'Clarinet and saxophone reeds are not interchangeable just because both instruments use one reed.' },
+      { id: 'storage-routine', title: 'Leave a little time to put it away', description: 'Include careful drying and disassembly in your plans, even after a short session.' },
+    ],
+    readinessChecklist: [
+      { id: 'have-clarinet', label: 'I have my clarinet and fitted case.', required: true },
+      { id: 'have-mouthpiece-ligature', label: 'I have a compatible mouthpiece and ligature.', required: true },
+      { id: 'have-reed', label: 'I have at least one usable clarinet reed.', required: true },
+      { id: 'assembly-ready', label: 'I know how to check joint alignment or have someone to show me.', required: true },
+      { id: 'space-ready', label: 'I have a suitable practice and assembly space.', required: true },
+    ],
+  },
+  // Mouthpiece fitting and upkeep: https://data.yamaha.com/files/download/other_assets/8/326908/trumpet_en_om_b0.pdf
+  trumpet: {
+    intro: 'Prepare a standard B-flat trumpet and its mouthpiece, then choose a place that suits its acoustic volume.',
+    equipment: {
+      essential: [
+        { id: 'trumpet', name: 'B-flat trumpet', description: 'A usable trumpet with working valves and slides.' },
+        { id: 'mouthpiece', name: 'Trumpet mouthpiece', description: 'Use a mouthpiece that fits your trumpet’s receiver.' },
+        { id: 'case', name: 'Trumpet case', description: 'A fitted case keeps the bell, valves, and other parts protected in storage and during transport.' },
+      ],
+      recommended: [
+        { id: 'valve-oil', name: 'Valve oil', description: 'Use oil suitable for your model to keep the valves moving freely.' },
+        { id: 'cleaning-supplies', name: 'Trumpet cleaning supplies', description: 'A suitable mouthpiece brush and soft cloth help with routine care. Follow your model’s cleaning directions.' },
+        { id: 'music-stand', name: 'Music stand', description: 'Holds lesson materials without taking up the space in front of your bell.' },
+      ],
+      optional: [
+        { id: 'practice-mute', name: 'Practice mute', description: 'A compatible practice mute can reduce volume but does not make the instrument silent. It is not needed for setup.' },
+      ],
+    },
+    practiceEnvironment: [
+      { id: 'volume', title: 'Plan where loud sound works', description: 'Trumpet sound projects strongly. Look for a suitable practice room and a time that does not disrupt people around you.' },
+      { id: 'bell-clearance', title: 'Leave space in front of the bell', description: 'Keep the instrument clear of walls and furniture, and avoid pointing the bell directly toward anyone nearby.' },
+      { id: 'case-area', title: 'Choose a secure place for the case', description: 'Open the case on a stable surface so the instrument and mouthpiece cannot slide or roll away.' },
+    ],
+    setupSteps: [
+      { id: 'inspect', title: 'Check the valves and slides', description: 'Look for visible damage and check that the valves move freely. Ask a teacher or repair shop to look at any stuck parts rather than forcing them.' },
+      { id: 'mouthpiece', title: 'Fit the mouthpiece gently', description: 'Seat the compatible mouthpiece in its receiver without forcing or striking it. If it sticks, have a technician remove it.' },
+      { id: 'care-prep', title: 'Know the basic care points', description: 'Locate the water key and inspect the valve oil and cleaning guidance for your model before using unfamiliar products.' },
+    ],
+    careAndSafety: [
+      { id: 'moisture', title: 'Empty condensation after use', description: 'Use the water key as directed and dry the instrument before storage. Ask someone to demonstrate slide care before removing slides for cleaning.' },
+      { id: 'valve-care', title: 'Use the right oil in the right place', description: 'Follow the maker’s guidance for valve oil and slide lubricants. Do not force valves or mix unfamiliar lubricants.' },
+      { id: 'case-care', title: 'Store it with the mouthpiece removed', description: 'Return the trumpet and mouthpiece to their own case compartments and keep the bell clear of loose accessories.' },
+    ],
+    preparation: [
+      { id: 'direct-sound', title: 'The trumpet makes its own sound', description: 'A standard trumpet needs no reed, amplifier, or cable. Its loud acoustic sound is an important part of planning your practice.' },
+      { id: 'maintenance', title: 'Smooth valves need routine care', description: 'Oil and cleaning are part of upkeep. A teacher or shop can show you what your model needs without a playing exercise.' },
+    ],
+    readinessChecklist: [
+      { id: 'have-trumpet', label: 'I have a usable trumpet and fitted case.', required: true },
+      { id: 'have-mouthpiece', label: 'I have a compatible mouthpiece and can fit it without force.', required: true },
+      { id: 'valves-ready', label: 'The valves move freely and I know where to find the care instructions.', required: true },
+      { id: 'space-ready', label: 'My practice space is suitable for the trumpet’s volume.', required: true },
+    ],
+  },
   drums: {
     intro: 'Prepare a stable kit, a suitable space, and a safe listening environment. Choose the setup you have. Both belong to the same drums journey.',
     setups: [

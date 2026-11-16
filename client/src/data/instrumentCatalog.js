@@ -93,6 +93,58 @@ const catalogDetails = {
       'Coordinating hands and feet takes practice.',
     ],
   },
+  ukulele: {
+    description: 'A compact four-string instrument for strumming, melodies, and accompanying your singing.',
+    pros: [
+      'Lightweight and easy to store or carry.',
+      'Minimal equipment makes short practice sessions easy to start.',
+      'Well suited to singing accompaniment and simple song arrangements.',
+    ],
+    considerations: [
+      'A traditional acoustic ukulele has no headphone output.',
+      'Its small body and high tuning are not suited to covering a bass part.',
+      'It fits some group styles better than others.',
+    ],
+  },
+  flute: {
+    description: 'A reedless woodwind with a bright, clear sound for melodies in orchestras, bands, and small groups.',
+    pros: [
+      'Very compact when disassembled and stored in its case.',
+      'Can carry melodies in solo and ensemble settings.',
+      'The sound needs no replaceable reeds.',
+    ],
+    considerations: [
+      'A steady first tone can take patience and breath control.',
+      'Keywork needs gentle handling and the instrument needs drying after use.',
+      'Acoustic sound carries and has no built-in quiet-practice mode.',
+    ],
+  },
+  clarinet: {
+    description: 'A single-reed woodwind that can move from dark and mellow to bright and clear in bands, orchestras, and jazz.',
+    pros: [
+      'Portable in its case and useful in many ensembles.',
+      'Wide tonal range for expressive melodic playing.',
+      'Fits classical music, concert band, and some jazz styles.',
+    ],
+    considerations: [
+      'Reeds need regular replacement and drying between uses.',
+      'Joints and keywork require careful assembly and cleaning.',
+      'The acoustic sound has no built-in volume control or headphone output.',
+    ],
+  },
+  trumpet: {
+    description: 'A compact brass instrument with a projecting sound for melodies, fanfares, and jazz or ensemble playing.',
+    pros: [
+      'Useful in brass groups, concert bands, and jazz ensembles.',
+      'Strong melodic presence without amplification.',
+      'Compact enough to carry in a protective case.',
+    ],
+    considerations: [
+      'Naturally loud, with limited options for quiet practice.',
+      'Breath control and playing endurance develop with practice.',
+      'Valves, slides, and tubing need routine care.',
+    ],
+  },
 };
 
 export const instrumentCatalog = instruments

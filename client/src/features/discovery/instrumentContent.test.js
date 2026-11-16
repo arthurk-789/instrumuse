@@ -35,8 +35,8 @@ function preparationSetups(instrumentId) {
 test('every canonical instrument has aligned familiarization, catalog, and preparation data', () => {
   const canonicalIds = idsOf(instruments).sort();
   assert.deepEqual(canonicalIds, [
-    'acoustic-guitar', 'bass-guitar', 'drums', 'electric-guitar',
-    'piano-digital-keyboard', 'saxophone', 'violin',
+    'acoustic-guitar', 'bass-guitar', 'clarinet', 'drums', 'electric-guitar', 'flute',
+    'piano-digital-keyboard', 'saxophone', 'trumpet', 'ukulele', 'violin',
   ]);
   assert.equal(new Set(canonicalIds).size, instruments.length);
   assert.deepEqual(Object.keys(instrumentFamiliarization).sort(), canonicalIds);
@@ -178,6 +178,27 @@ test('saxophone readiness includes required basic cleaning supplies', () => {
     idsOf(content.readinessChecklist.filter((item) => item.id !== cleaning.id)),
   );
   assert.deepEqual(idsOf(missing.readiness), [cleaning.id]);
+});
+
+test('new instruments require their basic equipment but not additional accessories', () => {
+  const essentialEquipment = {
+    ukulele: ['ukulele', 'tuner'],
+    flute: ['flute', 'case', 'cleaning-tool'],
+    clarinet: ['clarinet', 'mouthpiece', 'ligature', 'reeds', 'case'],
+    trumpet: ['trumpet', 'mouthpiece', 'case'],
+  };
+
+  for (const [id, essentials] of Object.entries(essentialEquipment)) {
+    const content = getGettingStartedContent(id);
+    assert.deepEqual(idsOf(content.equipment.essential).sort(), [...essentials].sort());
+    const requiredReadiness = idsOf(content.readinessChecklist.filter(({ required }) => required));
+    assert.deepEqual(getMissingPreparation(content, essentials, requiredReadiness), { equipment: [], readiness: [] });
+
+    for (const missingId of essentials) {
+      const available = essentials.filter((equipmentId) => equipmentId !== missingId);
+      assert.deepEqual(idsOf(getMissingPreparation(content, available, requiredReadiness).equipment), [missingId]);
+    }
+  }
 });
 
 test('unknown instruments and drum setup IDs fail safely without fallback to another instrument', () => {

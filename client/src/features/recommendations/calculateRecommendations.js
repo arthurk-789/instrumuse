@@ -5,6 +5,7 @@ import { applyInteractionRules } from './applyInteractionRules.js';
 import { buildRecommendationExplanation } from './buildRecommendationExplanation.js';
 import { calculateCategoryFit } from './calculateCategoryFit.js';
 import { calculateConfidence } from './calculateConfidence.js';
+import { calculateDiscoveryFit } from './calculateDiscoveryFit.js';
 import { normalizePreferences } from './normalizePreferences.js';
 import { validateInstruments } from './validateInstruments.js';
 
@@ -22,17 +23,21 @@ export function calculateRecommendations(rawPreferences = {}, catalog = instrume
     const constraintResult = applyConstraints(instrument, preferences);
     const categoryFit = calculateCategoryFit(instrument, preferences);
     const interactionResult = applyInteractionRules(instrument, preferences, categoryFit);
+    const discoveryFit = calculateDiscoveryFit(instrument, preferences);
     const score = clamp01(
-      categoryFit.baseScore + constraintResult.adjustment + interactionResult.adjustment,
+      categoryFit.baseScore + constraintResult.adjustment + interactionResult.adjustment
+        + discoveryFit.classBonus + discoveryFit.refinementAdjustment,
     );
-    const explanation = buildRecommendationExplanation(categoryFit, constraintResult, interactionResult);
+    const explanation = buildRecommendationExplanation(categoryFit, constraintResult, interactionResult, discoveryFit);
 
     return {
       instrumentId: instrument.id,
       instrumentName: instrument.name,
+      discoveryClass: instrument.discoveryClass,
       score,
       categoryScores: categoryFit.categoryScores,
       strengths: explanation.strengths,
+      secondaryStrength: explanation.secondaryStrength,
       tradeoffs: explanation.tradeoffs,
       constraints: constraintResult.constraints,
       explanationFactors: explanation.explanationFactors,
@@ -41,6 +46,8 @@ export function calculateRecommendations(rawPreferences = {}, catalog = instrume
         baseScore: categoryFit.baseScore,
         constraintAdjustment: constraintResult.adjustment,
         interactionAdjustment: interactionResult.adjustment,
+        classBonus: discoveryFit.classBonus,
+        refinementAdjustment: discoveryFit.refinementAdjustment,
         finalScore: score,
       },
     };

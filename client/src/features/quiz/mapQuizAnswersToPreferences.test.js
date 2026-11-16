@@ -8,10 +8,17 @@ import { questions } from './questions.js';
 const completeAnswers = {
   music: ['rockAlternative'],
   role: ['melodiesSolos'],
+  instrumentClass: ['notSure'],
+  goal: ['playWithOthers'],
   noise: ['veryImportant'],
   budget: ['from200To400'],
   portability: ['somewhatImportant'],
-  goal: ['playWithOthers'],
+  space: ['noConcern'],
+  sound: ['notSure'],
+  interaction: ['noPreference'],
+  upkeep: ['noPreference'],
+  early: ['notSure'],
+  practice: ['notSure'],
 };
 
 function withAnswer(questionId, selected) {
@@ -19,7 +26,7 @@ function withAnswer(questionId, selected) {
 }
 
 test('questions use stable option IDs rather than visible answer strings', () => {
-  assert.equal(questions.length, 6);
+  assert.equal(questions.length, 13);
   assert.deepEqual(questions.map(({ id }) => id), Object.keys(completeAnswers));
   for (const question of questions) {
     assert.ok(question.options.every(({ value, label }) => value && label && value !== label));
@@ -36,6 +43,8 @@ test('every music option maps to the intended genres; Other has no genre signal'
     jazzBlues: { jazz: 1, blues: 1 },
     classical: { classical: 1 },
     rnbFunk: { rnb: 1, funk: 1 },
+    folkCountry: { folkCountry: 1 },
+    electronic: { electronic: 1 },
     other: {},
   };
   for (const [answer, expected] of Object.entries(cases)) {
@@ -52,6 +61,9 @@ test('every musical role option maps to role attributes', () => {
     melodiesSolos: { melodicRole: { desired: 1, importance: 1 } },
     chordsAccompaniment: { harmonicRole: { desired: 1, importance: 1 } },
     rhythmGroove: { rhythmicRole: { desired: 1, importance: 1 } },
+    bassLine: { bassRole: { desired: 1, importance: 1 } },
+    singerSupport: { singingAccompaniment: { desired: 1, importance: 1 } },
+    toneTexture: {},
     mixedRoles: {
       melodicRole: { desired: 1, importance: 0.6 },
       harmonicRole: { desired: 1, importance: 0.6 },
@@ -79,6 +91,8 @@ test('noise priorities express desire and importance without inferring housing o
     assert.equal(Object.hasOwn(preferences.practical, 'headphoneSupport'), false);
     assert.equal(Object.hasOwn(preferences, 'lifestyle'), false);
   }
+  const required = mapQuizAnswersToPreferences(withAnswer('noise', ['headphonesRequired']));
+  assert.deepEqual(required.practical.headphoneSupport, { desired: 1, importance: 1, required: true });
 });
 
 test('all budgets yield usable USD ceilings for the engine', () => {
@@ -124,10 +138,14 @@ test('every goal option maps to a domain goal, including vocal accompaniment', (
     Object.keys(mapQuizAnswersToPreferences(withAnswer('goal', ['writeMusic', 'singWhilePlaying'])).goals),
     ['songwriting', 'accompanyVocals'],
   );
+  assert.deepEqual(mapQuizAnswersToPreferences(withAnswer('goal', ['improvise'])).goals, {
+    improvisation: { desired: 1, importance: 1 }, jamWithOthers: { desired: 1, importance: 0.8 },
+  });
 });
 
 test('mapped preferences are accepted by the recommendation normalization contract', () => {
   const mapped = mapQuizAnswersToPreferences({
+    ...completeAnswers,
     music: ['rockAlternative', 'metal'],
     role: ['rhythmGroove'],
     noise: ['veryImportant'],

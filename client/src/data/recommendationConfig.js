@@ -9,6 +9,8 @@ export const categoryWeights = {
   beginnerExperience: 0.05,
 };
 
+export const questionWeightTiers = { core: 1, supporting: 0.55, nuance: 0.25 };
+
 export const recommendationConfig = {
   neutralScore: 0.5,
   musicalMix: { genres: 0.55, musicalRoles: 0.45 },
@@ -47,6 +49,8 @@ export const recommendationConfig = {
     highThreshold: 0.7,
   },
   explanation: { minimumImpact: 0.01, maxItemsPerSide: 4 },
+  // Add refinements after the original fit so they never dilute core categories.
+  discovery: { classBonus: 0.1, refinementScale: 0.09, maxRefinementAdjustment: 0.09, matchCount: 3 },
 };
 
 // These are domain attribute names, not quiz labels. A quiz adapter can map changing

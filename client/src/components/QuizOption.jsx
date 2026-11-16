@@ -1,4 +1,4 @@
-function QuizOption({ questionId, value, label, multiple, selected, onSelect }) {
+function QuizOption({ questionId, value, label, description, multiple, selected, onSelect }) {
   return (
     <label className={`quiz-option${multiple ? ' quiz-option--multiple' : ''}${selected ? ' is-selected' : ''}`}>
       <input
@@ -10,7 +10,10 @@ function QuizOption({ questionId, value, label, multiple, selected, onSelect }) 
         onChange={() => onSelect(value)}
       />
       <span className="quiz-option__indicator" aria-hidden="true">✓</span>
-      <span className="quiz-option__label">{label}</span>
+      <span className="quiz-option__label">
+        {label}
+        {description && <span className="quiz-option__description">{description}</span>}
+      </span>
     </label>
   );
 }

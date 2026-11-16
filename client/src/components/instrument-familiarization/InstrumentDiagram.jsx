@@ -238,6 +238,109 @@ function SaxophoneDrawing() {
   );
 }
 
+function UkuleleDrawing() {
+  const strings = [160, 164, 168, 172];
+
+  return (
+    <>
+      <path className="instrument-diagram__body" d="M277 149V134C277 112 261 100 240 103C221 106 218 120 203 121C190 122 184 103 169 99C145 91 117 102 106 124C94 149 94 182 106 207C117 229 145 240 169 232C184 228 190 209 203 210C218 211 221 225 240 228C261 231 277 219 277 197V183Z" />
+      <circle className="instrument-diagram__accent" cx="234" cy="166" r="23" />
+      <circle className="instrument-diagram__black-key" cx="234" cy="166" r="18" />
+      <path className="instrument-diagram__body" d="M259 149 445 153V179L259 183Z" />
+      <path className="instrument-diagram__accent" d="M259 152 440 155V177L259 180Z" />
+      <path className="instrument-diagram__body" d="M445 153 498 146Q510 146 510 158V174Q510 186 498 186L445 179Z" />
+      <rect className="instrument-diagram__black-key" x="147" y="148" width="22" height="36" rx="4" />
+      <path className="instrument-diagram__detail" d="M438 155V177" />
+      {[276, 296, 316, 339, 362, 386, 412].map((x) => (
+        <path className="instrument-diagram__detail" key={x} d={`M${x} 155V177`} />
+      ))}
+      {strings.map((y, index) => {
+        const x = index < 2 ? 472 : 492;
+        const tunerY = index % 2 === 0 ? 140 : 192;
+
+        return (
+          <g key={y}>
+            <path className="instrument-diagram__detail" d={`M${x} ${tunerY}V${y}`} />
+            <ellipse className="instrument-diagram__hardware" cx={x} cy={tunerY} rx="6" ry="4" />
+            <path className="instrument-diagram__string" d={`M157 ${y}H${x}`} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+function FluteDrawing() {
+  return (
+    <>
+      <rect className="instrument-diagram__body" x="71" y="156" width="458" height="32" rx="7" />
+      <rect className="instrument-diagram__hardware" x="71" y="157" width="13" height="30" rx="4" />
+      <rect className="instrument-diagram__hardware" x="188" y="154" width="12" height="36" rx="2" />
+      <rect className="instrument-diagram__hardware" x="427" y="154" width="12" height="36" rx="2" />
+      <ellipse className="instrument-diagram__accent" cx="119" cy="161" rx="25" ry="14" />
+      <ellipse className="instrument-diagram__black-key" cx="119" cy="161" rx="11" ry="7" />
+      <path className="instrument-diagram__detail" d="M209 144H417M445 144H513M208 144V156M417 144V156M445 144V156M513 144V156" />
+      {[219, 244, 269, 294, 319, 344, 369, 394, 453, 478, 503].map((x) => (
+        <g key={x}>
+          <path className="instrument-diagram__detail" d={`M${x} 144V163`} />
+          <circle className="instrument-diagram__key" cx={x} cy="172" r="10" />
+        </g>
+      ))}
+      <path className="instrument-diagram__detail" d="M265 183V198H283M322 183V197H342M476 183V198H493" />
+      <ellipse className="instrument-diagram__surface" cx="526" cy="172" rx="5" ry="15" />
+    </>
+  );
+}
+
+function ClarinetDrawing() {
+  return (
+    <>
+      <path className="instrument-diagram__body" d="M93 166 126 151 160 153V183L124 183 93 174Z" />
+      <path className="instrument-diagram__key" d="M95 174 122 178 144 178V184H122L95 177Z" />
+      <rect className="instrument-diagram__accent" x="130" y="151" width="16" height="35" rx="3" />
+      <path className="instrument-diagram__body" d="M157 153Q176 146 194 153V183Q176 190 157 183Z" />
+      <rect className="instrument-diagram__body" x="192" y="151" width="116" height="34" rx="5" />
+      <rect className="instrument-diagram__body" x="306" y="151" width="129" height="34" rx="5" />
+      <path className="instrument-diagram__body" d="M433 151C461 150 481 146 504 135V201C481 190 461 186 433 185Z" />
+      <ellipse className="instrument-diagram__accent" cx="505" cy="168" rx="8" ry="33" />
+      <path className="instrument-diagram__detail" d="M205 142H295M314 142H419M204 142V153M295 142V153M314 142V153M419 142V153" />
+      {[215, 238, 261, 285, 325, 349, 373, 397, 419].map((x) => (
+        <g key={x}>
+          <path className="instrument-diagram__detail" d={`M${x} 142V160`} />
+          <circle className="instrument-diagram__key" cx={x} cy="166" r="7" />
+          <circle className="instrument-diagram__black-key" cx={x} cy="166" r="3" />
+        </g>
+      ))}
+      <path className="instrument-diagram__detail" d="M270 183V194H298M359 183V199H383M385 183V193H406" />
+    </>
+  );
+}
+
+function TrumpetDrawing() {
+  return (
+    <>
+      <path className="instrument-diagram__body" d="M77 121H89L109 131H131V142H110L89 152H77Z" />
+      <ellipse className="instrument-diagram__surface" cx="77" cy="136" rx="5" ry="15" />
+      <path className="instrument-diagram__body" d="M126 128H377V144H126Z" />
+      <path className="instrument-diagram__accent" d="M371 128H398C429 128 437 181 398 181H338V165H398C415 165 415 144 398 144H371Z" />
+      <path className="instrument-diagram__body" d="M251 171H217C186 171 185 211 217 211H407C448 211 476 224 520 237V169C480 186 450 195 407 195H217C207 195 207 187 217 187H251Z" />
+      <ellipse className="instrument-diagram__accent" cx="520" cy="203" rx="11" ry="34" />
+      <path className="instrument-diagram__hardware" d="M260 198V222H291V198H305V222Q305 236 290 236H261Q246 236 246 222V198Z" />
+      <path className="instrument-diagram__hardware" d="M312 200V238H339V200H352V240Q352 252 338 252H312Q299 252 299 240V200Z" />
+      {[251, 287, 323].map((x) => (
+        <g key={x}>
+          <rect className="instrument-diagram__body" x={x} y="122" width="27" height="95" rx="4" />
+          <path className="instrument-diagram__detail" d={`M${x + 13.5} 122V103`} />
+          <rect className="instrument-diagram__surface" x={x + 2} y="99" width="23" height="8" rx="4" />
+          <path className="instrument-diagram__detail" d={`M${x + 2} 130H${x + 25}M${x + 2} 210H${x + 25}`} />
+        </g>
+      ))}
+      <path className="instrument-diagram__detail" d="M387 181v11h18" />
+      <circle className="instrument-diagram__hardware" cx="405" cy="192" r="4" />
+    </>
+  );
+}
+
 // Callouts are keyed by the same physical-part IDs as the orientation content.
 // Each entry is [label x, label y, part x, part y].
 const diagrams = {
@@ -352,6 +455,55 @@ const diagrams = {
       'octave-key': [324, 105, 254, 96],
       'thumb-rest': [335, 196, 273, 189],
       'neck-strap': [75, 140, 104, 109],
+    },
+  },
+  ukulele: {
+    Drawing: UkuleleDrawing,
+    markers: {
+      body: [77, 233, 115, 204],
+      'sound-hole': [223, 70, 234, 147],
+      neck: [329, 88, 329, 151],
+      fretboard: [395, 247, 395, 175],
+      frets: [279, 247, 296, 177],
+      strings: [364, 289, 360, 164],
+      bridge: [140, 74, 152, 150],
+      tuners: [524, 89, 492, 140],
+    },
+  },
+  flute: {
+    Drawing: FluteDrawing,
+    markers: {
+      headjoint: [149, 241, 156, 185],
+      'lip-plate': [65, 97, 100, 155],
+      'embouchure-hole': [148, 81, 119, 161],
+      body: [292, 238, 292, 186],
+      keys: [344, 91, 344, 168],
+      footjoint: [503, 237, 486, 186],
+    },
+  },
+  clarinet: {
+    Drawing: ClarinetDrawing,
+    markers: {
+      mouthpiece: [75, 111, 105, 166],
+      reed: [87, 231, 115, 180],
+      ligature: [136, 93, 138, 153],
+      barrel: [179, 238, 175, 183],
+      'upper-joint': [245, 242, 245, 184],
+      'lower-joint': [362, 241, 362, 184],
+      keys: [343, 91, 349, 166],
+      bell: [534, 103, 489, 146],
+    },
+  },
+  trumpet: {
+    Drawing: TrumpetDrawing,
+    markers: {
+      mouthpiece: [66, 78, 86, 127],
+      leadpipe: [176, 76, 174, 132],
+      valves: [291, 51, 300, 103],
+      'valve-slides': [316, 295, 319, 245],
+      'tuning-slide': [423, 89, 420, 152],
+      bell: [541, 271, 515, 224],
+      'water-key': [426, 264, 405, 192],
     },
   },
 };

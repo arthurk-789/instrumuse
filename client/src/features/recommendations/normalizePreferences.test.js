@@ -52,3 +52,17 @@ test('malformed or unknown input fails with a useful error', () => {
   assert.throws(() => normalizePreferences({ practical: { headphoneSupport: { desired: 1, required: 'yes' } } }), /headphoneSupport\.required/);
   assert.throws(() => normalizePreferences({ quizQuestionOne: {} }), /Unknown preference field/);
 });
+
+test('refinements normalize separately and cannot introduce core constraints', () => {
+  const space = { questionId: 'space', tier: 'supporting', preferences: { practical: { spaceEfficiency: 1 } } };
+  const normalized = normalizePreferences({ discoveryClass: 'woodwind', refinements: [space] });
+  assert.equal(normalized.discoveryClass, 'woodwind');
+  assert.deepEqual(normalized.practical, {});
+  assert.deepEqual(normalized.refinements[0].preferences.practical.spaceEfficiency, { desired: 1, importance: 1 });
+  assert.throws(() => normalizePreferences({ discoveryClass: 'unknown' }), /supported instrument class/);
+  assert.throws(() => normalizePreferences({ refinements: [space, space] }), /unique question ID/);
+  assert.throws(() => normalizePreferences({ refinements: [{ ...space, tier: 'core' }] }), /Invalid refinement tier/);
+  assert.throws(() => normalizePreferences({ refinements: [{
+    ...space, preferences: { practical: { headphoneSupport: true } },
+  }] }), /Unknown preference field/);
+});

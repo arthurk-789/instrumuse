@@ -1,4 +1,12 @@
+import { discoveryClasses, soundCharacters } from '../../data/discoveryAttributes.js';
 import { preferenceKeys, recommendationConfig } from '../../data/recommendationConfig.js';
+
+const refinementKeys = {
+  ...preferenceKeys,
+  practical: preferenceKeys.practical.filter((key) => !['startingCost', 'headphoneSupport'].includes(key)),
+  discoveryClasses: Object.keys(discoveryClasses),
+  soundCharacters: Object.keys(soundCharacters),
+};
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -61,21 +69,13 @@ function normalizeAttribute(value, category, key) {
   return normalized;
 }
 
-/**
- * Converts domain preferences into a consistent shape without depending on quiz wording.
- * Example: genres.rock = 0.8 means strong interest; other attributes use
- * { desired: 0..1, importance: 0..1 }. Budget uses an actual USD maximum.
- * Missing and zero-importance preferences do not participate in scoring.
- */
-export function normalizePreferences(rawPreferences = {}) {
-  if (!isRecord(rawPreferences)) throw new TypeError('Preferences must be an object.');
-  assertShape(rawPreferences, Object.keys(preferenceKeys), 'preferences');
-
-  const normalized = Object.fromEntries(Object.keys(preferenceKeys).map((category) => [category, {}]));
-  for (const [category, entries] of Object.entries(rawPreferences)) {
+function normalizeGroups(groups, keys) {
+  const normalized = {};
+  for (const [category, entries] of Object.entries(groups)) {
     if (entries === null || entries === undefined) continue;
     if (!isRecord(entries)) throw new TypeError(`${category} preferences must be an object.`);
-    assertShape(entries, preferenceKeys[category], category);
+    assertShape(entries, keys[category], category);
+    normalized[category] = {};
     for (const [key, value] of Object.entries(entries)) {
       if (value === null || value === undefined) continue;
       const preference = category === 'practical' && key === 'startingCost'
@@ -85,4 +85,43 @@ export function normalizePreferences(rawPreferences = {}) {
     }
   }
   return normalized;
+}
+
+function normalizeRefinements(refinements) {
+  if (!Array.isArray(refinements)) throw new TypeError('Refinements must be an array.');
+  const questionIds = new Set();
+  return refinements.map((refinement) => {
+    if (!isRecord(refinement)) throw new TypeError('Each refinement must be an object.');
+    assertShape(refinement, ['questionId', 'tier', 'preferences'], 'refinements');
+    const { questionId, tier, preferences } = refinement;
+    if (typeof questionId !== 'string' || !questionId.trim() || questionIds.has(questionId)) {
+      throw new TypeError('Each refinement needs a unique question ID.');
+    }
+    if (tier !== 'supporting' && tier !== 'nuance') throw new TypeError('Invalid refinement tier.');
+    if (!isRecord(preferences)) throw new TypeError('Refinement preferences must be an object.');
+    assertShape(preferences, Object.keys(refinementKeys), 'refinement preferences');
+    questionIds.add(questionId);
+    return { questionId, tier, preferences: normalizeGroups(preferences, refinementKeys) };
+  });
+}
+
+/**
+ * Converts domain preferences into a consistent shape without depending on quiz wording.
+ * Example: genres.rock = 0.8 means strong interest; other attributes use
+ * { desired: 0..1, importance: 0..1 }. Budget uses an actual USD maximum.
+ * Missing and zero-importance preferences do not participate in scoring.
+ */
+export function normalizePreferences(rawPreferences = {}) {
+  if (!isRecord(rawPreferences)) throw new TypeError('Preferences must be an object.');
+  const { discoveryClass, refinements, ...groups } = rawPreferences;
+  assertShape(groups, Object.keys(preferenceKeys), 'preferences');
+  if (discoveryClass != null && (typeof discoveryClass !== 'string' || !Object.hasOwn(discoveryClasses, discoveryClass))) {
+    throw new TypeError('discoveryClass must be a supported instrument class.');
+  }
+  return {
+    ...Object.fromEntries(Object.keys(preferenceKeys).map((category) => [category, {}])),
+    ...normalizeGroups(groups, preferenceKeys),
+    discoveryClass: discoveryClass ?? null,
+    refinements: refinements === undefined ? [] : normalizeRefinements(refinements),
+  };
 }

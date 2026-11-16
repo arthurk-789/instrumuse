@@ -4,11 +4,11 @@
 
 The catalog in `../../data/instruments.js` contains manually curated, provisional product assumptions. Costs are approximate USD beginner-setup amounts, while other attributes use 0–1 values. They should be reviewed with music educators and instrument specialists, then improved using user research, recommendation acceptance, retention, and instrument-change behavior. No initial value is scientifically validated.
 
-The canonical catalog currently covers electric guitar, steel-string acoustic guitar, digital keyboard, bass guitar, acoustic drums, standard acoustic violin, and beginner alto saxophone. Violin and saxophone are ordinary profiles with the same schema and ranking rules, not instrument-specific exceptions. Both are acoustic and have no native headphone-practice support; practice mutes do not change that assumption. Rounded violin ($250 minimum / $500 typical) and alto saxophone ($500 / $1,000) setup costs are provisional planning inputs, not current retailer quotes or price guarantees. Lower `ongoingCost` values represent lower ongoing affordability, not cheaper upkeep.
+The canonical catalog covers electric guitar, steel-string acoustic guitar, digital keyboard, bass guitar, acoustic drums, violin, alto saxophone, ukulele, concert flute, clarinet, and trumpet. Profiles use one schema and shared scoring rules. Cost assumptions are planning estimates, not current retailer quotes. Lower `ongoingCost` values represent lower ongoing affordability, not cheaper upkeep.
 
 ## Preference contract
 
-The engine accepts domain attributes, not the current Discovery Quiz's answer text. A future quiz adapter should translate answer IDs to this shape:
+The engine accepts domain attributes, not the Discovery Quiz's answer text. The quiz adapter translates stable option IDs to this shape:
 
 ```js
 calculateRecommendations({
@@ -33,6 +33,14 @@ Only categories with answers participate in the weighted base fit. Within each c
 
 Related catalog attributes such as `volumeControl`, `apartmentSuitability`, and `sharedSpaceSuitability` are distinct descriptors, but should **not** all be inferred from a single quiz answer. Only explicit domain preferences are scored. Genres and musical roles share one musical category weight, and practical and lifestyle have separate bounded category weights. `lowFrictionPractice` is a deliberately derived catalog descriptor of setup, tuning, equipment, and preparation time; it should not be added automatically alongside all of those inputs from one answer.
 
-The result includes category scores (`null` when unanswered), structured strengths and tradeoffs, constraint conflicts, all explanation factors, confidence metadata, and a separate debug breakdown. Tuning values live in `../../data/recommendationConfig.js`. Data validation fails clearly on incomplete or malformed catalog entries.
+### Discovery tiers and class coverage
+
+The original genre, role, goals, budget, noise, and portability mappings feed the base score and constraints. A matching `discoveryClass` adds a bounded core bonus without changing the constraint penalties. Class IDs and sound tags live in `../../data/discoveryAttributes.js`.
+
+Optional `refinements` are groups of `{ questionId, tier, preferences }` in the same preference vocabulary. Supporting and nuance tiers each have a per-question budget, shared by that question's traits. These adjustments do not change the base score or create requirements. Physical interaction does not add another class vote when the user explicitly picks a class.
+
+The results page uses `selectDisplayedMatches` to fill the last displayed slot with the highest-ranked instrument from the preferred class only when it would otherwise be absent. The engine's ranking, scores, and warnings remain unmodified.
+
+The result includes category scores (`null` when unanswered), structured strengths and tradeoffs, constraint conflicts, explanation factors with tiers, confidence metadata, and a debug breakdown. Debug data is not displayed. Tuning values live in `../../data/recommendationConfig.js`. Data validation fails clearly on incomplete or malformed catalog entries.
 
 Logic tests use Node's built-in test runner and can be run manually with `npm test` from `client/`. They do not require a browser, React rendering, or new dependencies.
