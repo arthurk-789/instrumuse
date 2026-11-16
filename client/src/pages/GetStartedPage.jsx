@@ -57,7 +57,6 @@ function InstrumentPreparation({ content }) {
 
   useEffect(() => {
     headingRef.current?.focus();
-    window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {

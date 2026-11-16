@@ -61,8 +61,6 @@ function InstrumentOrientation({ instrument, informational = false }) {
     // Direct links to a recommended instrument should establish the same candidate as the card CTA.
     if (!informational) exploreInstrument(instrument.id);
     headingRef.current?.focus();
-    // React Router preserves scroll across pages; start each instrument at its introduction.
-    window.scrollTo(0, 0);
   }, [instrument.id, exploreInstrument, informational]);
 
   function backToComparison() {

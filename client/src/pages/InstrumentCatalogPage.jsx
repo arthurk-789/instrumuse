@@ -24,7 +24,6 @@ function InstrumentCatalogPage() {
 
   useEffect(() => {
     headingRef.current?.focus();
-    window.scrollTo(0, 0);
   }, []);
 
   function goBack() {
