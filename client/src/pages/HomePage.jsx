@@ -82,11 +82,11 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="section plans" id="start-discovery" aria-labelledby="plans-title">
+        <section className="section plans" aria-labelledby="plans-title">
           <div className="home-container">
             <div className="section-intro section-intro--center" data-reveal><SectionLabel>Your starting point</SectionLabel><h2 id="plans-title">Ready to explore your fit?</h2><p>Take a few minutes to share what matters to you.</p></div>
             <div className="plans__grid">
-              <PlanCard featured icon="✦" eyebrow="DISCOVERY QUIZ" title="Find your starting point" description="A short, guided way to explore your music, goals, and everyday needs." benefits={['Choose the music you love', 'Consider space, budget, and lifestyle', 'Clarify what you want from playing']} href="/discovery" action="Get Started" />
+              <PlanCard featured icon="✦" eyebrow="DISCOVERY QUIZ" title="Find your starting point" description="A short, guided way to explore your music, goals, and everyday needs." benefits={['Choose the music you love', 'Consider space, budget, and lifestyle', 'Clarify what you want from playing']} href="/discovery" action="Get Started" actionId="start-discovery" />
             </div>
           </div>
         </section>

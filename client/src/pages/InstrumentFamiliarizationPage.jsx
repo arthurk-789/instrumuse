@@ -216,7 +216,7 @@ function InstrumentOrientation({ instrument, informational = false }) {
           </div>
         </FamiliarizationSection>
 
-        {!informational && <section className="familiarization-selection-frame" id="instrument-selection" aria-labelledby="instrument-selection-title">
+        {!informational && <section className="familiarization-selection-frame" aria-labelledby="instrument-selection-title">
           <div className="familiarization-selection">
             <SectionLabel>{isConfirmed ? 'Choose complete' : 'Your choice'}</SectionLabel>
             <h2 id="instrument-selection-title" ref={confirmationRef} tabIndex={-1}>{isConfirmed ? `${instrument.name} selected.` : 'Does this feel like your starting point?'}</h2>
@@ -225,9 +225,9 @@ function InstrumentOrientation({ instrument, informational = false }) {
             <div className="familiarization-selection__actions">
               <Link className="button button--secondary" to="/results" onClick={clearCandidateInstrument}>{isConfirmed ? 'Change Instrument' : 'Back to My Matches'}</Link>
               {isConfirmed ? (
-                <Link className="button button--primary" to="/get-started">Continue to Get Started <ArrowIcon /></Link>
+                <Link id="instrument-selection" className="button button--primary" to="/get-started">Continue to Get Started <ArrowIcon /></Link>
               ) : (
-                <button className="button button--primary" type="button" onClick={confirmInstrument}>Choose {instrument.name}</button>
+                <button id="instrument-selection" className="button button--primary" type="button" onClick={confirmInstrument}>Choose {instrument.name}</button>
               )}
             </div>
           </div>

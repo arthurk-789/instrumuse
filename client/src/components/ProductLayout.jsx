@@ -4,9 +4,9 @@ import JourneyStepper from './JourneyStepper';
 import MoreMenu from './MoreMenu';
 
 // Product pages reflect the shared journey state and decide how unlocked stages open.
-function ProductLayout({ children, currentStage = 'discover', completedStages, availableStages, onStageSelect, headerActions, showJourneyStepper = true }) {
+function ProductLayout({ children, currentStage = 'discover', completedStages, availableStages, onStageSelect, headerActions, showJourneyStepper = true, quizPage = false }) {
   return (
-    <div className="product-layout">
+    <div className={quizPage ? 'product-layout product-layout--quiz' : 'product-layout'}>
       <header className="product-header">
         <div className={`home-container product-header__inner${showJourneyStepper ? '' : ' product-header__inner--simple'}`}>
           <Brand to="/" />

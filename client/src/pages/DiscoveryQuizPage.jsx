@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import ArrowIcon from '../components/ArrowIcon';
 import ProductLayout from '../components/ProductLayout';
 import QuizOption from '../components/QuizOption';
 import QuizProgress from '../components/QuizProgress';
-import SectionLabel from '../components/SectionLabel';
 import { useDiscoveryJourney } from '../features/discovery/DiscoveryJourneyContext.js';
 import { questions } from '../features/quiz/questions.js';
 import { mapQuizAnswersToPreferences } from '../features/quiz/mapQuizAnswersToPreferences.js';
@@ -15,16 +14,18 @@ function DiscoveryQuizPage() {
   const { quizAnswers: answers, quizStep: step, setQuizStep: setStep, updateQuizAnswers, completeDiscovery, recommendations } = useDiscoveryJourney();
   const [error, setError] = useState('');
   const headingRef = useRef(null);
+  const cardRef = useRef(null);
   const previousScreenRef = useRef(step);
 
   const complete = step === questions.length;
   const question = complete ? null : questions[step];
   const selectedAnswers = question ? (answers[question.id] ?? []) : [];
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (previousScreenRef.current === step) return;
     previousScreenRef.current = step;
-    headingRef.current?.focus();
+    cardRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    headingRef.current?.focus({ preventScroll: true });
   }, [step]);
 
   function selectAnswer(value) {
@@ -63,24 +64,23 @@ function DiscoveryQuizPage() {
 
   return (
     <ProductLayout
+      quizPage
       currentStage="discover"
       availableStages={recommendations.length > 0 ? ['choose'] : []}
       onStageSelect={(stage) => { if (stage === 'choose') navigate('/results'); }}
       headerActions={<Link className="product-header__exit" to="/">Exit quiz</Link>}
     >
-      <main className="quiz-page__main">
-        <div className="quiz-page__intro">
-          <SectionLabel pulse>Instrument discovery</SectionLabel>
-          <h1>Find your starting point.</h1>
-          <p>A few thoughtful questions can help narrow down the instruments that may fit your music and your life.</p>
-        </div>
-
+      <main className="quiz-page__main quiz-page__main--discovery" aria-labelledby="discovery-title">
         <QuizProgress current={Math.min(step + 1, questions.length)} completed={step} total={questions.length} complete={complete} />
+        <header className="quiz-page__intro">
+          <h1 id="discovery-title">Find your starting point.</h1>
+          <p>A few thoughtful questions can help narrow down the instruments that may fit your music and your life.</p>
+        </header>
 
         {!complete && (
-          <form className="quiz-card" onSubmit={goForward} key={question.id}>
-            <div className="quiz-card__body">
-              <span className="quiz-card__eyebrow">YOUR DISCOVERY / {String(step + 1).padStart(2, '0')}</span>
+          <form className="quiz-card" ref={cardRef} onSubmit={goForward}>
+            <div className="quiz-card__body" key={question.id}>
+              <span className="quiz-card__eyebrow">Instrument discovery</span>
               <h2 id="quiz-question-title" ref={headingRef} tabIndex={-1}>{question.title}</h2>
               <p className="quiz-card__helper" id="quiz-question-helper">{question.helper}</p>
               <fieldset className="quiz-options" aria-labelledby="quiz-question-title" aria-describedby="quiz-question-helper">
@@ -110,13 +110,15 @@ function DiscoveryQuizPage() {
         )}
 
         {complete && (
-          <section className="quiz-card quiz-finish" aria-labelledby="quiz-finish-title">
-            <div className="quiz-finish__symbol" aria-hidden="true">♫</div>
-            <span className="quiz-card__eyebrow">DISCOVERY COMPLETE</span>
-            <h2 id="quiz-finish-title" ref={headingRef} tabIndex={-1}>You're ready to see your matches.</h2>
-            <p>You’ve shared what matters to you. The next step is finding instruments that fit.</p>
-            {error && <p className="quiz-finish__error" role="alert">{error}</p>}
-            <div className="quiz-finish__actions">
+          <section className="quiz-card quiz-finish" ref={cardRef} aria-labelledby="quiz-finish-title">
+            <div className="quiz-card__body quiz-finish__body">
+              <div className="quiz-finish__symbol" aria-hidden="true">♫</div>
+              <span className="quiz-card__eyebrow">DISCOVERY COMPLETE</span>
+              <h2 id="quiz-finish-title" ref={headingRef} tabIndex={-1}>You're ready to see your matches.</h2>
+              <p>You’ve shared what matters to you. The next step is finding instruments that fit.</p>
+              {error && <p className="quiz-finish__error" role="alert">{error}</p>}
+            </div>
+            <div className="quiz-card__footer quiz-finish__actions">
               <button className="button button--primary" type="button" onClick={showMatches}>See My Matches <ArrowIcon /></button>
               <button className="quiz-card__back" type="button" onClick={goBack}>← Previous question</button>
             </div>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import ArrowIcon from './ArrowIcon';
 
-function PlanCard({ icon, eyebrow, title, description, price, priceNote, benefits, href, action, onAction, featured = false }) {
+function PlanCard({ icon, eyebrow, title, description, price, priceNote, benefits, href, action, actionId, onAction, featured = false }) {
   const content = (
     <>
       <div className="plan-card__top"><span className="plan-card__icon">{icon}</span><span className="plan-card__eyebrow">{eyebrow}</span></div>
@@ -9,7 +9,7 @@ function PlanCard({ icon, eyebrow, title, description, price, priceNote, benefit
       <p>{description}</p>
       {price && <div className="plan-card__price">{price} {priceNote && <span>{priceNote}</span>}</div>}
       <ul>{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
-      <Link className={`button ${featured ? 'button--primary' : 'button--secondary'} plan-card__button`} to={href} onClick={onAction}>{action} <ArrowIcon /></Link>
+      <Link id={actionId} className={`button ${featured ? 'button--primary' : 'button--secondary'} plan-card__button`} to={href} onClick={onAction}>{action} <ArrowIcon /></Link>
     </>
   );
 
