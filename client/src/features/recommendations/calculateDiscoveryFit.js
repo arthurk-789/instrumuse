@@ -1,24 +1,10 @@
-import { discoveryClasses, soundCharacters } from '../../data/discoveryAttributes.js';
+import { discoveryClasses, matchesDiscoveryPreference, soundCharacters } from '../../data/discoveryAttributes.js';
 import { factorLabels, questionWeightTiers, recommendationConfig } from '../../data/recommendationConfig.js';
 import { similarity } from './attributeCompatibility.js';
 
-function refinementFactors(instrument, refinement, hasClassPreference) {
+function refinementFactors(instrument, refinement) {
   const { questionId, tier, preferences } = refinement;
   const factors = Object.entries(preferences).flatMap(([category, entries]) => {
-    // Once the class has been stated explicitly, don't award another vote for
-    // the same kind of physical interaction.
-    if (category === 'discoveryClasses') {
-      if (hasClassPreference) return [];
-      const alternatives = Object.entries(entries);
-      if (alternatives.length === 0) return [];
-      return [{
-        factor: 'discoveryClasses',
-        label: 'Preferred way of playing',
-        importance: Math.max(...alternatives.map(([, { importance }]) => importance)),
-        fit: Math.max(...alternatives.map(([key, { desired }]) => similarity(desired, Number(instrument.discoveryClass === key)))),
-      }];
-    }
-
     return Object.entries(entries).map(([key, { desired, importance }]) => {
       let value = instrument[category]?.[key];
       let label = factorLabels[category]?.[key];
@@ -44,11 +30,9 @@ function refinementFactors(instrument, refinement, hasClassPreference) {
 
 export function calculateDiscoveryFit(instrument, preferences) {
   const config = recommendationConfig.discovery;
-  const classMatch = instrument.discoveryClass === preferences.discoveryClass;
+  const classMatch = matchesDiscoveryPreference(instrument.discoveryClass, preferences.discoveryClass);
   const classBonus = classMatch ? config.classBonus * questionWeightTiers.core : 0;
-  const details = preferences.refinements.flatMap((refinement) => refinementFactors(
-    instrument, refinement, Boolean(preferences.discoveryClass),
-  ));
+  const details = preferences.refinements.flatMap((refinement) => refinementFactors(instrument, refinement));
   const rawAdjustment = details.reduce((sum, factor) => sum + factor.impact, 0);
   const limit = config.maxRefinementAdjustment;
   const refinementAdjustment = Math.min(limit, Math.max(-limit, rawAdjustment));
@@ -60,7 +44,7 @@ export function calculateDiscoveryFit(instrument, preferences) {
     factors: [
       ...(classMatch ? [{
         factor: 'discoveryClass',
-        label: `Fits your interest in ${discoveryClasses[instrument.discoveryClass].label.toLowerCase()}`,
+        label: `Fits your interest in ${discoveryClasses[instrument.discoveryClass]}`,
         source: 'classPreference',
         tier: 'core',
         impact: classBonus,

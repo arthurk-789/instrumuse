@@ -1,11 +1,17 @@
 export const discoveryClasses = {
-  'plucked-strings': { label: 'Plucked / fretted strings', description: 'Strum or pluck strings, like guitar, bass, or ukulele.' },
-  'bowed-strings': { label: 'Bowed strings', description: 'Draw a bow across strings, like on a violin.' },
-  keys: { label: 'Keys', description: 'Play notes laid out across a keyboard.' },
-  percussion: { label: 'Percussion', description: 'Create rhythm by striking drums or pads.' },
-  woodwind: { label: 'Woodwinds / breath-driven', description: 'Shape sound with breath, like flute, clarinet, or saxophone.' },
-  brass: { label: 'Brass', description: 'Shape a strong, projecting sound, like on a trumpet.' },
+  'plucked-strings': 'strumming or plucking strings',
+  'bowed-strings': 'creating smooth sounds with a bow',
+  keys: 'pressing keys to make music',
+  percussion: 'playing rhythms with your hands or sticks',
+  woodwind: 'shaping sound with your breath',
+  brass: 'shaping sound with your breath',
 };
+
+export function matchesDiscoveryPreference(instrumentClass, preference) {
+  return preference === 'breath'
+    ? instrumentClass === 'woodwind' || instrumentClass === 'brass'
+    : instrumentClass === preference;
+}
 
 // These describe common sounds, not fixed limits on what an instrument can do.
 export const soundCharacters = {

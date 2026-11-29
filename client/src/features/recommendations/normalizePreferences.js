@@ -4,7 +4,6 @@ import { preferenceKeys, recommendationConfig } from '../../data/recommendationC
 const refinementKeys = {
   ...preferenceKeys,
   practical: preferenceKeys.practical.filter((key) => !['startingCost', 'headphoneSupport'].includes(key)),
-  discoveryClasses: Object.keys(discoveryClasses),
   soundCharacters: Object.keys(soundCharacters),
 };
 
@@ -115,8 +114,9 @@ export function normalizePreferences(rawPreferences = {}) {
   if (!isRecord(rawPreferences)) throw new TypeError('Preferences must be an object.');
   const { discoveryClass, refinements, ...groups } = rawPreferences;
   assertShape(groups, Object.keys(preferenceKeys), 'preferences');
-  if (discoveryClass != null && (typeof discoveryClass !== 'string' || !Object.hasOwn(discoveryClasses, discoveryClass))) {
-    throw new TypeError('discoveryClass must be a supported instrument class.');
+  if (discoveryClass != null && discoveryClass !== 'breath'
+    && (typeof discoveryClass !== 'string' || !Object.hasOwn(discoveryClasses, discoveryClass))) {
+    throw new TypeError('discoveryClass must be a supported instrument class or the breath preference.');
   }
   return {
     ...Object.fromEntries(Object.keys(preferenceKeys).map((category) => [category, {}])),

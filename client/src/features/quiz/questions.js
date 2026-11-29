@@ -1,4 +1,4 @@
-import { discoveryClasses, soundCharacters } from '../../data/discoveryAttributes.js';
+import { soundCharacters } from '../../data/discoveryAttributes.js';
 
 // Stable option values are independent of the copy shown in the quiz.
 export const questions = [
@@ -39,12 +39,16 @@ export const questions = [
   {
     id: 'instrumentClass',
     tier: 'core',
-    title: 'Which kind of instrument feels most appealing?',
-    helper: 'Go with your instinct. You’ll still see other options if they fit.',
+    title: 'Which of these ways of making music appeals to you most?',
+    helper: 'Pick the one that sounds most enjoyable to try.',
     multiple: false,
     options: [
-      ...Object.entries(discoveryClasses).map(([value, details]) => ({ value, ...details })),
-      { value: 'notSure', label: 'I’m not sure', description: 'Keep my options open.' },
+      { value: 'plucked-strings', label: 'Playing with strings', description: 'Using your fingers to strum or pluck strings.' },
+      { value: 'bowed-strings', label: 'Creating smooth, flowing sounds', description: 'Moving a bow back and forth across strings.' },
+      { value: 'keys', label: 'Pressing keys', description: 'Creating melodies and combinations of notes by pressing keys.' },
+      { value: 'percussion', label: 'Playing rhythms', description: 'Using your hands or sticks to create beats.' },
+      { value: 'breath', label: 'Using your breath', description: 'Creating and shaping musical sounds by blowing air.' },
+      { value: 'notSure', label: "I'm not sure yet", description: "I'd like to keep my options open." },
     ],
   },
   {
@@ -92,8 +96,8 @@ export const questions = [
   {
     id: 'portability',
     tier: 'core',
-    title: 'How important is portability?',
-    helper: 'Consider whether you want to bring your instrument along.',
+    title: 'How important is it that your instrument is easy to carry?',
+    helper: 'Think about how often you’d take it to a lesson, a friend’s place, or on a trip.',
     multiple: false,
     options: [
       { value: 'veryImportant', label: 'Very important' },
@@ -123,22 +127,6 @@ export const questions = [
     options: [
       ...Object.entries(soundCharacters).map(([value, label]) => ({ value, label })),
       { value: 'notSure', label: 'I’m not sure yet' },
-    ],
-  },
-  {
-    id: 'interaction',
-    tier: 'nuance',
-    title: 'What way of making music sounds most enjoyable?',
-    helper: 'Picture what you’d be doing with your hands or breath.',
-    multiple: false,
-    options: [
-      { value: 'pluck', label: 'Strumming or plucking strings' },
-      { value: 'keys', label: 'Using both hands across keys' },
-      { value: 'bow', label: 'Drawing a bow across strings' },
-      { value: 'strike', label: 'Striking drums or pads' },
-      { value: 'breath', label: 'Shaping sound with breath' },
-      { value: 'bass', label: 'Plucking low strings to build a groove' },
-      { value: 'noPreference', label: 'I don’t have a preference' },
     ],
   },
   {

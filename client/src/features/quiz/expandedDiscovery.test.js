@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { discoveryClasses } from '../../data/discoveryAttributes.js';
 import { questionWeightTiers, recommendationConfig } from '../../data/recommendationConfig.js';
 import { calculateRecommendations } from '../recommendations/calculateRecommendations.js';
 import { selectDisplayedMatches } from '../recommendations/selectDisplayedMatches.js';
@@ -18,7 +17,6 @@ const baseAnswers = {
   portability: ['notImportant'],
   space: ['noConcern'],
   sound: ['notSure'],
-  interaction: ['noPreference'],
   upkeep: ['noPreference'],
   early: ['notSure'],
   practice: ['notSure'],
@@ -37,39 +35,57 @@ function instrumentResult(ranked, id) {
   return result;
 }
 
-test('the expanded quiz asks about music before class and offers every canonical class', () => {
-  assert.ok(questions.length >= 12 && questions.length <= 13);
+test('the 12-question quiz asks about music before offering six beginner-friendly ways to play', () => {
+  assert.equal(questions.length, 12);
   assert.deepEqual(questions.slice(0, 3).map(({ id }) => id), ['music', 'role', 'instrumentClass']);
   const classQuestion = questions.find(({ id }) => id === 'instrumentClass');
   assert.equal(classQuestion.multiple, false);
-  assert.deepEqual(new Set(classQuestion.options.map(({ value }) => value)), new Set([...Object.keys(discoveryClasses), 'notSure']));
+  assert.equal(classQuestion.tier, 'core');
+  assert.deepEqual(classQuestion.options.map(({ label }) => label), [
+    'Playing with strings',
+    'Creating smooth, flowing sounds',
+    'Pressing keys',
+    'Playing rhythms',
+    'Using your breath',
+    "I'm not sure yet",
+  ]);
   assert.ok(classQuestion.options.every(({ description }) => typeof description === 'string' && description.length > 0));
 });
 
-test('a woodwind preference increases matching scores without replacing the base fit', () => {
+test('each playing preference gives its classes one core bonus and a plain-language explanation', () => {
   const { ranked: neutral } = evaluate();
-  const { ranked, displayed } = evaluate({ instrumentClass: ['woodwind'] });
-  assert.ok(displayed.some(({ discoveryClass }) => discoveryClass === 'woodwind'));
+  const cases = [
+    ['plucked-strings', ['plucked-strings'], 'strumming or plucking strings'],
+    ['bowed-strings', ['bowed-strings'], 'creating smooth sounds with a bow'],
+    ['keys', ['keys'], 'pressing keys to make music'],
+    ['percussion', ['percussion'], 'playing rhythms with your hands or sticks'],
+    ['breath', ['woodwind', 'brass'], 'shaping sound with your breath'],
+  ];
+  for (const [answer, classes, explanation] of cases) {
+    const { ranked, displayed } = evaluate({ instrumentClass: [answer] });
+    assert.ok(displayed.some(({ discoveryClass }) => classes.includes(discoveryClass)));
 
-  for (const match of ranked) {
-    const before = instrumentResult(neutral, match.instrumentId);
-    assert.equal(match.debug.baseScore, before.debug.baseScore);
-    assert.equal(match.debug.constraintAdjustment, before.debug.constraintAdjustment);
-    if (match.discoveryClass === 'woodwind') {
-      assert.ok(match.debug.classBonus > 0 && match.debug.classBonus <= recommendationConfig.discovery.classBonus);
-      assert.ok(match.score >= before.score);
-      assert.ok(match.explanationFactors.some(({ source, tier, impact }) =>
-        source === 'classPreference' && tier === 'core' && impact > 0
-      ));
-    } else {
-      assert.equal(match.debug.classBonus, 0);
-      assert.equal(match.score, before.score);
+    for (const match of ranked) {
+      const before = instrumentResult(neutral, match.instrumentId);
+      assert.equal(match.debug.baseScore, before.debug.baseScore);
+      assert.deepEqual(match.constraints, before.constraints);
+      assert.deepEqual(match.confidence, before.confidence);
+      assert.equal(before.debug.classBonus, 0);
+      const expectedBonus = classes.includes(match.discoveryClass) ? recommendationConfig.discovery.classBonus : 0;
+      assert.equal(match.debug.classBonus, expectedBonus);
+      assert.equal(match.score, Math.min(1, before.score + expectedBonus));
+      const factors = match.explanationFactors.filter(({ source }) => source === 'classPreference');
+      assert.equal(factors.length, Number(expectedBonus > 0));
+      if (expectedBonus > 0) {
+        assert.equal(factors[0].tier, 'core');
+        assert.equal(factors[0].label, `Fits your interest in ${explanation}`);
+      }
     }
   }
 });
 
-test('brass is competitive for a jazz ensemble player without a noise constraint', () => {
-  const { ranked, displayed } = evaluate({ music: ['jazzBlues'], instrumentClass: ['brass'] });
+test('trumpet is competitive for a jazz ensemble player who likes using breath', () => {
+  const { ranked, displayed } = evaluate({ music: ['jazzBlues'], instrumentClass: ['breath'] });
   const trumpet = instrumentResult(ranked, 'trumpet');
   assert.ok(ranked.indexOf(trumpet) < recommendationConfig.discovery.matchCount);
   assert.ok(displayed.includes(trumpet));
@@ -77,8 +93,21 @@ test('brass is competitive for a jazz ensemble player without a noise constraint
   assert.equal(trumpet.constraints.some(({ conflict }) => conflict), false);
 });
 
-test('requiring headphones outweighs a brass preference without hiding the conflict', () => {
-  const preferences = { music: ['jazzBlues'], instrumentClass: ['brass'] };
+test('genre and sound can distinguish wind and brass even when both displayed scores reach the cap', () => {
+  const instrumentClass = ['breath'];
+  const { ranked: jazz } = evaluate({ instrumentClass, music: ['jazzBlues'], sound: ['powerful'] });
+  const { ranked: classical } = evaluate({ instrumentClass, music: ['classical'], sound: ['bright-breathy'] });
+
+  assert.ok(jazz.indexOf(instrumentResult(jazz, 'trumpet')) < jazz.indexOf(instrumentResult(jazz, 'clarinet')));
+  const flute = instrumentResult(classical, 'flute');
+  const trumpet = instrumentResult(classical, 'trumpet');
+  assert.equal(flute.score, 1);
+  assert.equal(trumpet.score, 1);
+  assert.ok(classical.indexOf(flute) < classical.indexOf(trumpet));
+});
+
+test('requiring headphones outweighs a breath preference without hiding the conflict', () => {
+  const preferences = { music: ['jazzBlues'], instrumentClass: ['breath'] };
   const { ranked: unrestricted } = evaluate(preferences);
   const { ranked, displayed } = evaluate({ ...preferences, noise: ['headphonesRequired'] });
   const trumpet = instrumentResult(ranked, 'trumpet');
@@ -93,7 +122,9 @@ test('requiring headphones outweighs a brass preference without hiding the confl
   assert.ok(trumpet.tradeoffs.some(({ factor }) => factor === 'headphoneSupport'));
   assert.notEqual(ranked[0], trumpet);
   assert.equal(displayed[0], ranked[0]);
-  assert.ok(displayed.includes(trumpet));
+  const bestBreathMatch = ranked.find(({ discoveryClass }) => ['woodwind', 'brass'].includes(discoveryClass));
+  assert.ok(displayed.includes(bestBreathMatch));
+  assert.ok(bestBreathMatch.constraints.some(({ factor, conflict }) => factor === 'headphoneSupport' && conflict));
 });
 
 test('ukulele is competitive for portable, casual singing accompaniment on a tight budget', () => {
@@ -126,7 +157,7 @@ test('a portable classical lead player can still see several plausible instrumen
 });
 
 test('the practice-style nuance has much less influence than an explicit quiet-practice need', () => {
-  const scenario = { instrumentClass: ['brass'], practice: ['regular'] };
+  const scenario = { instrumentClass: ['breath'], practice: ['regular'] };
   const { ranked: baseline } = evaluate(scenario);
   const { ranked: withShortSessions } = evaluate({ ...scenario, practice: ['short'] });
   const { ranked: withHeadphones } = evaluate({ ...scenario, noise: ['headphonesRequired'] });
@@ -152,7 +183,6 @@ test('detailed answers refine the existing core scores without weakening practic
     ...core,
     space: ['compact'],
     sound: ['bright-breathy'],
-    interaction: ['breath'],
     upkeep: ['minimal'],
     early: ['challenge'],
     practice: ['short'],
@@ -177,13 +207,11 @@ test('supporting and minor signals are debugged by tier without making nuance a 
   assert.ok(Math.abs(flute.debug.refinementAdjustment) <= recommendationConfig.discovery.maxRefinementAdjustment);
 });
 
-test('an explicit class does not receive another vote from overlapping interaction preferences', () => {
-  const scenario = { instrumentClass: ['woodwind'] };
-  const { ranked: original } = evaluate(scenario);
-  const { ranked: withBreath } = evaluate({ ...scenario, interaction: ['breath'] });
-  assert.deepEqual(withBreath.map(({ instrumentId, score }) => [instrumentId, score]),
-    original.map(({ instrumentId, score }) => [instrumentId, score]));
-  assert.ok(withBreath.every(({ explanationFactors }) => !explanationFactors.some(({ questionId }) => questionId === 'interaction')));
+test('the removed interaction question contributes no preference or scoring factor', () => {
+  assert.ok(questions.every(({ id }) => id !== 'interaction'));
+  assert.throws(() => mapQuizAnswersToPreferences({ ...baseAnswers, interaction: ['breath'] }), /Unknown quiz question: interaction/);
+  const { ranked } = evaluate({ instrumentClass: ['breath'] });
+  assert.ok(ranked.every(({ explanationFactors }) => !explanationFactors.some(({ questionId }) => questionId === 'interaction')));
 });
 
 test('class coverage replaces only the last displayed slot and never changes scores or ranked objects', () => {
@@ -205,6 +233,10 @@ test('class coverage replaces only the last displayed slot and never changes sco
   assert.equal(withCoverage[2].score, 0.71);
   assert.deepEqual(withCoverage[2].tradeoffs, ['Practice volume']);
   assert.deepEqual(selectDisplayedMatches(ranked, 'woodwind', 1), [ranked[0]]);
+  assert.deepEqual(selectDisplayedMatches(ranked, 'breath', 3), withCoverage);
+  const withBrassFirst = [...ranked.slice(0, 3), { instrumentId: 'f', discoveryClass: 'brass', score: 0.8 }, ...ranked.slice(3)];
+  assert.equal(selectDisplayedMatches(withBrassFirst, 'breath')[2], withBrassFirst[3]);
+  assert.deepEqual(selectDisplayedMatches(withBrassFirst, 'breath', 4), withBrassFirst.slice(0, 4));
   for (const choice of ['keys', 'brass', undefined]) {
     assert.deepEqual(selectDisplayedMatches(ranked, choice, 3), ranked.slice(0, 3));
   }

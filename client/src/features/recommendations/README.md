@@ -35,11 +35,11 @@ Related catalog attributes such as `volumeControl`, `apartmentSuitability`, and 
 
 ### Discovery tiers and class coverage
 
-The original genre, role, goals, budget, noise, and portability mappings feed the base score and constraints. A matching `discoveryClass` adds a bounded core bonus without changing the constraint penalties. Class IDs and sound tags live in `../../data/discoveryAttributes.js`.
+Genre, role, goals, budget, noise, and portability feed the base score and constraints. A matching `discoveryClass` preference adds a bounded core bonus without changing the constraint penalties. The `breath` preference matches either woodwind or brass. For that preference, scores before the display cap break ties so the remaining answers can still distinguish matches. Instrument classes and sound tags live in `../../data/discoveryAttributes.js`.
 
-Optional `refinements` are groups of `{ questionId, tier, preferences }` in the same preference vocabulary. Supporting and nuance tiers each have a per-question budget, shared by that question's traits. These adjustments do not change the base score or create requirements. Physical interaction does not add another class vote when the user explicitly picks a class.
+Optional `refinements` are groups of `{ questionId, tier, preferences }` in the same preference vocabulary. Supporting and nuance tiers each have a per-question budget, shared by that question's traits. These adjustments do not change the base score or create requirements.
 
-The results page uses `selectDisplayedMatches` to fill the last displayed slot with the highest-ranked instrument from the preferred class only when it would otherwise be absent. The engine's ranking, scores, and warnings remain unmodified.
+The results page uses `selectDisplayedMatches` to fill the last displayed slot with the highest-ranked instrument that fits the playing preference when the top matches lack one. The engine's ranking, scores, and warnings remain unmodified.
 
 The result includes category scores (`null` when unanswered), structured strengths and tradeoffs, constraint conflicts, explanation factors with tiers, confidence metadata, and a debug breakdown. Debug data is not displayed. Tuning values live in `../../data/recommendationConfig.js`. Data validation fails clearly on incomplete or malformed catalog entries.
 

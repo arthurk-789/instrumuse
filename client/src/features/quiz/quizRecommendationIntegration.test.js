@@ -16,7 +16,6 @@ const baseAnswers = {
   instrumentClass: ['notSure'],
   space: ['noConcern'],
   sound: ['notSure'],
-  interaction: ['noPreference'],
   upkeep: ['noPreference'],
   early: ['notSure'],
   practice: ['notSure'],

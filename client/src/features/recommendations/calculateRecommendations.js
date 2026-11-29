@@ -24,10 +24,9 @@ export function calculateRecommendations(rawPreferences = {}, catalog = instrume
     const categoryFit = calculateCategoryFit(instrument, preferences);
     const interactionResult = applyInteractionRules(instrument, preferences, categoryFit);
     const discoveryFit = calculateDiscoveryFit(instrument, preferences);
-    const score = clamp01(
-      categoryFit.baseScore + constraintResult.adjustment + interactionResult.adjustment
-        + discoveryFit.classBonus + discoveryFit.refinementAdjustment,
-    );
+    const unclampedScore = categoryFit.baseScore + constraintResult.adjustment + interactionResult.adjustment
+      + discoveryFit.classBonus + discoveryFit.refinementAdjustment;
+    const score = clamp01(unclampedScore);
     const explanation = buildRecommendationExplanation(categoryFit, constraintResult, interactionResult, discoveryFit);
 
     return {
@@ -48,9 +47,12 @@ export function calculateRecommendations(rawPreferences = {}, catalog = instrume
         interactionAdjustment: interactionResult.adjustment,
         classBonus: discoveryFit.classBonus,
         refinementAdjustment: discoveryFit.refinementAdjustment,
+        unclampedScore,
         finalScore: score,
       },
     };
   }).sort((left, right) => right.score - left.score
+    // Use the remaining fit signals when the shared breath bonus produces capped ties.
+    || (preferences.discoveryClass === 'breath' ? right.debug.unclampedScore - left.debug.unclampedScore : 0)
     || (left.instrumentId < right.instrumentId ? -1 : left.instrumentId > right.instrumentId ? 1 : 0));
 }

@@ -56,7 +56,7 @@ function RecommendationResultsPage() {
             <div className="results-page__intro">
               <SectionLabel pulse>Your instrument matches</SectionLabel>
               <h1 ref={headingRef} tabIndex={-1}>Here's where you could begin.</h1>
-              <p>These are your strongest matches, with an option from your preferred instrument group if you chose one. Explore each instrument before deciding where to begin.</p>
+              <p>These are your strongest matches, including an option that fits how you’d like to make music if you chose a preference. Explore each instrument before deciding where to begin.</p>
               <p className="results-page__score-note">Match percentages are compatibility scores, not a guarantee that an instrument is right for you.</p>
             </div>
 

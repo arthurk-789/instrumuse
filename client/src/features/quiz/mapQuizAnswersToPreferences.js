@@ -83,15 +83,6 @@ const refinementSignals = {
     noConcern: {},
   },
   sound: Object.fromEntries(Object.keys(soundCharacters).map((tag) => [tag, { soundCharacters: { [tag]: prefer() } }])),
-  interaction: {
-    pluck: { discoveryClasses: { 'plucked-strings': prefer() } },
-    keys: { discoveryClasses: { keys: prefer() } },
-    bow: { discoveryClasses: { 'bowed-strings': prefer() } },
-    strike: { discoveryClasses: { percussion: prefer() } },
-    breath: { discoveryClasses: { woodwind: prefer(), brass: prefer() } },
-    bass: { musicalRoles: { bassRole: prefer() } },
-    noPreference: {},
-  },
   upkeep: {
     minimal: { practical: { setupSimplicity: prefer(), maintenanceSimplicity: prefer() } },
     basic: { practical: { setupSimplicity: prefer(0.45), maintenanceSimplicity: prefer(0.35) } },

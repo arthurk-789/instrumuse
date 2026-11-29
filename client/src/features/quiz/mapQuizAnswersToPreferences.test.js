@@ -15,7 +15,6 @@ const completeAnswers = {
   portability: ['somewhatImportant'],
   space: ['noConcern'],
   sound: ['notSure'],
-  interaction: ['noPreference'],
   upkeep: ['noPreference'],
   early: ['notSure'],
   practice: ['notSure'],
@@ -26,7 +25,7 @@ function withAnswer(questionId, selected) {
 }
 
 test('questions use stable option IDs rather than visible answer strings', () => {
-  assert.equal(questions.length, 13);
+  assert.equal(questions.length, 12);
   assert.deepEqual(questions.map(({ id }) => id), Object.keys(completeAnswers));
   for (const question of questions) {
     assert.ok(question.options.every(({ value, label }) => value && label && value !== label));
@@ -141,6 +140,15 @@ test('every goal option maps to a domain goal, including vocal accompaniment', (
   assert.deepEqual(mapQuizAnswersToPreferences(withAnswer('goal', ['improvise'])).goals, {
     improvisation: { desired: 1, importance: 1 }, jamWithOthers: { desired: 1, importance: 0.8 },
   });
+});
+
+test('the unsure option omits the class preference while the breath option survives normalization', () => {
+  const neutral = mapQuizAnswersToPreferences(withAnswer('instrumentClass', ['notSure']));
+  assert.equal(Object.hasOwn(neutral, 'discoveryClass'), false);
+  assert.equal(normalizePreferences(neutral).discoveryClass, null);
+
+  const breath = mapQuizAnswersToPreferences(withAnswer('instrumentClass', ['breath']));
+  assert.equal(normalizePreferences(breath).discoveryClass, 'breath');
 });
 
 test('mapped preferences are accepted by the recommendation normalization contract', () => {
