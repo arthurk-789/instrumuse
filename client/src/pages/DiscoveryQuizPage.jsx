@@ -15,11 +15,13 @@ function DiscoveryQuizPage() {
   const [error, setError] = useState('');
   const headingRef = useRef(null);
   const cardRef = useRef(null);
+  const restartDialogRef = useRef(null);
   const previousScreenRef = useRef(step);
 
   const complete = step === questions.length;
   const question = complete ? null : questions[step];
   const selectedAnswers = question ? (answers[question.id] ?? []) : [];
+  const hasProgress = Object.values(answers).some((selected) => selected.length > 0);
 
   useLayoutEffect(() => {
     if (previousScreenRef.current === step) return;
@@ -48,6 +50,22 @@ function DiscoveryQuizPage() {
   function goBack() {
     setStep((current) => Math.max(0, current - 1));
     setError('');
+  }
+
+  function openRestartDialog(event) {
+    event.currentTarget.focus({ preventScroll: true });
+    restartDialogRef.current?.showModal();
+  }
+
+  function restartQuiz() {
+    restartDialogRef.current?.close();
+    updateQuizAnswers({});
+    setStep(0);
+    setError('');
+    if (step === 0) {
+      cardRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      headingRef.current?.focus({ preventScroll: true });
+    }
   }
 
   function showMatches() {
@@ -123,6 +141,26 @@ function DiscoveryQuizPage() {
               <button className="quiz-card__back" type="button" onClick={goBack}>← Previous question</button>
             </div>
           </section>
+        )}
+        {hasProgress && (
+          <>
+            <button className="button quiz-restart" type="button" aria-haspopup="dialog" onClick={openRestartDialog}>Start over</button>
+            <dialog
+              className="quiz-restart-dialog"
+              ref={restartDialogRef}
+              role="alertdialog"
+              aria-modal="true"
+              aria-labelledby="quiz-restart-title"
+              aria-describedby="quiz-restart-description"
+            >
+              <h2 id="quiz-restart-title">Start the quiz over?</h2>
+              <p id="quiz-restart-description">Your answers, matches, and preparation progress will be cleared. You’ll return to question 1. This can’t be undone.</p>
+              <div className="quiz-restart-dialog__actions">
+                <button className="button button--secondary" type="button" onClick={() => restartDialogRef.current?.close()}>Cancel</button>
+                <button className="button quiz-restart-dialog__confirm" type="button" onClick={restartQuiz}>Start over</button>
+              </div>
+            </dialog>
+          </>
         )}
       </main>
     </ProductLayout>

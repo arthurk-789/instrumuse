@@ -1,27 +1,24 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import { DiscoveryJourneyContext } from './DiscoveryJourneyContext.js';
 import { instruments } from '../../data/instruments.js';
-
-function createGetStartedState(instrumentId = null) {
-  return {
-    instrumentId,
-    step: 0,
-    setupId: null,
-    checkedEquipment: [],
-    checkedReadiness: [],
-    completed: false,
-  };
-}
+import { createGetStartedState, loadDiscoveryJourney, saveDiscoveryJourney } from './discoveryJourneySession.js';
 
 function DiscoveryJourneyProvider({ children }) {
-  const [quizAnswers, setQuizAnswers] = useState({});
-  const [quizStep, setQuizStep] = useState(0);
-  const [preferences, setPreferences] = useState(null);
-  const [recommendations, setRecommendations] = useState([]);
-  const [candidateInstrumentId, setCandidateInstrumentId] = useState(null);
-  const [selectedInstrumentId, setSelectedInstrumentId] = useState(null);
+  // Restore before route guards render or the first storage write runs.
+  const [restored] = useState(loadDiscoveryJourney);
+  const [quizAnswers, setQuizAnswers] = useState(restored?.quizAnswers ?? {});
+  const [quizStep, setQuizStep] = useState(restored?.quizStep ?? 0);
+  const [preferences, setPreferences] = useState(restored?.preferences ?? null);
+  const [recommendations, setRecommendations] = useState(restored?.recommendations ?? []);
+  const [candidateInstrumentId, setCandidateInstrumentId] = useState(restored?.candidateInstrumentId ?? null);
+  const [selectedInstrumentId, setSelectedInstrumentId] = useState(restored?.selectedInstrumentId ?? null);
   // Temporary preparation state only: checkboxes do not verify equipment ownership.
-  const [getStarted, setGetStarted] = useState(createGetStartedState);
+  const [getStarted, setGetStarted] = useState(restored?.getStarted ?? createGetStartedState());
+  const hasResults = recommendations.length > 0;
+
+  useLayoutEffect(() => {
+    saveDiscoveryJourney({ quizAnswers, quizStep, hasResults, candidateInstrumentId, selectedInstrumentId, getStarted });
+  }, [quizAnswers, quizStep, hasResults, candidateInstrumentId, selectedInstrumentId, getStarted]);
 
   const updateGetStarted = useCallback((update) => {
     setGetStarted((previous) => ({
@@ -36,7 +33,7 @@ function DiscoveryJourneyProvider({ children }) {
     if (!hasConfirmedInstrument || getStarted.instrumentId !== selectedInstrumentId) {
       throw new Error('Choose an available instrument before completing preparation.');
     }
-    // Readiness is self-reported; this is not lesson completion or persisted progress.
+    // Readiness is self-reported and does not mark lessons complete.
     setGetStarted((previous) => ({ ...previous, completed: true }));
   }, [getStarted.instrumentId, recommendations, selectedInstrumentId]);
 

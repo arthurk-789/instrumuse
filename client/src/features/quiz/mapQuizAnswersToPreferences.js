@@ -112,11 +112,10 @@ const refinementSignals = {
 };
 
 /**
- * Checks the complete quiz answer contract before an engine call. The quiz
- * stores every question's selections as an array of stable option values.
- * Throws TypeError for missing, unknown, duplicate, or malformed selections.
+ * Checks selections against the quiz. Session restoration may allow unanswered
+ * questions, but the recommendation engine requires a complete answer set.
  */
-export function validateQuizAnswers(answers) {
+export function validateQuizAnswers(answers, { allowIncomplete = false } = {}) {
   if (answers === null || typeof answers !== 'object' || Array.isArray(answers)) {
     throw new TypeError('Quiz answers must be an object.');
   }
@@ -128,12 +127,14 @@ export function validateQuizAnswers(answers) {
 
   for (const question of questions) {
     if (!Object.hasOwn(answers, question.id)) {
+      if (allowIncomplete) continue;
       throw new TypeError(`Choose an answer for ${question.id}.`);
     }
     const selected = answers[question.id];
-    if (!Array.isArray(selected) || selected.length === 0) {
+    if (!Array.isArray(selected) || (!allowIncomplete && selected.length === 0)) {
       throw new TypeError(`Choose an answer for ${question.id}.`);
     }
+    if (selected.length === 0) continue;
     if (!question.multiple && selected.length !== 1) {
       throw new TypeError(`Choose one answer for ${question.id}.`);
     }

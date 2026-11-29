@@ -479,6 +479,15 @@ svg { @apply h-5 w-5; }
 .quiz-finish__body > .quiz-finish__error { @apply font-medium text-foreground; }
 .quiz-finish__actions { @apply justify-center; }
 .quiz-finish__actions .button { @apply min-h-11 gap-2 px-4; }
+.quiz-restart { @apply mx-auto mt-6 flex w-fit border border-transparent bg-[#a64b4b] text-white; }
+.quiz-restart:hover { @apply bg-[#913e3e]; }
+.quiz-restart-dialog { @apply fixed inset-0 m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-sm overflow-y-auto rounded-2xl border border-border bg-card p-6 text-foreground shadow-xl; }
+.quiz-restart-dialog::backdrop { @apply bg-foreground/50; }
+.quiz-restart-dialog h2 { @apply text-lg font-semibold; }
+.quiz-restart-dialog p { @apply mt-2 text-sm leading-relaxed text-muted-foreground; }
+.quiz-restart-dialog__actions { @apply mt-6 flex flex-wrap justify-end gap-3; }
+.quiz-restart-dialog__confirm { @apply bg-red-700 text-white; }
+.quiz-restart-dialog__confirm:hover { @apply bg-red-800; }
 .results-page__main h1[tabindex="-1"]:focus { outline: none; }
 
 @keyframes quizStepIn {
